@@ -55,11 +55,17 @@ public final class NodeGenerator {
         } else if (eerie) {
             type = NodeType.DARK;
         } else if (random.nextInt(WorldGenConfig.specialNodeRarity) == 0) {
-            switch (random.nextInt(10)) {
+            switch (random.nextInt(16)) {
                 case 0, 1, 2 -> type = NodeType.DARK;
                 case 3, 4, 5 -> type = NodeType.UNSTABLE;
                 case 6, 7, 8 -> type = NodeType.PURE;
-                default -> type = NodeType.HUNGRY;
+                case 9 -> type = NodeType.HUNGRY;
+                case 10 -> type = NodeType.STORM;
+                case 11 -> type = NodeType.TEMPORAL;
+                case 12 -> type = NodeType.ELDRITCH;
+                case 13 -> type = NodeType.ALCHEMICAL;
+                case 14 -> type = NodeType.VERDANT;
+                default -> type = NodeType.RESONANT;
             }
         }
         NodeModifier modifier = null;
@@ -100,31 +106,7 @@ public final class NodeGenerator {
                 }
             }
         }
-        if (type == NodeType.HUNGRY) {
-            aspects.merge(Aspect.HUNGER, 2);
-            if (random.nextBoolean()) {
-                aspects.merge(Aspect.GREED, 1);
-            }
-        } else if (type == NodeType.PURE) {
-            if (random.nextBoolean()) {
-                aspects.merge(Aspect.LIFE, 2);
-            } else {
-                aspects.merge(Aspect.ORDER, 2);
-            }
-        } else if (type == NodeType.DARK) {
-            if (random.nextBoolean()) {
-                aspects.merge(Aspect.DEATH, 1);
-            }
-            if (random.nextBoolean()) {
-                aspects.merge(Aspect.UNDEAD, 1);
-            }
-            if (random.nextBoolean()) {
-                aspects.merge(Aspect.ENTROPY, 1);
-            }
-            if (random.nextBoolean()) {
-                aspects.merge(Aspect.DARKNESS, 1);
-            }
-        }
+        applySignatureAspects(type, aspects, random, 1);
         int water = 0;
         int lava = 0;
         int stone = 0;
@@ -177,6 +159,80 @@ public final class NodeGenerator {
             aspects.merge(sorted.get(index), (int) (spread[index] / total * value));
         }
         createNodeAt(level, pos, type, modifier, aspects);
+    }
+
+    public static void applySignatureAspects(NodeType type, AspectList aspects, Random random, int scale) {
+        switch (type) {
+            case HUNGRY -> {
+                aspects.merge(Aspect.HUNGER, 2 * scale);
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.GREED, scale);
+                }
+            }
+            case PURE -> {
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.LIFE, 2 * scale);
+                } else {
+                    aspects.merge(Aspect.ORDER, 2 * scale);
+                }
+            }
+            case DARK -> {
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.DEATH, scale);
+                }
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.UNDEAD, scale);
+                }
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.ENTROPY, scale);
+                }
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.DARKNESS, scale);
+                }
+            }
+            case STORM -> {
+                aspects.merge(Aspect.WEATHER, 2 * scale);
+                aspects.merge(Aspect.ENERGY, 2 * scale);
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.AIR, scale);
+                }
+            }
+            case TEMPORAL -> {
+                aspects.merge(Aspect.ORDER, 2 * scale);
+                aspects.merge(Aspect.MOTION, 2 * scale);
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.MECHANISM, scale);
+                }
+            }
+            case ELDRITCH -> {
+                aspects.merge(Aspect.ELDRITCH, 2 * scale);
+                aspects.merge(Aspect.VOID, scale);
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.DARKNESS, scale);
+                }
+            }
+            case ALCHEMICAL -> {
+                aspects.merge(Aspect.MAGIC, 2 * scale);
+                aspects.merge(Aspect.EXCHANGE, 2 * scale);
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.WATER, scale);
+                }
+            }
+            case VERDANT -> {
+                aspects.merge(Aspect.PLANT, 2 * scale);
+                aspects.merge(Aspect.LIFE, 2 * scale);
+                if (random.nextBoolean()) {
+                    aspects.merge(Aspect.HEAL, scale);
+                }
+            }
+            case RESONANT -> {
+                aspects.merge(Aspect.AURA, 2 * scale);
+                aspects.merge(Aspect.CRYSTAL, scale);
+                aspects.merge(Aspect.ORDER, scale);
+            }
+            default -> {
+            }
+        }
     }
 
     public static void createNodeAt(LevelAccessor level, BlockPos pos, NodeType type, @Nullable NodeModifier modifier, AspectList aspects) {

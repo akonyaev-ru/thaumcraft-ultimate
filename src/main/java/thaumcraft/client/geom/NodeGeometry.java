@@ -18,7 +18,13 @@ public final class NodeGeometry {
         DARK,
         TAINTED,
         HUNGRY,
-        PURE
+        PURE,
+        STORM,
+        TEMPORAL,
+        ELDRITCH,
+        ALCHEMICAL,
+        VERDANT,
+        RESONANT
     }
 
     public enum Modifier {
@@ -106,6 +112,7 @@ public final class NodeGeometry {
         float scale = (0.1F + average / 150.0F) * params.size();
         int strip = 1;
         int blend = ADDITIVE;
+        int coreColor = 0xFFFFFF;
         switch (params.type()) {
             case UNSTABLE -> {
                 strip = 6;
@@ -124,6 +131,42 @@ public final class NodeGeometry {
                 scale *= 0.75F;
                 strip = 3;
             }
+            case STORM -> {
+                strip = 6;
+                coreColor = 0x55DDFF;
+                angle = (float) (time % 1800) / 1800.0F * TAU;
+                scale *= 1.05F + (float) Math.sin(params.viewerTicks() * 0.45F) * 0.1F;
+            }
+            case TEMPORAL -> {
+                strip = 4;
+                coreColor = 0xFFD452;
+                scale *= 0.95F + (float) Math.sin(params.viewerTicks() * 0.2F) * 0.12F;
+            }
+            case ELDRITCH -> {
+                blend = TRANSLUCENT;
+                strip = 2;
+                coreColor = 0xA855FF;
+                angle = -(float) (time % 6000) / 6000.0F * TAU;
+            }
+            case ALCHEMICAL -> {
+                strip = 5;
+                coreColor = 0x44FFCC;
+                angle = (float) (time % 3200) / 3200.0F * TAU;
+            }
+            case VERDANT -> {
+                strip = 4;
+                coreColor = 0x66FF77;
+                scale *= 1.0F + (float) Math.sin(params.viewerTicks() * 0.12F) * 0.08F;
+            }
+            case RESONANT -> {
+                strip = 1;
+                float wave = (float) Math.sin(params.viewerTicks() * 0.18F) * 0.5F + 0.5F;
+                int r = (int) (0x88 + (0xFF - 0x88) * wave);
+                int g = (int) (0xDD + (0xE8 - 0xDD) * wave);
+                int b = (int) (0xFF + (0x99 - 0xFF) * wave);
+                coreColor = (r << 16) | (g << 8) | b;
+                scale *= 1.0F + wave * 0.15F;
+            }
             default -> {
             }
         }
@@ -138,7 +181,7 @@ public final class NodeGeometry {
             FRAMES,
             strip,
             frame,
-            Colors.withAlpha(0xFFFFFF, alpha),
+            Colors.withAlpha(coreColor, alpha),
             LIGHT
         );
     }

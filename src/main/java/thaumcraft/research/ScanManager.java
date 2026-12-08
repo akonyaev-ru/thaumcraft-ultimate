@@ -232,6 +232,30 @@ public final class ScanManager {
                 tags.merge(Aspect.DEATH, 2);
                 tags.add(Aspect.DARKNESS, 2);
             }
+            case STORM -> {
+                tags.merge(Aspect.WEATHER, 2);
+                tags.add(Aspect.ENERGY, 2);
+            }
+            case TEMPORAL -> {
+                tags.merge(Aspect.ORDER, 2);
+                tags.add(Aspect.MOTION, 2);
+            }
+            case ELDRITCH -> {
+                tags.merge(Aspect.ELDRITCH, 2);
+                tags.add(Aspect.VOID, 2);
+            }
+            case ALCHEMICAL -> {
+                tags.merge(Aspect.MAGIC, 2);
+                tags.add(Aspect.EXCHANGE, 2);
+            }
+            case VERDANT -> {
+                tags.merge(Aspect.PLANT, 2);
+                tags.add(Aspect.LIFE, 2);
+            }
+            case RESONANT -> {
+                tags.merge(Aspect.AURA, 2);
+                tags.add(Aspect.CRYSTAL, 2);
+            }
             default -> {
             }
         }

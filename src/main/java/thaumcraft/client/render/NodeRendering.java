@@ -90,6 +90,7 @@ public final class NodeRendering {
         float scale = 0.1F + average / 150.0F;
         int strip = 1;
         int blend = BLEND_ADDITIVE;
+        int coreColor = 0xFFFFFF;
         switch (type) {
             case NORMAL -> {
             }
@@ -107,10 +108,35 @@ public final class NodeRendering {
                 scale *= 0.75F;
                 strip = 3;
             }
+            case STORM -> {
+                strip = 6;
+                coreColor = 0x55DDFF;
+            }
+            case TEMPORAL -> {
+                strip = 4;
+                coreColor = 0xFFD452;
+            }
+            case ELDRITCH -> {
+                blend = BLEND_TRANSLUCENT;
+                strip = 2;
+                coreColor = 0xA855FF;
+            }
+            case ALCHEMICAL -> {
+                strip = 5;
+                coreColor = 0x44FFCC;
+            }
+            case VERDANT -> {
+                strip = 4;
+                coreColor = 0x66FF77;
+            }
+            case RESONANT -> {
+                strip = 1;
+                coreColor = 0x88DDFF;
+            }
         }
         int centerStrip = strip;
         float centerScale = scale;
-        int argb = Colors.withAlpha(0xFFFFFF, alpha);
+        int argb = Colors.withAlpha(coreColor, alpha);
         ItemGeometry.blended(
             buffers,
             poseStack,

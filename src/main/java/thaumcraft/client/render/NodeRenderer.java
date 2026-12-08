@@ -105,7 +105,9 @@ public abstract class NodeRenderer<T extends BlockEntity> implements BlockEntity
                     state.needsTranslucent = true;
                 }
             }
-            if (state.type == NodeGeometry.CoreType.DARK || state.type == NodeGeometry.CoreType.TAINTED) {
+            if (state.type == NodeGeometry.CoreType.DARK
+                || state.type == NodeGeometry.CoreType.TAINTED
+                || state.type == NodeGeometry.CoreType.ELDRITCH) {
                 state.needsTranslucent = true;
             }
         }

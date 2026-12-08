@@ -7,6 +7,7 @@ import net.minecraft.world.phys.AABB;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.entity.AspectOrb;
 import thaumcraft.entity.monster.GiantBrainyZombie;
+import thaumcraft.entity.monster.eldritch.EldritchGuardian;
 import thaumcraft.registry.ModBlocks;
 import thaumcraft.registry.ModEntities;
 import thaumcraft.taint.TaintSpread;
@@ -35,6 +36,20 @@ public final class NodeHooks {
         zombie.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         zombie.setYRot(level.getRandom().nextFloat() * 360.0F);
         return zombie.checkSpawnRules(level, MobSpawnType.TRIGGERED) && level.noCollision(zombie) && level.addFreshEntity(zombie);
+    }
+
+    public static boolean spawnEldritchGuardian(ServerLevel level, BlockPos node, BlockPos pos) {
+        AABB area = new AABB(node).inflate(14.0, 8.0, 14.0);
+        if (level.getEntitiesOfClass(EldritchGuardian.class, area).size() >= 2) {
+            return false;
+        }
+        EldritchGuardian guardian = ModEntities.ELDRITCH_GUARDIAN.get().create(level);
+        if (guardian == null) {
+            return false;
+        }
+        guardian.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        guardian.setYRot(level.getRandom().nextFloat() * 360.0F);
+        return level.noCollision(guardian) && level.addFreshEntity(guardian);
     }
 
     public static void spillFlux(ServerLevel level, BlockPos pos, boolean gas) {

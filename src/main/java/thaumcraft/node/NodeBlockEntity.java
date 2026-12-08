@@ -10,16 +10,28 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -37,6 +49,7 @@ import javax.annotation.Nullable;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectHelper;
+import thaumcraft.aspect.AspectKeys;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.blockentity.TcBlockEntity;
 import thaumcraft.fx.Fx;
@@ -45,9 +58,12 @@ import thaumcraft.platform.BiomeEdit;
 import thaumcraft.platform.ModNetwork;
 import thaumcraft.registry.ModBlockEntities;
 import thaumcraft.registry.ModBlocks;
+import thaumcraft.registry.ModItems;
 import thaumcraft.registry.ModSounds;
 import thaumcraft.research.ResearchGate;
 import thaumcraft.research.ScanManager;
+import thaumcraft.research.Warp;
+import thaumcraft.research.WarpType;
 import thaumcraft.wand.WandInteractable;
 import thaumcraft.wand.WandKeys;
 import thaumcraft.wand.Wands;
@@ -76,6 +92,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     private int drainColor = 0xFFFFFF;
     private int targetColor = 0xFFFFFF;
     private int color = 0xFFFFFF;
+    private int alchemicalFeed = 0;
 
     public NodeBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.NODE.get(), pos, state);
@@ -356,6 +373,12 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
             change = handleDarkNode(serverLevel, change);
             change = handlePureNode(serverLevel, change);
             change = handleHungryNodeSecond(serverLevel, change);
+            change = handleStormNode(serverLevel, change);
+            change = handleTemporalNode(serverLevel, change);
+            change = handleEldritchNode(serverLevel, change);
+            change = handleAlchemicalNode(serverLevel, change);
+            change = handleVerdantNode(serverLevel, change);
+            change = handleResonantNode(serverLevel, change);
             if (change) {
                 sync();
             }
@@ -438,7 +461,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleDischarge(ServerLevel serverLevel, boolean change) {
-        if (!isAiryNode() || nodeLock == 1) {
+        if (!isAiryNode() || nodeLock == 1 || nodeType == NodeType.RESONANT) {
             return change;
         }
         if (nodeModifier == NodeModifier.FADING) {
@@ -465,7 +488,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
         if (!(entity instanceof Node target) || !(targetState.is(ModBlocks.AURA_NODE.get()) || targetState.is(ModBlocks.ENERGIZED_AURA_NODE.get()))) {
             return change;
         }
-        if (target instanceof NodeBlockEntity targetNode && targetNode.getLock() > 0) {
+        if (target instanceof NodeBlockEntity targetNode && (targetNode.getLock() > 0 || targetNode.getNodeType() == NodeType.RESONANT)) {
             return change;
         }
         int targetAverage = (target.getAspects().visSize() + target.getAspectsBase().visSize()) / 2;
@@ -727,6 +750,369 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
         return change;
     }
 
+    private boolean handleStormNode(ServerLevel serverLevel, boolean change) {
+        if (nodeType != NodeType.STORM) {
+            return change;
+        }
+        RandomSource random = serverLevel.getRandom();
+        if (nodeLock == 0 && WorldGenConfig.hardNode) {
+            AABB area = new AABB(worldPosition).inflate(8.0);
+            for (Entity entity : serverLevel.getEntitiesOfClass(Entity.class, area)) {
+                if (entity instanceof Player player && player.getAbilities().invulnerable) {
+                    continue;
+                }
+                double dx = entity.getX() - (worldPosition.getX() + 0.5);
+                double dy = entity.getY() - (worldPosition.getY() + 0.5);
+                double dz = entity.getZ() - (worldPosition.getZ() + 0.5);
+                double length = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                if (length > 0.2 && length < 8.0) {
+                    double strength = (1.0 - length / 8.0) * 0.08;
+                    entity.setDeltaMovement(entity.getDeltaMovement().add(dx / length * strength, Math.max(0.01, dy / length * strength), dz / length * strength));
+                }
+            }
+        }
+        int weatherInterval = serverLevel.isThundering() ? 20 : (serverLevel.isRaining() ? 40 : 0);
+        if (weatherInterval > 0 && count % weatherInterval == 0) {
+            List<Aspect> missing = missingAspects();
+            if (!missing.isEmpty()) {
+                addToContainer(missing.get(random.nextInt(missing.size())), 1);
+                change = true;
+            }
+        }
+        if (count % 80 == 0) {
+            BlockPos rodPos = findNearbyBlock(serverLevel, Blocks.LIGHTNING_ROD, 6);
+            if (rodPos != null && (serverLevel.isThundering() || (serverLevel.isRaining() && random.nextInt(3) == 0))) {
+                LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel);
+                if (bolt != null) {
+                    bolt.moveTo(Vec3.atBottomCenterOf(rodPos));
+                    bolt.setVisualOnly(true);
+                    serverLevel.addFreshEntity(bolt);
+                }
+                Aspect[] stormAspects = {Aspect.AIR, Aspect.ENERGY, Aspect.FIRE};
+                Aspect grown = stormAspects[random.nextInt(stormAspects.length)];
+                if (getNodeVisBase(grown) < 120) {
+                    aspectsBase.add(grown, 1);
+                    addToContainer(grown, 1);
+                    change = true;
+                }
+                sendZap(serverLevel, rodPos, worldPosition);
+            } else if (nodeLock == 0 && WorldGenConfig.hardNode && random.nextInt(3) == 0) {
+                AABB zapArea = new AABB(worldPosition).inflate(8.0);
+                List<LivingEntity> targets = serverLevel.getEntitiesOfClass(LivingEntity.class, zapArea, e -> !(e instanceof Player p && p.getAbilities().invulnerable));
+                if (!targets.isEmpty()) {
+                    LivingEntity target = targets.get(random.nextInt(targets.size()));
+                    target.hurt(serverLevel.damageSources().lightningBolt(), 2.0F);
+                    sendZap(serverLevel, worldPosition, target.blockPosition());
+                    serverLevel.playSound(null, worldPosition, ModSounds.ZAP.get(), SoundSource.BLOCKS, 0.35F, 1.1F + random.nextFloat() * 0.2F);
+                }
+            }
+        }
+        return change;
+    }
+
+    private boolean handleTemporalNode(ServerLevel serverLevel, boolean change) {
+        if (nodeType != NodeType.TEMPORAL || count % 10 != 0) {
+            return change;
+        }
+        if (nodeLock > 0 && serverLevel.hasNeighborSignal(worldPosition.below())) {
+            return change;
+        }
+        RandomSource random = serverLevel.getRandom();
+        if (aspects.visSize() <= 0) {
+            if (count % 40 == 0) {
+                AABB area = new AABB(worldPosition).inflate(6.0);
+                for (LivingEntity entity : serverLevel.getEntitiesOfClass(LivingEntity.class, area)) {
+                    if (entity instanceof Player player && player.getAbilities().invulnerable) {
+                        continue;
+                    }
+                    entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1, false, true));
+                }
+            }
+            return change;
+        }
+        boolean accelerated = false;
+        for (int attempt = 0; attempt < 2; attempt++) {
+            BlockPos targetPos = worldPosition.offset(random.nextInt(9) - 4, random.nextInt(5) - 2, random.nextInt(9) - 4);
+            if (targetPos.equals(worldPosition) || !serverLevel.hasChunkAt(targetPos)) {
+                continue;
+            }
+            BlockState state = serverLevel.getBlockState(targetPos);
+            if (state.isAir() || state.is(ModBlocks.AURA_NODE.get()) || state.is(ModBlocks.ENERGIZED_AURA_NODE.get())) {
+                continue;
+            }
+            BlockEntity be = serverLevel.getBlockEntity(targetPos);
+            if (be != null && !(be instanceof Node)) {
+                @SuppressWarnings("unchecked")
+                BlockEntityTicker<BlockEntity> ticker = (BlockEntityTicker<BlockEntity>) state.getTicker(serverLevel, be.getType());
+                if (ticker != null) {
+                    ticker.tick(serverLevel, targetPos, state, be);
+                    accelerated = true;
+                }
+            } else if (state.isRandomlyTicking()) {
+                state.randomTick(serverLevel, targetPos, random);
+                accelerated = true;
+            }
+        }
+        if (accelerated && count % 80 == 0) {
+            Aspect cost = aspects.getAmount(Aspect.ORDER) > 0 ? Aspect.ORDER
+                : (aspects.getAmount(Aspect.MOTION) > 0 ? Aspect.MOTION : aspects.getAspects().get(0));
+            if (takeFromContainer(cost, 1)) {
+                change = true;
+            }
+        }
+        return change;
+    }
+
+    private boolean handleEldritchNode(ServerLevel serverLevel, boolean change) {
+        if (nodeType != NodeType.ELDRITCH || count % 60 != 0) {
+            return change;
+        }
+        RandomSource random = serverLevel.getRandom();
+        AABB area = new AABB(worldPosition).inflate(10.0);
+        List<ServerPlayer> players = serverLevel.getEntitiesOfClass(ServerPlayer.class, area, p -> !p.getAbilities().invulnerable);
+        if (nodeLock > 0) {
+            for (ServerPlayer player : players) {
+                int tempWarp = Warp.get(player, WarpType.TEMPORARY);
+                int stickyWarp = Warp.get(player, WarpType.STICKY);
+                if (tempWarp > 0) {
+                    Warp.set(player, tempWarp - 1, WarpType.TEMPORARY);
+                } else if (stickyWarp > 0) {
+                    Warp.set(player, stickyWarp - 1, WarpType.STICKY);
+                } else {
+                    continue;
+                }
+                Aspect[] rewards = {Aspect.ELDRITCH, Aspect.VOID, Aspect.ORDER};
+                Aspect reward = rewards[random.nextInt(rewards.length)];
+                if (aspects.getAmount(reward) < getNodeVisBase(reward)) {
+                    addToContainer(reward, 1);
+                } else if (random.nextInt(4) == 0 && getNodeVisBase(reward) < 120) {
+                    aspectsBase.add(reward, 1);
+                    addToContainer(reward, 1);
+                }
+                sendZap(serverLevel, player.blockPosition().above(), worldPosition);
+                change = true;
+            }
+        } else if (WorldGenConfig.hardNode) {
+            for (ServerPlayer player : players) {
+                if (player.distanceToSqr(Vec3.atCenterOf(worldPosition)) <= 64.0 && random.nextInt(4) == 0) {
+                    Warp.add(player, 1, WarpType.TEMPORARY);
+                }
+            }
+            if (!players.isEmpty() && random.nextInt(12) == 0) {
+                BlockPos spawnPos = worldPosition.offset(random.nextInt(7) - 3, random.nextInt(3) - 1, random.nextInt(7) - 3);
+                NodeHooks.spawnEldritchGuardian(serverLevel, worldPosition, spawnPos);
+            }
+        }
+        return change;
+    }
+
+    private boolean handleAlchemicalNode(ServerLevel serverLevel, boolean change) {
+        if (nodeType != NodeType.ALCHEMICAL || count % 30 != 0) {
+            return change;
+        }
+        RandomSource random = serverLevel.getRandom();
+        boolean absorbed = false;
+        BlockPos fluxPos = findNearbyBlock(serverLevel, ModBlocks.FLUX_GAS.get(), 5);
+        if (fluxPos == null) {
+            fluxPos = findNearbyBlock(serverLevel, ModBlocks.FLUX_GOO.get(), 5);
+        }
+        if (fluxPos != null) {
+            serverLevel.removeBlock(fluxPos, false);
+            List<Aspect> compounds = new ArrayList<>();
+            for (Aspect aspect : Aspect.values()) {
+                if (!aspect.isPrimal()) {
+                    compounds.add(aspect);
+                }
+            }
+            if (!compounds.isEmpty()) {
+                Aspect gained = compounds.get(random.nextInt(compounds.size()));
+                if (aspects.getAmount(gained) < getNodeVisBase(gained)) {
+                    addToContainer(gained, 1);
+                } else if (random.nextInt(3) == 0 && getNodeVisBase(gained) < 100) {
+                    aspectsBase.add(gained, 1);
+                    addToContainer(gained, 1);
+                }
+            }
+            sendZap(serverLevel, fluxPos, worldPosition);
+            absorbed = true;
+            change = true;
+        }
+        AABB itemArea = new AABB(worldPosition).inflate(6.0);
+        for (ItemEntity itemEntity : serverLevel.getEntitiesOfClass(ItemEntity.class, itemArea)) {
+            ItemStack stack = itemEntity.getItem();
+            if (!stack.is(ModItems.CRYSTALLIZED_ESSENCE.get())) {
+                continue;
+            }
+            AspectList crystalAspects = AspectKeys.ASPECTS.get(stack);
+            if (crystalAspects != null && crystalAspects.size() > 0) {
+                Aspect gained = crystalAspects.getAspects().get(0);
+                if (aspects.getAmount(gained) < getNodeVisBase(gained)) {
+                    addToContainer(gained, 1);
+                } else if (getNodeVisBase(gained) < 100) {
+                    aspectsBase.add(gained, 1);
+                    addToContainer(gained, 1);
+                }
+                stack.shrink(1);
+                if (stack.isEmpty()) {
+                    itemEntity.discard();
+                }
+                sendZap(serverLevel, itemEntity.blockPosition(), worldPosition);
+                absorbed = true;
+                change = true;
+                break;
+            }
+        }
+        if (absorbed) {
+            alchemicalFeed++;
+            if (alchemicalFeed >= 5) {
+                alchemicalFeed = 0;
+                List<Holder<MobEffect>> pool = List.of(
+                    MobEffects.MOVEMENT_SPEED,
+                    MobEffects.REGENERATION,
+                    MobEffects.NIGHT_VISION,
+                    MobEffects.GLOWING,
+                    MobEffects.JUMP,
+                    MobEffects.CONFUSION
+                );
+                Holder<MobEffect> effect = pool.get(random.nextInt(pool.size()));
+                AABB splashArea = new AABB(worldPosition).inflate(6.0);
+                for (LivingEntity entity : serverLevel.getEntitiesOfClass(LivingEntity.class, splashArea)) {
+                    entity.addEffect(new MobEffectInstance(effect, 160, 0));
+                }
+            }
+        } else if (alchemicalFeed > 0 && count % 300 == 0) {
+            alchemicalFeed--;
+        }
+        return change;
+    }
+
+    private boolean handleVerdantNode(ServerLevel serverLevel, boolean change) {
+        if (nodeType != NodeType.VERDANT || count % 40 != 0) {
+            return change;
+        }
+        RandomSource random = serverLevel.getRandom();
+        int flora = 0;
+        List<BlockPos> growables = new ArrayList<>();
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dy = -2; dy <= 3; dy++) {
+                for (int dz = -4; dz <= 4; dz++) {
+                    BlockPos check = worldPosition.offset(dx, dy, dz);
+                    if (!serverLevel.hasChunkAt(check)) {
+                        continue;
+                    }
+                    BlockState state = serverLevel.getBlockState(check);
+                    if (state.is(BlockTags.LEAVES) || state.is(BlockTags.CROPS) || state.is(BlockTags.SAPLINGS)
+                        || state.is(BlockTags.FLOWERS) || state.is(Blocks.GRASS_BLOCK)) {
+                        flora++;
+                    }
+                    if (state.getBlock() instanceof BonemealableBlock && (state.is(BlockTags.CROPS) || state.is(BlockTags.SAPLINGS))) {
+                        growables.add(check);
+                    }
+                }
+            }
+        }
+        if (flora >= 12) {
+            if (!growables.isEmpty() && aspects.visSize() > 0) {
+                BlockPos target = growables.get(random.nextInt(growables.size()));
+                BlockState state = serverLevel.getBlockState(target);
+                if (state.getBlock() instanceof BonemealableBlock bonemealable && bonemealable.isValidBonemealTarget(serverLevel, target, state)) {
+                    bonemealable.performBonemeal(serverLevel, random, target, state);
+                }
+            }
+            if (count % 80 == 0 && aspects.visSize() > 0) {
+                AABB healArea = new AABB(worldPosition).inflate(6.0);
+                for (LivingEntity entity : serverLevel.getEntitiesOfClass(LivingEntity.class, healArea, e -> e instanceof Player || e instanceof Animal)) {
+                    if (entity.getHealth() < entity.getMaxHealth()) {
+                        entity.heal(1.0F);
+                    }
+                }
+                List<Aspect> missing = missingAspects();
+                if (!missing.isEmpty()) {
+                    addToContainer(missing.get(random.nextInt(missing.size())), 1);
+                    change = true;
+                }
+            }
+        } else if (flora < 3 && count % 400 == 0 && nodeModifier == null) {
+            nodeModifier = NodeModifier.PALE;
+            regeneration = -1;
+            change = true;
+        }
+        return change;
+    }
+
+    private boolean handleResonantNode(ServerLevel serverLevel, boolean change) {
+        if (nodeType != NodeType.RESONANT || count % 30 != 0) {
+            return change;
+        }
+        RandomSource random = serverLevel.getRandom();
+        List<NodeBlockEntity> neighbors = findNearbyNodes(serverLevel, 8);
+        if (neighbors.isEmpty()) {
+            return change;
+        }
+        NodeBlockEntity partner = neighbors.get(random.nextInt(neighbors.size()));
+        for (Aspect aspect : aspects.getAspects()) {
+            int myAmt = aspects.getAmount(aspect);
+            int partnerAmt = partner.getAspects().getAmount(aspect);
+            int partnerMax = partner.getNodeVisBase(aspect);
+            if (partnerMax > 0 && myAmt > partnerAmt + 1 && partnerAmt < partnerMax) {
+                if (takeFromContainer(aspect, 1)) {
+                    partner.addToContainer(aspect, 1);
+                    partner.sync();
+                    sendZap(serverLevel, worldPosition, partner.getBlockPos());
+                    return true;
+                }
+            } else if (partnerAmt > myAmt + 1 && myAmt < getNodeVisBase(aspect)) {
+                if (partner.takeFromContainer(aspect, 1)) {
+                    addToContainer(aspect, 1);
+                    partner.sync();
+                    sendZap(serverLevel, partner.getBlockPos(), worldPosition);
+                    return true;
+                }
+            }
+        }
+        return change;
+    }
+
+    private @Nullable BlockPos findNearbyBlock(ServerLevel serverLevel, Block block, int radius) {
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dy = -radius; dy <= radius; dy++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    BlockPos check = worldPosition.offset(dx, dy, dz);
+                    if (serverLevel.hasChunkAt(check) && serverLevel.getBlockState(check).is(block)) {
+                        return check;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private List<NodeBlockEntity> findNearbyNodes(ServerLevel serverLevel, int radius) {
+        List<NodeBlockEntity> found = new ArrayList<>();
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dy = -radius; dy <= radius; dy++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        continue;
+                    }
+                    BlockPos check = worldPosition.offset(dx, dy, dz);
+                    if (serverLevel.hasChunkAt(check) && serverLevel.getBlockEntity(check) instanceof NodeBlockEntity other) {
+                        found.add(other);
+                    }
+                }
+            }
+        }
+        return found;
+    }
+
+    private void sendZap(ServerLevel serverLevel, BlockPos from, BlockPos to) {
+        NodeZapPayload payload = new NodeZapPayload(
+            from.getX() + 0.5F, from.getY() + 0.5F, from.getZ() + 0.5F,
+            to.getX() + 0.5F, to.getY() + 0.5F, to.getZ() + 0.5F
+        );
+        ModNetwork.sendToNear(serverLevel, null, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), 32.0, payload);
+    }
+
     @Override
     public InteractionResult onWandUse(Level useLevel, BlockPos pos, Player player, ItemStack wand) {
         WandKeys.TARGET.set(wand, worldPosition);
@@ -783,6 +1169,26 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
                             changed = true;
                         }
                         success = true;
+                    }
+                }
+            } else if (nodeType == NodeType.RESONANT && useLevel instanceof ServerLevel serverLevel) {
+                for (NodeBlockEntity neighbor : findNearbyNodes(serverLevel, 8)) {
+                    Aspect shared = neighbor.chooseRandomFilteredFromSource(Wands.getAspectsWithRoom(wand), preserve);
+                    if (shared != null) {
+                        int avail = neighbor.getAspects().getAmount(shared);
+                        int pull = Math.min(tap, preserve ? avail - 1 : avail);
+                        if (pull > 0) {
+                            int remainder = Wands.addVis(wand, shared, pull, true);
+                            if (remainder < pull) {
+                                drainColor = shared.getColor();
+                                neighbor.takeFromContainer(shared, pull - remainder);
+                                neighbor.sync();
+                                sendZap(serverLevel, neighbor.getBlockPos(), worldPosition);
+                                changed = true;
+                                success = true;
+                                break;
+                            }
+                        }
                     }
                 }
             }

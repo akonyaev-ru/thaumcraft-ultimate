@@ -432,6 +432,9 @@ public final class ThaumcraftCommand {
         }
         if (type != null) {
             node.setNodeType(type);
+            AspectList updated = node.getAspectsBase().copy();
+            NodeGenerator.applySignatureAspects(type, updated, new Random(level.getRandom().nextLong()), 18);
+            node.setAspects(updated);
         }
         if (overrideModifier) {
             node.setNodeModifier(modifier);
