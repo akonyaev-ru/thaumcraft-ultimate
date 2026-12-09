@@ -22,11 +22,14 @@ FOCI = {
     "focus_portable_hole": "focus_portablehole",
     "focus_pech": "focus_pech",
     "focus_primal": "focus_primal",
+    "focus_xp_drain": "focus_xp_drain",
+    "focus_celestial_recall": "focus_celestial_recall",
 }
 ORNAMENT_FOCI = {
     "focus_nine_hells": ("focus_hellbat_orn", "focus_hellbat"),
     "focus_equal_trade": ("focus_trade_orn", "focus_trade"),
     "focus_warding": ("focus_warding_orn", "focus_warding"),
+    "focus_shadowbeam": ("focus_shadowbeam_orn", "focus_shadowbeam"),
 }
 
 TOOLS = {
@@ -309,7 +312,7 @@ def tags(ctx):
     add_items(ctx, f"{NS}:repairs_void_metal", ["void_metal_ingot"])
     add_items(ctx, f"{NS}:repairs_primal_charm", ["primal_charm"])
     add_items(ctx, f"{NS}:repairs_ichor", ["ichor_ingot", "ichor"])
-    for mat in ("ichor", "ichor_cloth", "ichor_ingot"):
+    for mat in ("ichor", "ichor_cloth", "ichor_ingot", "ichor_pouch", "black_hole_talisman", "sky_pearl"):
         ctx.generated_item(mat, mat)
     add_items(ctx, f"{NS}:repairs_enchanted_fabric", ["enchanted_fabric"])
     ctx.item_tags[f"{NS}:repairs_none"]

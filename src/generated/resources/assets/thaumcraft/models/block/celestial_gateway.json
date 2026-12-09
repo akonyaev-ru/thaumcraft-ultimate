@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/celestial_gateway_top",
+    "side": "thaumcraft:block/celestial_gateway_side",
+    "bottom": "thaumcraft:block/celestial_gateway_bottom"
+  },
+  "render_type": "minecraft:cutout"
+}

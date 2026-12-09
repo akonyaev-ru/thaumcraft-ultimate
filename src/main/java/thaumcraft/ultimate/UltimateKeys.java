@@ -1,0 +1,44 @@
+package thaumcraft.ultimate;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.ItemStack;
+import thaumcraft.platform.StackKey;
+
+public final class UltimateKeys {
+    public record BlackHoleData(String blockId, int count, boolean active) {
+        public static final BlackHoleData EMPTY = new BlackHoleData("", 0, false);
+        public static final Codec<BlackHoleData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.STRING.fieldOf("block").forGetter(BlackHoleData::blockId),
+            Codec.INT.fieldOf("count").forGetter(BlackHoleData::count),
+            Codec.BOOL.fieldOf("active").forGetter(BlackHoleData::active)
+        ).apply(instance, BlackHoleData::new));
+    }
+
+    public static final StackKey<List<ItemStack>> POUCH_ITEMS = StackKey.register(
+        "ichor_pouch_items",
+        ItemStack.OPTIONAL_CODEC.listOf(),
+        ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list())
+    );
+
+    public static final StackKey<BlackHoleData> BLACK_HOLE = StackKey.register(
+        "black_hole_data",
+        BlackHoleData.CODEC,
+        ByteBufCodecs.fromCodec(BlackHoleData.CODEC)
+    );
+
+    public static final StackKey<GlobalPos> SKY_PEARL_TARGET = StackKey.register(
+        "sky_pearl_target",
+        GlobalPos.CODEC,
+        GlobalPos.STREAM_CODEC
+    );
+
+    private UltimateKeys() {
+    }
+
+    public static void init() {
+    }
+}

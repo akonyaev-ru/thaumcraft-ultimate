@@ -98,6 +98,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:celestial_gateway",
+      "required": false
+    },
+    {
       "id": "thaumcraft:charged_obsidian_totem",
       "required": false
     },

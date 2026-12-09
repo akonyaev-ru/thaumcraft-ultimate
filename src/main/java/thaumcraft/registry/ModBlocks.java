@@ -140,6 +140,11 @@ public final class ModBlocks {
         thaumcraft.ultimate.OsmoticEnchanterBlock::new,
         properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 7)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.CelestialGatewayBlock> CELESTIAL_GATEWAY = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "celestial_gateway",
+        thaumcraft.ultimate.CelestialGatewayBlock::new,
+        properties -> rock(properties, 4.0F, 15.0F).lightLevel(state -> 12)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

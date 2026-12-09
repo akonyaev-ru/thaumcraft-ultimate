@@ -190,5 +190,54 @@ public final class UltimateResearch {
             .setParents("KAMI_ICHOR")
             .setSpecial()
             .registerResearchItem();
+
+        new ResearchItem(
+            "KAMI_UTILITIES",
+            CATEGORY,
+            new AspectList().add(Aspect.VOID, 14).add(Aspect.CLOTH, 10).add(Aspect.GREED, 10).add(Aspect.MAGIC, 12),
+            -3, 4, 3,
+            TcStack.of("thaumcraft:black_hole_talisman")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.KAMI_UTILITIES.1"),
+                ResearchPage.infusion("KamiIchorPouch"),
+                ResearchPage.infusion("KamiBlackHoleTalisman")
+            )
+            .setParents("KAMI_ICHOR")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "KAMI_CELESTIAL",
+            CATEGORY,
+            new AspectList().add(Aspect.TRAVEL, 14).add(Aspect.AIR, 12).add(Aspect.ORDER, 12),
+            3, 4, 3,
+            TcStack.of("thaumcraft:sky_pearl")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.KAMI_CELESTIAL.1"),
+                ResearchPage.infusion("KamiCelestialGateway"),
+                ResearchPage.arcane("KamiSkyPearl"),
+                ResearchPage.infusion("KamiFocusCelestialRecall")
+            )
+            .setParents("KAMI_ICHOR")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "KAMI_FOCI",
+            CATEGORY,
+            new AspectList().add(Aspect.DARKNESS, 14).add(Aspect.WEAPON, 12).add(Aspect.MIND, 12).add(Aspect.AURA, 12),
+            0, 5, 3,
+            TcStack.of("thaumcraft:focus_shadowbeam")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.KAMI_FOCI.1"),
+                ResearchPage.infusion("KamiFocusShadowbeam"),
+                ResearchPage.infusion("KamiFocusXpDrain")
+            )
+            .setParents("KAMI_ICHOR")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

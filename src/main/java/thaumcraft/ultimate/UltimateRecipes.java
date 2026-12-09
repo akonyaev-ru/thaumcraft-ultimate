@@ -346,5 +346,117 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:air_shard")
             )
         ));
+
+        // === Remaining KAMI Relics & Foci ===
+        TcRecipes.register(new InfusionRecipe(
+            "KamiIchorPouch",
+            "KAMI_UTILITIES",
+            TcStack.of("thaumcraft:ichor_pouch"),
+            7,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.CLOTH, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:focus_pouch"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("minecraft:ender_chest"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("minecraft:diamond")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiBlackHoleTalisman",
+            "KAMI_UTILITIES",
+            TcStack.of("thaumcraft:black_hole_talisman"),
+            8,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.DARKNESS, 48).add(Aspect.GREED, 32).add(Aspect.MAGIC, 32),
+            TcIngredient.item("minecraft:ender_eye"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:obsidian"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:ender_chest"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:obsidian")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiCelestialGateway",
+            "KAMI_CELESTIAL",
+            TcStack.of("thaumcraft:celestial_gateway"),
+            7,
+            new AspectList().add(Aspect.TRAVEL, 64).add(Aspect.AIR, 48).add(Aspect.ORDER, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("minecraft:obsidian"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:glowstone"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:ender_pearl")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "KamiSkyPearl",
+            "KAMI_CELESTIAL",
+            TcStack.of("thaumcraft:sky_pearl", 2),
+            new AspectList().add(Aspect.AIR, 32).add(Aspect.ORDER, 32).add(Aspect.WATER, 32),
+            3, 3,
+            List.of(
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:ichor"), TcIngredient.EMPTY,
+                TcIngredient.item("minecraft:ender_pearl"), TcIngredient.item("minecraft:diamond"), TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:ichor"), TcIngredient.EMPTY
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiFocusCelestialRecall",
+            "KAMI_CELESTIAL",
+            TcStack.of("thaumcraft:focus_celestial_recall"),
+            6,
+            new AspectList().add(Aspect.TRAVEL, 48).add(Aspect.AIR, 32).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:sky_pearl"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:quartz")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiFocusShadowbeam",
+            "KAMI_FOCI",
+            TcStack.of("thaumcraft:focus_shadowbeam"),
+            8,
+            new AspectList().add(Aspect.DARKNESS, 48).add(Aspect.WEAPON, 48).add(Aspect.ENTROPY, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:focus_shock"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:obsidian"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:arrow"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:quartz")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiFocusXpDrain",
+            "KAMI_FOCI",
+            TcStack.of("thaumcraft:focus_xp_drain"),
+            6,
+            new AspectList().add(Aspect.MIND, 48).add(Aspect.AURA, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("minecraft:experience_bottle"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:emerald"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:gold_ingot")
+            )
+        ));
     }
 }

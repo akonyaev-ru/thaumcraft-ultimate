@@ -34,7 +34,18 @@ def world_blocks(ctx):
     ctx.simple_state("osmotic_enchanter")
     ctx.block_item("osmotic_enchanter")
     ctx.self_drop("osmotic_enchanter")
-    ctx.mineable("pickaxe", "cinnabar_ore", "amber_ore", "osmotic_enchanter")
+    ctx.block_model("celestial_gateway", {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": ctx.ref("celestial_gateway_top", "block"),
+            "side": ctx.ref("celestial_gateway_side", "block"),
+            "bottom": ctx.ref("celestial_gateway_bottom", "block"),
+        },
+    })
+    ctx.simple_state("celestial_gateway")
+    ctx.block_item("celestial_gateway")
+    ctx.self_drop("celestial_gateway")
+    ctx.mineable("pickaxe", "cinnabar_ore", "amber_ore", "osmotic_enchanter", "celestial_gateway")
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")
     ctx.tag_both("c:ores/cinnabar", "cinnabar_ore")
