@@ -163,7 +163,7 @@ public class NodeBreederBlockEntity extends TcBlockEntity {
         }
         sendZap(level, src1, targetPos);
         sendZap(level, src2, targetPos);
-        level.playSound(null, targetPos, ModSounds.CRAFT_START.get(), SoundSource.BLOCKS, 1.0F, 1.1F);
+        level.playSound(null, targetPos, ModSounds.CRAFTSTART.get(), SoundSource.BLOCKS, 1.0F, 1.1F);
         level.playSound(null, targetPos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.8F, 1.25F);
 
         Component label = Component.translatable(outcome.primary().getTranslationKey());
