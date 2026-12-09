@@ -4,5 +4,6 @@
     "top": "thaumcraft:block/osmotic_enchanter_top",
     "side": "thaumcraft:block/osmotic_enchanter_side",
     "bottom": "thaumcraft:block/osmotic_enchanter_bottom"
-  }
+  },
+  "render_type": "minecraft:cutout"
 }
