@@ -218,14 +218,6 @@ public abstract class NodeRenderer<T extends BlockEntity> implements BlockEntity
             if (state.needsTranslucent) {
                 ItemGeometry.submit(buffers, poseStack, NodeRenderTypes.of(NODES, true, state.depthIgnore), (pose, buffer) -> NodeGeometry.render(params, WorldRendering.NOOP, new VertexQuadSink(pose, buffer)));
             }
-            if (NodeGeometry.isDual(params) && state.full) {
-                ItemGeometry.submit(
-                    buffers,
-                    poseStack,
-                    state.depthIgnore ? TcRenderTypes.additiveNoDepth(WorldRendering.WISPY) : TcRenderTypes.additive(WorldRendering.WISPY),
-                    (pose, buffer) -> NodeGeometry.renderLink(params, new VertexQuadSink(pose, buffer))
-                );
-            }
             if (state.ring) {
                 int frame = (int) ((state.nanoTime / 40000000L + pos.getX()) % RING_FRAMES);
                 ItemGeometry.submit(buffers, poseStack, TcRenderTypes.additive(RING), (pose, buffer) -> {

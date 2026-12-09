@@ -137,147 +137,64 @@ public final class NodeGeometry {
         if (!dual) {
             renderCore(params, params.type(), params.x(), params.y(), params.z(), baseCoreScale, angle, frame, alpha, additive, translucent);
         } else {
-            // Unified bi-color outer aura halo merged into a single body
-            float haloScale = Math.max(0.32F * params.size(), baseCoreScale * 1.55F);
-            float haloAlpha = Math.min(1.0F, alpha * 0.78F);
-            FacingQuads.fusedStrip(
+            // Chaotic organic swirling fusion of both aura halos and both cores into one unified body
+            float phase = (float) ((nanoTime % 4_000_000_000L) / 4_000_000_000.0) * TAU;
+            float seed = (Math.abs(params.blockX() * 31 + params.type().ordinal() * 7 + params.secondaryType().ordinal() * 13) % 97) * 0.17F + 1.37F;
+
+            float haloScale = Math.max(0.34F * params.size(), baseCoreScale * 1.62F);
+            float haloAlpha = Math.min(1.0F, alpha * 0.84F);
+            FacingQuads.chaoticFusedStrip(
                 additive, params.camera(), params.x(), params.y(), params.z(),
-                FUSION_TILT, haloScale, FRAMES, 0, frame,
-                linkColor(params.type()), haloAlpha, true, 0.55F, LIGHT
+                haloScale, FRAMES, 0, frame,
+                linkColor(params.type()), haloAlpha, phase, seed + 0.5F, 0.55F, false, LIGHT
             );
-            FacingQuads.fusedStrip(
+            FacingQuads.chaoticFusedStrip(
                 additive, params.camera(), params.x(), params.y(), params.z(),
-                FUSION_TILT, haloScale, FRAMES, 0, (frame + 14) % FRAMES,
-                linkColor(params.secondaryType()), haloAlpha, false, 0.55F, LIGHT
+                haloScale, FRAMES, 0, (frame + 14) % FRAMES,
+                linkColor(params.secondaryType()), haloAlpha, phase, seed + 0.5F, 0.55F, true, LIGHT
             );
 
-            // Single fused core at the exact same center: left half = primary type, right half = secondary type
-            float fusedScale = baseCoreScale * 1.12F;
-            renderFusedCoreHalf(params, params.type(), fusedScale, frame, alpha, true, additive, translucent);
-            renderFusedCoreHalf(params, params.secondaryType(), fusedScale, (frame + 16) % FRAMES, alpha, false, additive, translucent);
+            float fusedScale = baseCoreScale * 1.15F;
+            renderChaoticCorePart(params, params.type(), fusedScale, frame, alpha, phase, seed, false, additive, translucent);
+            renderChaoticCorePart(params, params.secondaryType(), fusedScale, (frame + 16) % FRAMES, alpha, phase, seed, true, additive, translucent);
         }
     }
-
-    private static final float FUSION_TILT = 0.28F;
 
     public static boolean isDual(Params params) {
         return params.secondaryType() != null && params.secondaryType() != params.type();
     }
 
-    /**
-     * Renders a subtle shimmering energy seam along the diagonal fusion line inside the unified hybrid node.
-     */
-    public static void renderLink(Params params, QuadSink sink) {
-        if (!params.full() || params.layers().isEmpty() || !isDual(params)) {
-            return;
-        }
-        float alpha = (params.viewDistance() - params.distance()) / params.viewDistance();
-        switch (params.modifier()) {
-            case BRIGHT -> alpha *= 1.35F;
-            case PALE -> alpha *= 0.66F;
-            case FADING -> alpha *= (float) Math.sin(params.viewerTicks() / 3.0F) * 0.25F + 0.33F;
-            default -> {
-            }
-        }
-        alpha = Math.max(0.0F, Math.min(1.0F, alpha));
-        if (alpha <= 0.01F) {
-            return;
-        }
-        float average = 0.0F;
-        for (AspectLayer layer : params.layers()) {
-            average += layer.amount();
-        }
-        average /= params.layers().size();
-        float baseCoreScale = (0.1F + average / 150.0F) * params.size();
-        float halfLen = Math.max(0.11F * params.size(), baseCoreScale * 0.72F);
-
-        float yaw = (float) Math.toRadians(params.camera().yaw());
-        float pitch = (float) Math.toRadians(params.camera().pitch());
-        float rX = (float) Math.cos(yaw);
-        float rZ = (float) Math.sin(yaw);
-        float uX = -rZ * (float) Math.sin(pitch);
-        float uY = (float) Math.cos(pitch);
-        float uZ = rX * (float) Math.sin(pitch);
-
-        // Seam direction runs perpendicular to the merge axis (rotated by FUSION_TILT)
-        float cosT = (float) Math.cos(FUSION_TILT);
-        float sinT = (float) Math.sin(FUSION_TILT);
-        float seamX = -sinT * rX + cosT * uX;
-        float seamY = cosT * uY;
-        float seamZ = -sinT * rZ + cosT * uZ;
-        float perpX = cosT * rX + sinT * uX;
-        float perpY = sinT * uY;
-        float perpZ = cosT * rZ + sinT * uZ;
-
-        int c1 = linkColor(params.type());
-        int c2 = linkColor(params.secondaryType());
-        int midColor = lerpRgb(lerpRgb(c1, c2, 0.5F), 0xFFFFFF, 0.35F);
-        float tSec = (params.nanoTime() % 60_000_000_000L) / 1_000_000_000.0F;
-        float pulse = 0.65F + 0.25F * (float) Math.sin(tSec * 4.0F);
-
-        int segments = 10;
-        float halfWidth = Math.max(0.025F * params.size(), baseCoreScale * 0.16F);
-        float waveAmp = halfWidth * 0.55F;
-        float prevX = 0.0F;
-        float prevY = 0.0F;
-        float prevZ = 0.0F;
-        float prevU = 0.0F;
-        float prevW = 0.0F;
-        int prevArgb = 0;
-        for (int i = 0; i <= segments; i++) {
-            float t = (float) i / segments;
-            float span = (t * 2.0F - 1.0F) * halfLen;
-            float env = (float) Math.sin(t * Math.PI);
-            float wave = (float) Math.sin(t * TAU * 1.5F + tSec * 3.5F) * waveAmp * env;
-            float px = params.x() + seamX * span + perpX * wave;
-            float py = params.y() + seamY * span + perpY * wave;
-            float pz = params.z() + seamZ * span + perpZ * wave;
-            float u = t * 1.2F - tSec * 0.9F;
-            float w = halfWidth * (0.35F + 0.65F * env);
-            int argb = Colors.withAlpha(midColor, alpha * 0.55F * pulse * env);
-            if (i > 0) {
-                sink.vertex(prevX - perpX * prevW, prevY - perpY * prevW, prevZ - perpZ * prevW, prevU, 1.0F, prevArgb, LIGHT);
-                sink.vertex(prevX + perpX * prevW, prevY + perpY * prevW, prevZ + perpZ * prevW, prevU, 0.0F, prevArgb, LIGHT);
-                sink.vertex(px + perpX * w, py + perpY * w, pz + perpZ * w, u, 0.0F, argb, LIGHT);
-                sink.vertex(px - perpX * w, py - perpY * w, pz - perpZ * w, u, 1.0F, argb, LIGHT);
-            }
-            prevX = px;
-            prevY = py;
-            prevZ = pz;
-            prevU = u;
-            prevW = w;
-            prevArgb = argb;
-        }
-    }
-
-    private static void renderFusedCoreHalf(
+    private static void renderChaoticCorePart(
         Params params,
         CoreType coreType,
         float scale,
         int frame,
         float alpha,
-        boolean leftSide,
+        float phase,
+        float seed,
+        boolean useSecond,
         QuadSink additive,
         QuadSink translucent
     ) {
         int strip = coreStrip(coreType);
         int blend = coreBlend(coreType);
         float scaled = scale * coreScaleMul(coreType);
-        FacingQuads.fusedStrip(
+        FacingQuads.chaoticFusedStrip(
             sinkFor(blend, additive, translucent),
             params.camera(),
             params.x(),
             params.y(),
             params.z(),
-            FUSION_TILT,
             scaled,
             FRAMES,
             strip,
             frame,
             0xFFFFFF,
             alpha,
-            leftSide,
-            0.30F,
+            phase,
+            seed,
+            0.38F,
+            useSecond,
             LIGHT
         );
     }
@@ -312,19 +229,6 @@ public final class NodeGeometry {
             case STORM, TEMPORAL, ELDRITCH, ALCHEMICAL, VERDANT, RESONANT -> 1.12F;
             default -> 1.0F;
         };
-    }
-
-    private static int lerpRgb(int c1, int c2, float t) {
-        int r1 = (c1 >> 16) & 0xFF;
-        int g1 = (c1 >> 8) & 0xFF;
-        int b1 = c1 & 0xFF;
-        int r2 = (c2 >> 16) & 0xFF;
-        int g2 = (c2 >> 8) & 0xFF;
-        int b2 = c2 & 0xFF;
-        int r = Math.round(r1 + (r2 - r1) * t);
-        int g = Math.round(g1 + (g2 - g1) * t);
-        int b = Math.round(b1 + (b2 - b1) * t);
-        return (r << 16) | (g << 8) | b;
     }
 
     private static int linkColor(CoreType type) {
