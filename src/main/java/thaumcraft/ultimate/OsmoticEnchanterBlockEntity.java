@@ -26,10 +26,10 @@ import thaumcraft.compat.ValueOutput;
 import thaumcraft.network.NodeZapPayload;
 import thaumcraft.platform.ModNetwork;
 import thaumcraft.registry.ModBlockEntities;
-import thaumcraft.wand.Wands;
+import thaumcraft.wand.WandItem;
 
 public class OsmoticEnchanterBlockEntity extends TcBlockEntity {
-    private static final int VIS_COST_PER_PRIMAL = 1500; // 15 vis of each primal aspect
+    private static final int VIS_COST_PER_PRIMAL = 15; // 15 vis of each primal aspect (discounts apply)
     private ItemStack item = ItemStack.EMPTY;
 
     public OsmoticEnchanterBlockEntity(BlockPos pos, BlockState state) {
@@ -89,7 +89,9 @@ public class OsmoticEnchanterBlockEntity extends TcBlockEntity {
         for (Aspect primal : Aspect.getPrimalAspects()) {
             cost.add(primal, VIS_COST_PER_PRIMAL);
         }
-        if (!player.getAbilities().instabuild && !Wands.consumeAllVis(wand, player, cost, true, false)) {
+        boolean paid = player.getAbilities().instabuild
+            || (wand.getItem() instanceof WandItem wandItem && wandItem.consumeAllVis(wand, player, cost, true, true));
+        if (!paid) {
             player.displayClientMessage(Component.translatable("tc.osmotic.novis").withStyle(ChatFormatting.RED), true);
             return false;
         }
