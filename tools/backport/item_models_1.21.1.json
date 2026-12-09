@@ -959,6 +959,23 @@
           "dyeable": false
         }
       ]
+    },
+    "ichor": {
+      "layer_id": "thaumcraft:ichor",
+      "layers": [
+        {
+          "layer": 1,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/ichor_layer_1.png",
+          "dyeable": false
+        },
+        {
+          "layer": 2,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/ichor_layer_2.png",
+          "dyeable": false
+        }
+      ]
     }
   },
   "model_loaders": {

@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:awakened_ichor_sword",
+      "required": false
+    },
+    {
       "id": "thaumcraft:crimson_blade",
       "required": false
     },

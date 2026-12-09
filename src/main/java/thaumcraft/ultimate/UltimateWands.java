@@ -18,6 +18,10 @@ public final class UltimateWands {
     public static WandRod ROD_ASTRAL;
     public static WandRod STAFF_ASTRAL;
 
+    public static WandCap CAP_ICHOR;
+    public static WandRod ROD_ICHOR;
+    public static WandRod STAFF_ICHOR;
+
     private static boolean initialized;
 
     private UltimateWands() {
@@ -63,6 +67,41 @@ public final class UltimateWands {
             true,
             Thaumcraft.id("textures/model/wand_rod_ultimate_astral.png")
         );
+
+        CAP_ICHOR = WandRegistry.registerCap(
+            "ultimate_ichor",
+            0.70F,
+            List.of(),
+            0.0F,
+            Thaumcraft.id("ultimate_ichor_wand_cap"),
+            16,
+            null,
+            Thaumcraft.id("textures/model/wand_cap_ultimate_ichor.png")
+        );
+
+        ROD_ICHOR = WandRegistry.registerRod(
+            "ultimate_ichor",
+            1000,
+            Thaumcraft.id("ultimate_ichor_rod"),
+            32,
+            ichorUpdate(),
+            true,
+            false,
+            true,
+            Thaumcraft.id("textures/model/wand_rod_ultimate_ichor.png")
+        );
+
+        STAFF_ICHOR = WandRegistry.registerRod(
+            "ultimate_ichor",
+            1500,
+            Thaumcraft.id("ultimate_ichor_staff_core"),
+            48,
+            ichorUpdate(),
+            true,
+            true,
+            true,
+            Thaumcraft.id("textures/model/wand_rod_ultimate_ichor.png")
+        );
     }
 
     private static RodUpdate astralUpdate() {
@@ -74,6 +113,14 @@ public final class UltimateWands {
                 }
             } else if (player.tickCount % 160 == 0 && Wands.getVis(stack, Aspect.ORDER) < Wands.getMaxVis(stack) / 5) {
                 Wands.addVis(stack, Aspect.ORDER, 1, true);
+            }
+        };
+    }
+
+    private static RodUpdate ichorUpdate() {
+        return (stack, player) -> {
+            if (player.tickCount % 25 == 0) {
+                rechargeRandomPrimal(stack, player, Wands.getMaxVis(stack) / 4);
             }
         };
     }

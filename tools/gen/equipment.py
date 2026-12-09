@@ -47,6 +47,10 @@ TOOLS = {
     "elemental_hoe": "elementalhoe",
     "crimson_blade": "crimson_blade",
     "primal_crusher": "primal_crusher",
+    "awakened_ichor_sword": "awakened_ichor_sword",
+    "awakened_ichor_pickaxe": "awakened_ichor_pickaxe",
+    "awakened_ichor_axe": "awakened_ichor_axe",
+    "awakened_ichor_shovel": "awakened_ichor_shovel",
 }
 
 ARROWS = {f"{element}_arrow": f"el_arrow_{element}" for element in PRIMAL_COLORS}
@@ -75,6 +79,10 @@ ARMOR_ICONS = {
     "crimson_praetor_helm": "cultistplateleaderhelm",
     "crimson_praetor_chestplate": "cultistplateleaderchest",
     "crimson_praetor_greaves": "cultistplateleaderlegs",
+    "ichor_helmet": "ichor_helmet",
+    "ichor_chestplate": "ichor_chestplate",
+    "ichor_leggings": "ichor_leggings",
+    "ichor_boots": "ichor_boots",
 }
 
 DYED_ARMOR_ICONS = {
@@ -118,28 +126,30 @@ EQUIPMENT = {
     "cultist_plate": {"humanoid": "cultist_plate_armor", "humanoid_leggings": "cultist_plate_armor"},
     "cultist_boots": {"humanoid": "cultistboots"},
     "cultist_leader": {"humanoid": "cultist_leader_armor", "humanoid_leggings": "cultist_leader_armor"},
+    "ichor": {"humanoid": "ichor_1", "humanoid_leggings": "ichor_2"},
 }
 DYED_EQUIPMENT = {"robe", "void_robe"}
 
 HEAD = [
     "thaumium_helmet", "fortress_helmet", "void_helmet", "void_robe_helmet", "crimson_cult_hood",
-    "crimson_cult_helm", "crimson_praetor_helm", "goggles_of_revealing",
+    "crimson_cult_helm", "crimson_praetor_helm", "goggles_of_revealing", "ichor_helmet",
 ]
 CHEST = [
     "thaumium_chestplate", "robe_chestplate", "hover_harness", "fortress_chestplate", "void_chestplate",
     "void_robe_chestplate", "crimson_cult_robe", "crimson_cult_chestplate", "crimson_praetor_chestplate",
+    "ichor_chestplate",
 ]
 LEGS = [
     "thaumium_leggings", "robe_leggings", "fortress_leggings", "void_leggings", "void_robe_leggings",
-    "crimson_cult_leggings", "crimson_cult_greaves", "crimson_praetor_greaves",
+    "crimson_cult_leggings", "crimson_cult_greaves", "crimson_praetor_greaves", "ichor_leggings",
 ]
-FEET = ["thaumium_boots", "robe_boots", "boots_traveller", "void_boots", "crimson_cult_boots"]
+FEET = ["thaumium_boots", "robe_boots", "boots_traveller", "void_boots", "crimson_cult_boots", "ichor_boots"]
 ARMOR = HEAD + CHEST + LEGS + FEET
 
-SWORDS = ["thaumium_sword", "void_sword", "elemental_sword", "crimson_blade"]
-PICKAXES = ["thaumium_pickaxe", "void_pickaxe", "elemental_pickaxe"]
-AXES = ["thaumium_axe", "void_axe", "elemental_axe"]
-SHOVELS = ["thaumium_shovel", "void_shovel", "elemental_shovel"]
+SWORDS = ["thaumium_sword", "void_sword", "elemental_sword", "crimson_blade", "awakened_ichor_sword"]
+PICKAXES = ["thaumium_pickaxe", "void_pickaxe", "elemental_pickaxe", "awakened_ichor_pickaxe"]
+AXES = ["thaumium_axe", "void_axe", "elemental_axe", "awakened_ichor_axe"]
+SHOVELS = ["thaumium_shovel", "void_shovel", "elemental_shovel", "awakened_ichor_shovel"]
 HOES = ["thaumium_hoe", "void_hoe", "elemental_hoe"]
 DIGGERS = PICKAXES + AXES + SHOVELS + HOES + ["primal_crusher"]
 TOOL_ITEMS = SWORDS + DIGGERS
@@ -298,6 +308,9 @@ def tags(ctx):
     add_items(ctx, f"{NS}:repairs_thaumium", ["thaumium_ingot"])
     add_items(ctx, f"{NS}:repairs_void_metal", ["void_metal_ingot"])
     add_items(ctx, f"{NS}:repairs_primal_charm", ["primal_charm"])
+    add_items(ctx, f"{NS}:repairs_ichor", ["ichor_ingot", "ichor"])
+    for mat in ("ichor", "ichor_cloth", "ichor_ingot"):
+        ctx.generated_item(mat, mat)
     add_items(ctx, f"{NS}:repairs_enchanted_fabric", ["enchanted_fabric"])
     ctx.item_tags[f"{NS}:repairs_none"]
 

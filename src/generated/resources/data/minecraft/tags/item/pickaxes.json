@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:awakened_ichor_pickaxe",
+      "required": false
+    },
+    {
       "id": "thaumcraft:elemental_pickaxe",
       "required": false
     },

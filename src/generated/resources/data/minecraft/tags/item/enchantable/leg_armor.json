@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:ichor_leggings",
+      "required": false
+    },
+    {
       "id": "thaumcraft:robe_leggings",
       "required": false
     },

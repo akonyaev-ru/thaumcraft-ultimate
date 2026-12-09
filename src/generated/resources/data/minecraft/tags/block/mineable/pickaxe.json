@@ -218,6 +218,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:osmotic_enchanter",
+      "required": false
+    },
+    {
       "id": "thaumcraft:restricted_essentia_tube",
       "required": false
     },

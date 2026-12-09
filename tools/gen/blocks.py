@@ -23,7 +23,18 @@ def world_blocks(ctx):
         ctx.block_item(name)
     ctx.self_drop("cinnabar_ore")
     ctx.bonus_drop("amber_ore", f"{NS}:amber")
-    ctx.mineable("pickaxe", "cinnabar_ore", "amber_ore")
+    ctx.block_model("osmotic_enchanter", {
+        "parent": "minecraft:block/cube_bottom_top",
+        "textures": {
+            "top": ctx.ref("osmotic_enchanter_top", "block"),
+            "side": ctx.ref("osmotic_enchanter_side", "block"),
+            "bottom": ctx.ref("osmotic_enchanter_bottom", "block"),
+        },
+    })
+    ctx.simple_state("osmotic_enchanter")
+    ctx.block_item("osmotic_enchanter")
+    ctx.self_drop("osmotic_enchanter")
+    ctx.mineable("pickaxe", "cinnabar_ore", "amber_ore", "osmotic_enchanter")
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")
     ctx.tag_both("c:ores/cinnabar", "cinnabar_ore")

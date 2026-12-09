@@ -21,7 +21,7 @@ public final class UltimateRecipes {
         }
         initialized = true;
 
-        // Inert Astral Wand Cap (Arcane)
+        // === Astral Branch ===
         TcRecipes.register(new ShapedArcaneRecipe(
             "WandCapUltimateAstralInert",
             "CAP_ultimate_astral",
@@ -38,7 +38,6 @@ public final class UltimateRecipes {
             )
         ));
 
-        // Charged Astral Wand Cap (Infusion)
         TcRecipes.register(new InfusionRecipe(
             "WandCapUltimateAstral",
             "CAP_ultimate_astral",
@@ -55,7 +54,6 @@ public final class UltimateRecipes {
             )
         ));
 
-        // Astral Wand Rod (Infusion)
         TcRecipes.register(new InfusionRecipe(
             "WandRodUltimateAstral",
             "ROD_ultimate_astral",
@@ -73,7 +71,6 @@ public final class UltimateRecipes {
             )
         ));
 
-        // Astral Staff Core (Arcane)
         TcRecipes.register(new ShapedArcaneRecipe(
             "WandRodUltimateAstralStaff",
             "ROD_ultimate_astral_staff",
@@ -84,6 +81,269 @@ public final class UltimateRecipes {
                 TcIngredient.EMPTY, TcIngredient.EMPTY, TcIngredient.item("thaumcraft:primal_charm"),
                 TcIngredient.EMPTY, TcIngredient.item("thaumcraft:ultimate_astral_rod"), TcIngredient.EMPTY,
                 TcIngredient.item("thaumcraft:ultimate_astral_rod"), TcIngredient.EMPTY, TcIngredient.EMPTY
+            )
+        ));
+
+        // === Osmotic Enchanter ===
+        TcRecipes.register(new InfusionRecipe(
+            "OsmoticEnchanter",
+            "OSMOTIC_ENCHANTER",
+            TcStack.of("thaumcraft:osmotic_enchanter"),
+            6,
+            new AspectList().add(Aspect.MAGIC, 48).add(Aspect.MIND, 32).add(Aspect.ORDER, 32).add(Aspect.AURA, 24),
+            TcIngredient.item("minecraft:enchanting_table"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("minecraft:obsidian"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:obsidian"),
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("minecraft:obsidian"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:obsidian")
+            )
+        ));
+
+        // === KAMI / Ichor Core Materials ===
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "KamiIchor",
+            "KAMI_ICHOR",
+            TcStack.of("thaumcraft:ichor", 2),
+            new AspectList()
+                .add(Aspect.AIR, 125).add(Aspect.EARTH, 125).add(Aspect.FIRE, 125)
+                .add(Aspect.WATER, 125).add(Aspect.ORDER, 125).add(Aspect.ENTROPY, 125),
+            3, 3,
+            List.of(
+                TcIngredient.item("minecraft:glowstone_dust"), TcIngredient.item("minecraft:diamond"), TcIngredient.item("minecraft:glowstone_dust"),
+                TcIngredient.item("minecraft:ender_eye"), TcIngredient.item("minecraft:nether_star"), TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("thaumcraft:balanced_shard"), TcIngredient.item("minecraft:diamond"), TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "KamiIchorCloth",
+            "KAMI_ICHOR",
+            TcStack.of("thaumcraft:ichor_cloth", 3),
+            new AspectList().add(Aspect.ORDER, 24).add(Aspect.AIR, 24),
+            3, 3,
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"), TcIngredient.item("thaumcraft:ichor"), TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"), TcIngredient.item("thaumcraft:enchanted_fabric"), TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("minecraft:diamond"), TcIngredient.item("minecraft:diamond"), TcIngredient.item("minecraft:diamond")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiIchorIngot",
+            "KAMI_ICHOR",
+            TcStack.of("thaumcraft:ichor_ingot", 2),
+            5,
+            new AspectList().add(Aspect.METAL, 32).add(Aspect.MAGIC, 32).add(Aspect.CRYSTAL, 16),
+            TcIngredient.item("thaumcraft:ichor"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:diamond"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:diamond")
+            )
+        ));
+
+        // === Ichor Wand Cap & Rod ===
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "WandCapUltimateIchorInert",
+            "CAP_ultimate_ichor",
+            TcStack.of("thaumcraft:inert_ultimate_ichor_wand_cap"),
+            new AspectList().add(Aspect.ORDER, 60).add(Aspect.FIRE, 60).add(Aspect.AIR, 60),
+            3, 2,
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"), TcIngredient.item("thaumcraft:ichor"), TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor_ingot"), TcIngredient.EMPTY, TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WandCapUltimateIchor",
+            "CAP_ultimate_ichor",
+            TcStack.of("thaumcraft:ultimate_ichor_wand_cap"),
+            8,
+            new AspectList().add(Aspect.MAGIC, 48).add(Aspect.AURA, 48).add(Aspect.ORDER, 32).add(Aspect.ENERGY, 32),
+            TcIngredient.item("thaumcraft:inert_ultimate_ichor_wand_cap"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WandRodUltimateIchor",
+            "ROD_ultimate_ichor",
+            TcStack.of("thaumcraft:ultimate_ichor_rod"),
+            10,
+            new AspectList()
+                .add(Aspect.AIR, 64).add(Aspect.EARTH, 64).add(Aspect.FIRE, 64)
+                .add(Aspect.WATER, 64).add(Aspect.ORDER, 64).add(Aspect.ENTROPY, 64)
+                .add(Aspect.AURA, 64).add(Aspect.MAGIC, 64),
+            TcIngredient.item("thaumcraft:ultimate_astral_rod"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:nether_star"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor_cloth")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "WandRodUltimateIchorStaff",
+            "ROD_ultimate_ichor",
+            TcStack.of("thaumcraft:ultimate_ichor_staff_core"),
+            new AspectList().add(Aspect.ORDER, 64).add(Aspect.FIRE, 64).add(Aspect.AIR, 64),
+            3, 3,
+            List.of(
+                TcIngredient.EMPTY, TcIngredient.EMPTY, TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:ultimate_ichor_rod"), TcIngredient.EMPTY,
+                TcIngredient.item("thaumcraft:ultimate_ichor_rod"), TcIngredient.EMPTY, TcIngredient.EMPTY
+            )
+        ));
+
+        // === Awakened Ichorium Tools ===
+        TcRecipes.register(new InfusionRecipe(
+            "AwakenedIchorPickaxe",
+            "KAMI_TOOLS",
+            TcStack.of("thaumcraft:awakened_ichor_pickaxe"),
+            8,
+            new AspectList().add(Aspect.MINE, 64).add(Aspect.FIRE, 48).add(Aspect.EARTH, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:elemental_pickaxe"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:diamond_pickaxe"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AwakenedIchorShovel",
+            "KAMI_TOOLS",
+            TcStack.of("thaumcraft:awakened_ichor_shovel"),
+            8,
+            new AspectList().add(Aspect.EARTH, 64).add(Aspect.TOOL, 48).add(Aspect.MOTION, 32).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:elemental_shovel"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:diamond_shovel"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:earth_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AwakenedIchorAxe",
+            "KAMI_TOOLS",
+            TcStack.of("thaumcraft:awakened_ichor_axe"),
+            8,
+            new AspectList().add(Aspect.TREE, 64).add(Aspect.WATER, 48).add(Aspect.TOOL, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:elemental_axe"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:diamond_axe"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:water_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AwakenedIchorSword",
+            "KAMI_TOOLS",
+            TcStack.of("thaumcraft:awakened_ichor_sword"),
+            8,
+            new AspectList().add(Aspect.WEAPON, 64).add(Aspect.AIR, 48).add(Aspect.ENERGY, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:elemental_sword"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:diamond_sword"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:air_shard")
+            )
+        ));
+
+        // === KAMI Robes of the Stratosphere (Armor) ===
+        TcRecipes.register(new InfusionRecipe(
+            "KamiIchorHelmet",
+            "KAMI_ARMOR",
+            TcStack.of("thaumcraft:ichor_helmet"),
+            9,
+            new AspectList().add(Aspect.ARMOR, 48).add(Aspect.SENSES, 48).add(Aspect.WATER, 32).add(Aspect.LIGHT, 32),
+            TcIngredient.item("thaumcraft:goggles_of_revealing"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:golden_helmet"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("minecraft:golden_carrot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiIchorChestplate",
+            "KAMI_ARMOR",
+            TcStack.of("thaumcraft:ichor_chestplate"),
+            10,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.FLIGHT, 64).add(Aspect.AIR, 64).add(Aspect.AURA, 32),
+            TcIngredient.item("thaumcraft:hover_harness"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:nether_star"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiIchorLeggings",
+            "KAMI_ARMOR",
+            TcStack.of("thaumcraft:ichor_leggings"),
+            9,
+            new AspectList().add(Aspect.ARMOR, 48).add(Aspect.FIRE, 64).add(Aspect.HEAL, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:thaumium_leggings"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:magma_cream"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("minecraft:blaze_powder")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "KamiIchorBoots",
+            "KAMI_ARMOR",
+            TcStack.of("thaumcraft:ichor_boots"),
+            9,
+            new AspectList().add(Aspect.ARMOR, 48).add(Aspect.TRAVEL, 64).add(Aspect.MOTION, 48).add(Aspect.EARTH, 32),
+            TcIngredient.item("thaumcraft:boots_traveller"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:air_shard")
             )
         ));
     }

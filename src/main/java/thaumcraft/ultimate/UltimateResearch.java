@@ -43,6 +43,20 @@ public final class UltimateResearch {
             .registerResearchItem();
 
         new ResearchItem(
+            "OSMOTIC_ENCHANTER",
+            CATEGORY,
+            new AspectList().add(Aspect.MAGIC, 8).add(Aspect.MIND, 8).add(Aspect.ORDER, 8).add(Aspect.AURA, 6),
+            0, -2, 2,
+            TcStack.of("thaumcraft:osmotic_enchanter")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.OSMOTIC_ENCHANTER.1"),
+                ResearchPage.infusion("OsmoticEnchanter")
+            )
+            .setParents("ULTIMATE_NODES")
+            .registerResearchItem();
+
+        new ResearchItem(
             "CAP_ultimate_astral",
             CATEGORY,
             new AspectList().add(Aspect.AURA, 8).add(Aspect.ORDER, 8).add(Aspect.CRYSTAL, 6).add(Aspect.TOOL, 8),
@@ -88,6 +102,92 @@ public final class UltimateResearch {
             )
             .setParents("ROD_ultimate_astral")
             .setParentsHidden("ROD_silverwood_staff")
+            .setSpecial()
+            .registerResearchItem();
+
+        // === KAMI / Ichor Branch ===
+        new ResearchItem(
+            "KAMI_ICHOR",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 12).add(Aspect.MAGIC, 12).add(Aspect.ORDER, 10).add(Aspect.ENTROPY, 10),
+            0, 2, 3,
+            TcStack.of("thaumcraft:ichor")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.KAMI_ICHOR.1"),
+                ResearchPage.arcane("KamiIchor"),
+                ResearchPage.arcane("KamiIchorCloth"),
+                ResearchPage.infusion("KamiIchorIngot")
+            )
+            .setParents("ULTIMATE_NODES")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "CAP_ultimate_ichor",
+            CATEGORY,
+            new AspectList().add(Aspect.MAGIC, 12).add(Aspect.AURA, 12).add(Aspect.TOOL, 10),
+            -2, 2, 3,
+            TcStack.of("thaumcraft:ultimate_ichor_wand_cap")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.CAP_ultimate_ichor.1"),
+                ResearchPage.arcane("WandCapUltimateIchorInert"),
+                ResearchPage.infusion("WandCapUltimateIchor")
+            )
+            .setParents("KAMI_ICHOR", "CAP_ultimate_astral")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "ROD_ultimate_ichor",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 16).add(Aspect.MAGIC, 16).add(Aspect.ENERGY, 12),
+            2, 2, 3,
+            TcStack.of("thaumcraft:ultimate_ichor_rod")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ROD_ultimate_ichor.1"),
+                ResearchPage.infusion("WandRodUltimateIchor"),
+                ResearchPage.arcane("WandRodUltimateIchorStaff")
+            )
+            .setParents("KAMI_ICHOR", "ROD_ultimate_astral")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "KAMI_TOOLS",
+            CATEGORY,
+            new AspectList().add(Aspect.TOOL, 14).add(Aspect.MINE, 12).add(Aspect.WEAPON, 12).add(Aspect.MAGIC, 12),
+            -1, 4, 3,
+            TcStack.of("thaumcraft:awakened_ichor_pickaxe")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.KAMI_TOOLS.1"),
+                ResearchPage.infusion("AwakenedIchorPickaxe"),
+                ResearchPage.infusion("AwakenedIchorShovel"),
+                ResearchPage.infusion("AwakenedIchorAxe"),
+                ResearchPage.infusion("AwakenedIchorSword")
+            )
+            .setParents("KAMI_ICHOR")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "KAMI_ARMOR",
+            CATEGORY,
+            new AspectList().add(Aspect.ARMOR, 14).add(Aspect.FLIGHT, 12).add(Aspect.FIRE, 12).add(Aspect.TRAVEL, 12),
+            1, 4, 3,
+            TcStack.of("thaumcraft:ichor_chestplate")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.KAMI_ARMOR.1"),
+                ResearchPage.infusion("KamiIchorHelmet"),
+                ResearchPage.infusion("KamiIchorChestplate"),
+                ResearchPage.infusion("KamiIchorLeggings"),
+                ResearchPage.infusion("KamiIchorBoots")
+            )
+            .setParents("KAMI_ICHOR")
             .setSpecial()
             .registerResearchItem();
     }

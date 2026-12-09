@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:ichor",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ichor_ingot",
+      "required": false
+    }
+  ]
+}

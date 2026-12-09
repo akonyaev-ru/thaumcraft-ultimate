@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:awakened_ichor_shovel",
+      "required": false
+    },
+    {
       "id": "thaumcraft:elemental_shovel",
       "required": false
     },

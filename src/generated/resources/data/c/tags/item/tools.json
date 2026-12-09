@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:awakened_ichor_axe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:awakened_ichor_pickaxe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:awakened_ichor_shovel",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:awakened_ichor_sword",
+      "required": false
+    },
+    {
       "id": "thaumcraft:bone_bow",
       "required": false
     },

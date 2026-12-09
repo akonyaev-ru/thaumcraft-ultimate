@@ -92,6 +92,10 @@ public final class ModBlockEntities {
         "wand_pedestal",
         () -> BlockEntityType.Builder.of(WandPedestalBlockEntity::new, ModBlocks.WAND_RECHARGE_PEDESTAL.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.OsmoticEnchanterBlockEntity>> OSMOTIC_ENCHANTER = BLOCK_ENTITIES.register(
+        "osmotic_enchanter",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.OsmoticEnchanterBlockEntity::new, ModBlocks.OSMOTIC_ENCHANTER.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

@@ -135,6 +135,11 @@ public final class ModBlocks {
         properties -> new DropExperienceBlock(UniformInt.of(1, 4), properties),
         properties -> rock(properties, 1.5F, 5.0F)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.OsmoticEnchanterBlock> OSMOTIC_ENCHANTER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "osmotic_enchanter",
+        thaumcraft.ultimate.OsmoticEnchanterBlock::new,
+        properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 7)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),
