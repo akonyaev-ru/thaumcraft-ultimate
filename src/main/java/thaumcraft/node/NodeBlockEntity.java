@@ -78,6 +78,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     private AspectList aspects = new AspectList();
     private AspectList aspectsBase = new AspectList();
     private NodeType nodeType = NodeType.NORMAL;
+    private @Nullable NodeType secondaryNodeType = null;
     private @Nullable NodeModifier nodeModifier = null;
     private int count = 0;
     private int regeneration = -1;
@@ -159,7 +160,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     public boolean isHungry() {
-        return nodeType == NodeType.HUNGRY;
+        return hasNodeType(NodeType.HUNGRY);
     }
 
     public int getCount() {
@@ -246,6 +247,19 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     @Override
     public void setNodeType(NodeType type) {
         this.nodeType = type;
+        if (this.secondaryNodeType == type) {
+            this.secondaryNodeType = null;
+        }
+    }
+
+    @Override
+    public @Nullable NodeType getSecondaryNodeType() {
+        return secondaryNodeType;
+    }
+
+    @Override
+    public void setSecondaryNodeType(@Nullable NodeType type) {
+        this.secondaryNodeType = type == this.nodeType ? null : type;
     }
 
     @Override
@@ -304,6 +318,10 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
             id = null;
         }
         nodeType = input.read("type", NodeType.CODEC).orElse(NodeType.NORMAL);
+        secondaryNodeType = input.read("secondary_type", NodeType.CODEC).orElse(null);
+        if (secondaryNodeType == nodeType) {
+            secondaryNodeType = null;
+        }
         nodeModifier = input.read("modifier", NodeModifier.CODEC).orElse(null);
         aspects = input.read("aspects", AspectList.CODEC).orElseGet(AspectList::new);
         aspectsBase = input.read("aspectsBase", AspectList.CODEC).orElseGet(AspectList::new);
@@ -328,6 +346,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
             output.putString("nodeId", id);
         }
         output.store("type", NodeType.CODEC, nodeType);
+        output.storeNullable("secondary_type", NodeType.CODEC, secondaryNodeType);
         output.storeNullable("modifier", NodeModifier.CODEC, nodeModifier);
         output.store("aspects", AspectList.CODEC, aspects);
         output.store("aspectsBase", AspectList.CODEC, aspectsBase);
@@ -382,7 +401,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
             if (change) {
                 sync();
             }
-        } else if (nodeType == NodeType.DARK && count % 50 == 0) {
+        } else if (hasNodeType(NodeType.DARK) && count % 50 == 0) {
             Fx.get().sinisterNode(tickLevel, worldPosition);
         }
     }
@@ -402,7 +421,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleHungryNodeFirst(Level tickLevel, boolean change) {
-        if (nodeType != NodeType.HUNGRY || !WorldGenConfig.hardNode) {
+        if (!hasNodeType(NodeType.HUNGRY) || !WorldGenConfig.hardNode) {
             return change;
         }
         AABB area = new AABB(worldPosition).inflate(15.0);
@@ -461,14 +480,14 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleDischarge(ServerLevel serverLevel, boolean change) {
-        if (!isAiryNode() || nodeLock == 1 || nodeType == NodeType.RESONANT) {
+        if (!isAiryNode() || nodeLock == 1 || hasNodeType(NodeType.RESONANT)) {
             return change;
         }
         if (nodeModifier == NodeModifier.FADING) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
-        boolean shiny = nodeType == NodeType.HUNGRY || nodeModifier == NodeModifier.BRIGHT;
+        boolean shiny = hasNodeType(NodeType.HUNGRY) || nodeModifier == NodeModifier.BRIGHT;
         int increment = nodeModifier == null ? 2 : (shiny ? 1 : (nodeModifier == NodeModifier.PALE ? 3 : 2));
         if (count % increment != 0) {
             return change;
@@ -488,7 +507,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
         if (!(entity instanceof Node target) || !(targetState.is(ModBlocks.AURA_NODE.get()) || targetState.is(ModBlocks.ENERGIZED_AURA_NODE.get()))) {
             return change;
         }
-        if (target instanceof NodeBlockEntity targetNode && (targetNode.getLock() > 0 || targetNode.getNodeType() == NodeType.RESONANT)) {
+        if (target instanceof NodeBlockEntity targetNode && (targetNode.getLock() > 0 || targetNode.hasNodeType(NodeType.RESONANT))) {
             return change;
         }
         int targetAverage = (target.getAspects().visSize() + target.getAspectsBase().visSize()) / 2;
@@ -633,7 +652,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
 
     private boolean handleTaintNode(ServerLevel serverLevel, boolean change) {
         RandomSource random = serverLevel.getRandom();
-        if (nodeType == NodeType.TAINTED && count % 50 == 0) {
+        if (hasNodeType(NodeType.TAINTED) && count % 50 == 0) {
             int x = worldPosition.getX() + random.nextInt(8) - random.nextInt(8);
             int z = worldPosition.getZ() + random.nextInt(8) - random.nextInt(8);
             if (serverLevel.hasChunkAt(new BlockPos(x, worldPosition.getY(), z)) && !biomeAt(serverLevel, x, z, TAINTED_LAND)) {
@@ -645,7 +664,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
                 int y = worldPosition.getY() + random.nextInt(5) - random.nextInt(5);
                 NodeHooks.spreadTaintFibres(serverLevel, new BlockPos(x, y, z));
             }
-        } else if (nodeType != NodeType.PURE && nodeType != NodeType.TAINTED && count % 100 == 0) {
+        } else if (!hasNodeType(NodeType.PURE) && !hasNodeType(NodeType.TAINTED) && count % 100 == 0) {
             if (biomeAt(serverLevel, worldPosition.getX(), worldPosition.getZ(), TAINTED_LAND) && random.nextInt(500) == 0) {
                 nodeType = NodeType.TAINTED;
                 nodeChange();
@@ -657,7 +676,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     private boolean handleNodeStability(ServerLevel serverLevel, boolean change) {
         RandomSource random = serverLevel.getRandom();
         if (count % 100 == 0) {
-            if (nodeType == NodeType.UNSTABLE && random.nextBoolean()) {
+            if (hasNodeType(NodeType.UNSTABLE) && random.nextBoolean()) {
                 if (nodeLock == 0) {
                     Aspect aspect = takeRandomPrimalFromSource();
                     if (aspect != null) {
@@ -682,7 +701,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handlePureNode(ServerLevel serverLevel, boolean change) {
-        if (spreadsBiomes(serverLevel) && nodeType == NodeType.PURE && count % 50 == 0) {
+        if (spreadsBiomes(serverLevel) && hasNodeType(NodeType.PURE) && count % 50 == 0) {
             RandomSource random = serverLevel.getRandom();
             int x = worldPosition.getX() + random.nextInt(8) - random.nextInt(8);
             int z = worldPosition.getZ() + random.nextInt(8) - random.nextInt(8);
@@ -699,7 +718,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleDarkNode(ServerLevel serverLevel, boolean change) {
-        if (spreadsBiomes(serverLevel) && nodeType == NodeType.DARK && count % 50 == 0) {
+        if (spreadsBiomes(serverLevel) && hasNodeType(NodeType.DARK) && count % 50 == 0) {
             RandomSource random = serverLevel.getRandom();
             int x = worldPosition.getX() + random.nextInt(12) - random.nextInt(12);
             int z = worldPosition.getZ() + random.nextInt(12) - random.nextInt(12);
@@ -719,7 +738,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleHungryNodeSecond(ServerLevel serverLevel, boolean change) {
-        if (nodeType != NodeType.HUNGRY || count % 50 != 0) {
+        if (!hasNodeType(NodeType.HUNGRY) || count % 50 != 0) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
@@ -751,7 +770,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleStormNode(ServerLevel serverLevel, boolean change) {
-        if (nodeType != NodeType.STORM) {
+        if (!hasNodeType(NodeType.STORM)) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
@@ -811,7 +830,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleTemporalNode(ServerLevel serverLevel, boolean change) {
-        if (nodeType != NodeType.TEMPORAL || count % 10 != 0) {
+        if (!hasNodeType(NodeType.TEMPORAL) || count % 10 != 0) {
             return change;
         }
         if (nodeLock > 0 && serverLevel.hasNeighborSignal(worldPosition.below())) {
@@ -864,7 +883,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleEldritchNode(ServerLevel serverLevel, boolean change) {
-        if (nodeType != NodeType.ELDRITCH || count % 60 != 0) {
+        if (!hasNodeType(NodeType.ELDRITCH) || count % 60 != 0) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
@@ -907,7 +926,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleAlchemicalNode(ServerLevel serverLevel, boolean change) {
-        if (nodeType != NodeType.ALCHEMICAL || count % 30 != 0) {
+        if (!hasNodeType(NodeType.ALCHEMICAL) || count % 30 != 0) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
@@ -987,7 +1006,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleVerdantNode(ServerLevel serverLevel, boolean change) {
-        if (nodeType != NodeType.VERDANT || count % 40 != 0) {
+        if (!hasNodeType(NodeType.VERDANT) || count % 40 != 0) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
@@ -1041,7 +1060,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleResonantNode(ServerLevel serverLevel, boolean change) {
-        if (nodeType != NodeType.RESONANT || count % 30 != 0) {
+        if (!hasNodeType(NodeType.RESONANT) || count % 30 != 0) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
@@ -1171,7 +1190,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
                         success = true;
                     }
                 }
-            } else if (nodeType == NodeType.RESONANT && useLevel instanceof ServerLevel serverLevel) {
+            } else if (hasNodeType(NodeType.RESONANT) && useLevel instanceof ServerLevel serverLevel) {
                 for (NodeBlockEntity neighbor : findNearbyNodes(serverLevel, 8)) {
                     Aspect shared = neighbor.chooseRandomFilteredFromSource(Wands.getAspectsWithRoom(wand), preserve);
                     if (shared != null) {

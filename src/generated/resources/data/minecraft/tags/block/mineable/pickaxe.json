@@ -202,6 +202,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:node_breeder",
+      "required": false
+    },
+    {
       "id": "thaumcraft:node_stabilizer",
       "required": false
     },

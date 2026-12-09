@@ -11,7 +11,7 @@ public class JarNodeRenderer extends NodeRenderer<NodeJarBlockEntity> {
 
     @Override
     protected void fill(NodeJarBlockEntity jar, State state, float partialTicks) {
-        fillNodeData(state, jar.getAspects(), jar.getNodeType(), jar.getNodeModifier());
+        fillNodeData(state, jar.getAspects(), jar.getNodeType(), jar.getSecondaryNodeType(), jar.getNodeModifier());
         state.full = true;
         state.size = 0.7F;
         state.yOffset = -0.1F;

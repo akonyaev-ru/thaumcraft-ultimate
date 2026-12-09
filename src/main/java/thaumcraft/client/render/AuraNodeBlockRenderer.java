@@ -11,9 +11,9 @@ public class AuraNodeBlockRenderer extends NodeRenderer<NodeBlockEntity> {
 
     @Override
     protected void fill(NodeBlockEntity node, State state, float partialTicks) {
-        fillNodeData(state, node.getAspects(), node.getNodeType(), node.getNodeModifier());
+        fillNodeData(state, node.getAspects(), node.getNodeType(), node.getSecondaryNodeType(), node.getNodeModifier());
         fillRevealed(state, node.getBlockPos());
-        state.ring = node.getNodeType() == NodeType.STORM;
+        state.ring = node.hasNodeType(NodeType.STORM);
         state.drain = drainFor(node, partialTicks);
     }
 }

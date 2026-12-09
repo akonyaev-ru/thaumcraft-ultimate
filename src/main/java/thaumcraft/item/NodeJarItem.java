@@ -20,9 +20,13 @@ public class NodeJarItem extends BlockItem {
     }
 
     public static ItemStack create(AspectList aspects, NodeType type, @Nullable NodeModifier modifier, String id) {
+        return create(aspects, type, null, modifier, id);
+    }
+
+    public static ItemStack create(AspectList aspects, NodeType type, @Nullable NodeType secondaryType, @Nullable NodeModifier modifier, String id) {
         ItemStack stack = new ItemStack(ModBlocks.NODE_JAR_ITEM.get());
         AspectKeys.ASPECTS.set(stack, aspects.copy());
-        NodeJarKeys.DATA.set(stack, new NodeJarData(type, modifier, id));
+        NodeJarKeys.DATA.set(stack, new NodeJarData(type, secondaryType, modifier, id));
         return stack;
     }
 

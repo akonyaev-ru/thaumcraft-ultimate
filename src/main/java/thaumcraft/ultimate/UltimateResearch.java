@@ -57,6 +57,22 @@ public final class UltimateResearch {
             .registerResearchItem();
 
         new ResearchItem(
+            "NODE_BREEDING",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 12).add(Aspect.EXCHANGE, 10).add(Aspect.MAGIC, 10).add(Aspect.ORDER, 8),
+            -2, -2, 3,
+            TcStack.of("thaumcraft:node_breeder")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.NODE_BREEDING.1"),
+                ResearchPage.text("tc.research_page.NODE_BREEDING.2"),
+                ResearchPage.infusion("NodeBreederAltar")
+            )
+            .setParents("ULTIMATE_NODES")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
             "CAP_ultimate_astral",
             CATEGORY,
             new AspectList().add(Aspect.AURA, 8).add(Aspect.ORDER, 8).add(Aspect.CRYSTAL, 6).add(Aspect.TOOL, 8),

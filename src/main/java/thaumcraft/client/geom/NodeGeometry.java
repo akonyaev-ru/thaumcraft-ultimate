@@ -49,10 +49,29 @@ public final class NodeGeometry {
         float size,
         List<AspectLayer> layers,
         CoreType type,
+        CoreType secondaryType,
         Modifier modifier,
         int viewerTicks,
         long nanoTime
     ) {
+        public Params(
+            FacingQuads.Camera camera,
+            float x,
+            float y,
+            float z,
+            int blockX,
+            boolean full,
+            float distance,
+            float viewDistance,
+            float size,
+            List<AspectLayer> layers,
+            CoreType type,
+            Modifier modifier,
+            int viewerTicks,
+            long nanoTime
+        ) {
+            this(camera, x, y, z, blockX, full, distance, viewDistance, size, layers, type, null, modifier, viewerTicks, nanoTime);
+        }
     }
 
     public static void render(Params params, QuadSink additive, QuadSink translucent) {
@@ -109,11 +128,51 @@ public final class NodeGeometry {
             count++;
         }
         average /= layers.size();
-        float scale = (0.1F + average / 150.0F) * params.size();
+        float baseCoreScale = (0.1F + average / 150.0F) * params.size();
+        if (params.secondaryType() == null || params.secondaryType() == params.type()) {
+            renderCore(params, params.type(), params.x(), params.y(), params.z(), baseCoreScale, angle, frame, alpha, additive, translucent);
+        } else {
+            // Binary-star orbit in the camera billboard plane!
+            float orbitAngle = (float) (time % 2400) / 2400.0F * TAU;
+            float orbitRadius = Math.max(0.08F, baseCoreScale * 0.44F);
+            float ox = (float) Math.cos(orbitAngle) * orbitRadius;
+            float oy = (float) Math.sin(orbitAngle) * orbitRadius;
+
+            float yaw = (float) Math.toRadians(params.camera().yaw());
+            float pitch = (float) Math.toRadians(params.camera().pitch());
+            float rightX = (float) Math.cos(yaw);
+            float rightZ = (float) Math.sin(yaw);
+            float upX = -rightZ * (float) Math.sin(pitch);
+            float upY = (float) Math.cos(pitch);
+            float upZ = rightX * (float) Math.sin(pitch);
+
+            float dx = rightX * ox + upX * oy;
+            float dy = upY * oy;
+            float dz = rightZ * ox + upZ * oy;
+            float hybridScale = baseCoreScale * 0.86F;
+
+            renderCore(params, params.type(), params.x() + dx, params.y() + dy, params.z() + dz, hybridScale, angle, frame, alpha, additive, translucent);
+            renderCore(params, params.secondaryType(), params.x() - dx, params.y() - dy, params.z() - dz, hybridScale, -angle, (frame + 16) % FRAMES, alpha, additive, translucent);
+        }
+    }
+
+    private static void renderCore(
+        Params params,
+        CoreType coreType,
+        float px,
+        float py,
+        float pz,
+        float scale,
+        float angle,
+        int frame,
+        float alpha,
+        QuadSink additive,
+        QuadSink translucent
+    ) {
         int strip = 1;
         int blend = ADDITIVE;
         int coreColor = 0xFFFFFF;
-        switch (params.type()) {
+        switch (coreType) {
             case UNSTABLE -> {
                 strip = 6;
                 angle = 0.0F;
@@ -173,9 +232,9 @@ public final class NodeGeometry {
         FacingQuads.strip(
             sinkFor(blend, additive, translucent),
             params.camera(),
-            params.x(),
-            params.y(),
-            params.z(),
+            px,
+            py,
+            pz,
             angle,
             scale,
             FRAMES,

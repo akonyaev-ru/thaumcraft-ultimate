@@ -458,5 +458,25 @@ public final class UltimateRecipes {
                 TcIngredient.item("minecraft:gold_ingot")
             )
         ));
+
+        // === Node Breeding Altar ===
+        TcRecipes.register(new InfusionRecipe(
+            "NodeBreederAltar",
+            "NODE_BREEDING",
+            TcStack.of("thaumcraft:node_breeder"),
+            7,
+            new AspectList().add(Aspect.AURA, 64).add(Aspect.EXCHANGE, 48).add(Aspect.MAGIC, 48).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:node_stabilizer"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
     }
 }

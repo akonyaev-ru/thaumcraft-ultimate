@@ -220,7 +220,15 @@ public final class ScanManager {
         for (Aspect aspect : base.getAspectsSorted()) {
             tags.merge(aspect, Math.max(4, base.getAmount(aspect) / 10));
         }
-        switch (node.getNodeType()) {
+        addNodeTypeScanAspects(tags, node.getNodeType());
+        if (node.getSecondaryNodeType() != null) {
+            addNodeTypeScanAspects(tags, node.getSecondaryNodeType());
+        }
+        return tags.size() > 0 ? tags : null;
+    }
+
+    private static void addNodeTypeScanAspects(AspectList tags, thaumcraft.node.NodeType type) {
+        switch (type) {
             case UNSTABLE -> tags.merge(Aspect.ENTROPY, 4);
             case HUNGRY -> tags.merge(Aspect.HUNGER, 4);
             case TAINTED -> tags.merge(Aspect.TAINT, 4);
@@ -259,7 +267,6 @@ public final class ScanManager {
             default -> {
             }
         }
-        return tags.size() > 0 ? tags : null;
     }
 
     public static boolean hasBeenScanned(Player player, Target target) {

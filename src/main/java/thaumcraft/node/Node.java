@@ -17,6 +17,9 @@ public interface Node extends AspectContainer, NodeView {
 
     void setNodeType(NodeType type);
 
+    default void setSecondaryNodeType(@Nullable NodeType type) {
+    }
+
     @Nullable NodeModifier getNodeModifier();
 
     void setNodeModifier(@Nullable NodeModifier modifier);

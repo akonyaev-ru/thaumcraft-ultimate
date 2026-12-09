@@ -18,6 +18,7 @@ public class NodeJarBlockEntity extends TcBlockEntity implements Node {
     private AspectList aspects = new AspectList();
     private AspectList aspectsBase = new AspectList();
     private NodeType nodeType = NodeType.NORMAL;
+    private @Nullable NodeType secondaryNodeType;
     private @Nullable NodeModifier nodeModifier;
     private String id = "";
     private long animate;
@@ -72,6 +73,19 @@ public class NodeJarBlockEntity extends TcBlockEntity implements Node {
     @Override
     public void setNodeType(NodeType type) {
         nodeType = type;
+        if (secondaryNodeType == nodeType) {
+            secondaryNodeType = null;
+        }
+    }
+
+    @Override
+    public @Nullable NodeType getSecondaryNodeType() {
+        return secondaryNodeType;
+    }
+
+    @Override
+    public void setSecondaryNodeType(@Nullable NodeType type) {
+        secondaryNodeType = type == nodeType ? null : type;
     }
 
     @Override
@@ -149,7 +163,7 @@ public class NodeJarBlockEntity extends TcBlockEntity implements Node {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
         if (drop && level != null) {
-            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, NodeJarItem.create(aspects, nodeType, nodeModifier, id));
+            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, NodeJarItem.create(aspects, nodeType, secondaryNodeType, nodeModifier, id));
             drop = false;
         }
     }
@@ -161,6 +175,7 @@ public class NodeJarBlockEntity extends TcBlockEntity implements Node {
         aspectsBase = input.read("aspectsBase", AspectList.CODEC).orElseGet(AspectList::new);
         id = input.getStringOr("nodeId", "");
         nodeType = input.read("type", NodeType.CODEC).orElse(NodeType.NORMAL);
+        secondaryNodeType = input.read("secondary_type", NodeType.CODEC).orElse(null);
         nodeModifier = input.read("modifier", NodeModifier.CODEC).orElse(null);
     }
 
@@ -171,6 +186,7 @@ public class NodeJarBlockEntity extends TcBlockEntity implements Node {
         output.store("aspectsBase", AspectList.CODEC, aspectsBase);
         output.putString("nodeId", id);
         output.store("type", NodeType.CODEC, nodeType);
+        output.storeNullable("secondary_type", NodeType.CODEC, secondaryNodeType);
         output.storeNullable("modifier", NodeModifier.CODEC, nodeModifier);
     }
 }

@@ -221,6 +221,36 @@ public final class ThaumcraftCommand {
                                 )
                         )
                         .then(
+                            Commands.literal("breed")
+                                .then(
+                                    Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .then(
+                                            Commands.argument("type1", StringArgumentType.word())
+                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(nodeTypeNames(), builder))
+                                                .then(
+                                                    Commands.argument("type2", StringArgumentType.word())
+                                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(nodeTypeNames(), builder))
+                                                        .executes(context -> nodeBreed(
+                                                            context,
+                                                            StringArgumentType.getString(context, "type1"),
+                                                            StringArgumentType.getString(context, "type2"),
+                                                            null
+                                                        ))
+                                                        .then(
+                                                            Commands.argument("modifier", StringArgumentType.word())
+                                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(nodeModifierNames(), builder))
+                                                                .executes(context -> nodeBreed(
+                                                                    context,
+                                                                    StringArgumentType.getString(context, "type1"),
+                                                                    StringArgumentType.getString(context, "type2"),
+                                                                    StringArgumentType.getString(context, "modifier")
+                                                                ))
+                                                        )
+                                                )
+                                        )
+                                )
+                        )
+                        .then(
                             Commands.literal("info")
                                 .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ThaumcraftCommand::nodeInfo))
                         )
@@ -449,6 +479,73 @@ public final class ThaumcraftCommand {
         return 1;
     }
 
+    private static int nodeBreed(CommandContext<CommandSourceStack> context, String type1Name, String type2Name, String modifierName) throws CommandSyntaxException {
+        ServerLevel level = context.getSource().getLevel();
+        BlockPos pos = BlockPosArgument.getLoadedBlockPos(context, "pos");
+        NodeType t1 = findNodeType(type1Name);
+        if (t1 == null) {
+            context.getSource().sendFailure(Component.translatable("commands.thaumcraft.node.unknown_type", type1Name));
+            return 0;
+        }
+        NodeType t2 = findNodeType(type2Name);
+        if (t2 == null) {
+            context.getSource().sendFailure(Component.translatable("commands.thaumcraft.node.unknown_type", type2Name));
+            return 0;
+        }
+        NodeModifier modifier = null;
+        if (modifierName != null && !modifierName.equals("none")) {
+            for (NodeModifier candidate : NodeModifier.values()) {
+                if (candidate.getSerializedName().equals(modifierName)) {
+                    modifier = candidate;
+                }
+            }
+            if (modifier == null) {
+                context.getSource().sendFailure(Component.translatable("commands.thaumcraft.node.unknown_modifier", modifierName));
+                return 0;
+            }
+        }
+        if (!level.isEmptyBlock(pos) && !(level.getBlockEntity(pos) instanceof Node)) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        Random rand = new Random(level.getRandom().nextLong());
+        AspectList a1 = new AspectList();
+        NodeGenerator.applySignatureAspects(t1, a1, rand, 18);
+        AspectList a2 = new AspectList();
+        NodeGenerator.applySignatureAspects(t2, a2, rand, 18);
+        AspectList combined = thaumcraft.ultimate.NodeBreeding.combineAspects(a1, a2, rand);
+        NodeGenerator.createNodeAt(level, pos, t1, modifier, combined);
+        if (level.getBlockEntity(pos) instanceof Node node) {
+            node.setSecondaryNodeType(t2);
+            if (node instanceof NodeBlockEntity be) {
+                be.sync();
+            }
+            Component label = describeNodeTypes(node);
+            context.getSource().sendSuccess(
+                () -> Component.translatable("commands.thaumcraft.node.placed", pos.getX(), pos.getY(), pos.getZ(), label),
+                true
+            );
+            return 1;
+        }
+        return 0;
+    }
+
+    private static NodeType findNodeType(String name) {
+        for (NodeType candidate : NodeType.values()) {
+            if (candidate.getSerializedName().equals(name)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    private static Component describeNodeTypes(Node node) {
+        Component first = Component.translatable(node.getNodeType().getTranslationKey());
+        if (node.getSecondaryNodeType() != null) {
+            return Component.empty().append(first).append(" + ").append(Component.translatable(node.getSecondaryNodeType().getTranslationKey()));
+        }
+        return first;
+    }
+
     private static int nodeInfo(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerLevel level = context.getSource().getLevel();
         BlockPos pos = BlockPosArgument.getLoadedBlockPos(context, "pos");
@@ -461,7 +558,7 @@ public final class ThaumcraftCommand {
         context.getSource().sendSuccess(
             () -> Component.translatable(
                 "commands.thaumcraft.node.info",
-                Component.translatable(node.getNodeType().getTranslationKey()),
+                describeNodeTypes(node),
                 modifierName,
                 describe(node.getAspects()),
                 describe(node.getAspectsBase())

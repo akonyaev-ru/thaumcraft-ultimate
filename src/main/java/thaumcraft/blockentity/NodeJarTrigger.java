@@ -107,6 +107,7 @@ public final class NodeJarTrigger {
                         Node node = (Node) level.getBlockEntity(pos);
                         AspectList aspects = node.getAspects().copy();
                         NodeType type = node.getNodeType();
+                        NodeType secondary = node.getSecondaryNodeType();
                         NodeModifier modifier = node.getNodeModifier();
                         if (level.getRandom().nextFloat() < 0.75F) {
                             if (modifier == null) {
@@ -124,6 +125,7 @@ public final class NodeJarTrigger {
                             jar.setAspects(aspects);
                             jar.setNodeModifier(modifier);
                             jar.setNodeType(type);
+                            jar.setSecondaryNodeType(secondary);
                             jar.setId(id);
                             jar.sync();
                         }

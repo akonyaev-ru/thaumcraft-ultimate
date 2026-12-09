@@ -56,6 +56,7 @@ public abstract class NodeRenderer<T extends BlockEntity> implements BlockEntity
         float yOffset;
         List<NodeGeometry.AspectLayer> layers = List.of();
         NodeGeometry.CoreType type = NodeGeometry.CoreType.NORMAL;
+        @Nullable NodeGeometry.CoreType secondaryType = null;
         NodeGeometry.Modifier modifier = NodeGeometry.Modifier.NONE;
         int viewerTicks;
         long nanoTime;
@@ -105,26 +106,35 @@ public abstract class NodeRenderer<T extends BlockEntity> implements BlockEntity
                     state.needsTranslucent = true;
                 }
             }
-            if (state.type == NodeGeometry.CoreType.DARK
-                || state.type == NodeGeometry.CoreType.TAINTED
-                || state.type == NodeGeometry.CoreType.STORM
-                || state.type == NodeGeometry.CoreType.TEMPORAL
-                || state.type == NodeGeometry.CoreType.ELDRITCH
-                || state.type == NodeGeometry.CoreType.ALCHEMICAL
-                || state.type == NodeGeometry.CoreType.VERDANT
-                || state.type == NodeGeometry.CoreType.RESONANT) {
+            if (isTranslucentCore(state.type) || isTranslucentCore(state.secondaryType)) {
                 state.needsTranslucent = true;
             }
         }
     }
 
+    private static boolean isTranslucentCore(@Nullable NodeGeometry.CoreType type) {
+        return type == NodeGeometry.CoreType.DARK
+            || type == NodeGeometry.CoreType.TAINTED
+            || type == NodeGeometry.CoreType.STORM
+            || type == NodeGeometry.CoreType.TEMPORAL
+            || type == NodeGeometry.CoreType.ELDRITCH
+            || type == NodeGeometry.CoreType.ALCHEMICAL
+            || type == NodeGeometry.CoreType.VERDANT
+            || type == NodeGeometry.CoreType.RESONANT;
+    }
+
     protected static void fillNodeData(State state, AspectList aspects, NodeType type, @Nullable NodeModifier modifier) {
+        fillNodeData(state, aspects, type, null, modifier);
+    }
+
+    protected static void fillNodeData(State state, AspectList aspects, NodeType type, @Nullable NodeType secondaryType, @Nullable NodeModifier modifier) {
         List<NodeGeometry.AspectLayer> layers = new ArrayList<>();
         for (Aspect aspect : aspects.getAspects()) {
             layers.add(new NodeGeometry.AspectLayer(aspect.getColor(), aspects.getAmount(aspect), aspect.getBlend()));
         }
         state.layers = layers;
         state.type = NodeGeometry.CoreType.valueOf(type.name());
+        state.secondaryType = secondaryType == null ? null : NodeGeometry.CoreType.valueOf(secondaryType.name());
         state.modifier = modifier == null ? NodeGeometry.Modifier.NONE : NodeGeometry.Modifier.valueOf(modifier.name());
     }
 
@@ -199,6 +209,7 @@ public abstract class NodeRenderer<T extends BlockEntity> implements BlockEntity
                 state.size,
                 state.layers,
                 state.type,
+                state.secondaryType,
                 state.modifier,
                 state.viewerTicks,
                 state.nanoTime

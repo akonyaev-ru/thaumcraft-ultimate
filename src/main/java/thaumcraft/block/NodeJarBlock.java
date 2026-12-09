@@ -56,6 +56,7 @@ public class NodeJarBlock extends Block implements EntityBlock, WandInteractable
                 NodeJarData data = NodeJarItem.getData(stack);
                 jar.setAspects(aspects);
                 jar.setNodeType(data.type());
+                jar.setSecondaryNodeType(data.secondaryType());
                 jar.setNodeModifier(data.modifier());
                 jar.setId(data.id());
                 jar.sync();
@@ -77,6 +78,7 @@ public class NodeJarBlock extends Block implements EntityBlock, WandInteractable
             jar.setDrop(false);
             AspectList aspects = jar.getAspects().copy();
             NodeType type = jar.getNodeType();
+            NodeType secondary = jar.getSecondaryNodeType();
             NodeModifier modifier = jar.getNodeModifier();
             String id = jar.getId();
             level.setBlock(pos, ModBlocks.AURA_NODE.get().defaultBlockState(), Block.UPDATE_ALL);
@@ -84,6 +86,7 @@ public class NodeJarBlock extends Block implements EntityBlock, WandInteractable
                 node.setAspects(aspects);
                 node.setNodeModifier(modifier);
                 node.setNodeType(type);
+                node.setSecondaryNodeType(secondary);
                 node.setId(id);
                 if (node instanceof NodeBlockEntity released) {
                     released.sync();
