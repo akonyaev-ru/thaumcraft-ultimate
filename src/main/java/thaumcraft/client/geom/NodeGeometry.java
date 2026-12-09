@@ -135,37 +135,37 @@ public final class NodeGeometry {
                 blend = TRANSLUCENT;
                 strip = 7;
                 angle = 0.0F;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case TEMPORAL -> {
                 blend = TRANSLUCENT;
                 strip = 8;
                 angle = 0.0F;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case ELDRITCH -> {
                 blend = TRANSLUCENT;
                 strip = 9;
                 angle = 0.0F;
-                scale *= 1.5F;
+                scale *= 1.15F;
             }
             case ALCHEMICAL -> {
                 blend = TRANSLUCENT;
                 strip = 10;
                 angle = 0.0F;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case VERDANT -> {
                 blend = TRANSLUCENT;
                 strip = 11;
                 angle = 0.0F;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case RESONANT -> {
                 blend = TRANSLUCENT;
                 strip = 12;
                 angle = 0.0F;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             default -> {
             }

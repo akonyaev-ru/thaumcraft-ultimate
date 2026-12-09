@@ -1,360 +1,252 @@
 #!/usr/bin/env python3
-"""Generates 6 custom 32-frame animated 64x64 node core strips in rows 7..12 of nodes.png.
+"""Generates 6 modernized 32-frame 64x64 node strips in rows 7..12 of nodes.png
+directly by compositing, re-hueing, and enhancing the original Thaumcraft 4 strips (rows 0..6)
+and lightningringv.png so all 12 node types share the exact same painterly ethereal style.
 
-Original Thaumcraft 4 rows (0..6 and 31) are preserved untouched.
+Original rows 0..6 and 31 are preserved untouched.
 Row mapping:
-  7  -> STORM      (dark storm eye + crackling cyan lightning arcs)
-  8  -> TEMPORAL   (arcane golden clockwork dial with rotating gear & hands)
-  9  -> ELDRITCH   (blinking violet void eye + orbiting occult rune shards)
-  10 -> ALCHEMICAL (teal/magenta transmutation vortex + bubbling seal)
-  11 -> VERDANT    (blooming 6-petal emerald lotus + drifting golden pollen)
-  12 -> RESONANT   (rotating faceted crystal + expanding harmonic rings)
+  7  -> STORM      (indigo storm core + cyan UNSTABLE sparks + real lightningringv arcs)
+  8  -> TEMPORAL   (amber-bronze smoky core + dual counter-flowing golden PURE ripples)
+  9  -> ELDRITCH   (elongated DARK void rift + violet-crimson corona + reverse HUNGRY mist)
+  10 -> ALCHEMICAL (swirling teal/violet dual-phase TAINTED orb + HUNGRY eddy + motes)
+  11 -> VERDANT    (forest-emerald core + blooming lime PURE rings + golden UNSTABLE pollen)
+  12 -> RESONANT   (astral core + alternating cyan/gold PURE harmonic rings + NORMAL star)
 """
 
 import math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 
 REPO = Path(__file__).resolve().parent.parent
 NODES_PNG = REPO / "src/main/resources/assets/thaumcraft/textures/misc/nodes.png"
+RING_PNG = REPO / "src/main/resources/assets/thaumcraft/textures/item/lightningringv.png"
 
-FRAME_SIZE = 64
-SS = 3  # 3x supersampling -> crisp anti-aliased 64x64 pixel art / painterly glow
-S = FRAME_SIZE * SS  # 192
-CX = CY = S / 2.0
+S = 64
 FRAMES = 32
-TAU = math.tau
 
 
-def downsample(img: Image.Image) -> Image.Image:
-    return img.resize((FRAME_SIZE, FRAME_SIZE), Image.Resampling.LANCZOS)
+def crop_strip(sheet: Image.Image, row: int, frame: int) -> Image.Image:
+    f = frame % FRAMES
+    return sheet.crop((f * S, row * S, (f + 1) * S, (row + 1) * S)).convert("RGBA")
 
 
-def add_glow(base: Image.Image, glow_layer: Image.Image, radius: float = 5.0) -> Image.Image:
-    blurred = glow_layer.filter(ImageFilter.GaussianBlur(radius=radius))
-    out = Image.alpha_composite(base, blurred)
-    return Image.alpha_composite(out, glow_layer)
+def crop_ring(ring_sheet: Image.Image, frame: int) -> Image.Image:
+    f = frame % 16
+    return ring_sheet.crop((f * 256, 0, (f + 1) * 256, 256)).convert("RGBA")
 
 
-def draw_radial_disc(img: Image.Image, r_outer: float, inner_rgba, outer_rgba):
+def colorize_luma(sprite: Image.Image, rgb, alpha_scale: float = 1.0, gamma: float = 1.0) -> Image.Image:
+    """Re-tints a grayscale/colored original TC4 sprite smoothly by luminance while preserving soft alpha."""
+    tr, tg, tb = rgb
+    src = sprite.load()
+    out = Image.new("RGBA", sprite.size, (0, 0, 0, 0))
+    dst = out.load()
+    w, h = sprite.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = src[x, y]
+            if a == 0:
+                continue
+            luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+            if gamma != 1.0:
+                luma = luma ** gamma
+            # Preserve bright white highlights naturally when luma is near 1.0
+            hi = max(0.0, (luma - 0.72) / 0.28)
+            nr = min(255, int((tr * luma) * (1.0 - hi * 0.45) + 255 * (hi * 0.45)))
+            ng = min(255, int((tg * luma) * (1.0 - hi * 0.45) + 255 * (hi * 0.45)))
+            nb = min(255, int((tb * luma) * (1.0 - hi * 0.45) + 255 * (hi * 0.45)))
+            na = min(255, int(a * alpha_scale))
+            dst[x, y] = (nr, ng, nb, na)
+    return out
+
+
+def additive_over(base: Image.Image, layer: Image.Image) -> Image.Image:
+    """Composites glowing layer additively onto RGBA sprite, updating alpha smoothly."""
+    b_px = base.load()
+    l_px = layer.load()
+    out = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    o_px = out.load()
+    w, h = base.size
+    for y in range(h):
+        for x in range(w):
+            br, bg, bb, ba = b_px[x, y]
+            lr, lg, lb, la = l_px[x, y]
+            if la == 0:
+                o_px[x, y] = (br, bg, bb, ba)
+                continue
+            lf = la / 255.0
+            bf = ba / 255.0
+            na = min(1.0, bf + lf * (1.0 - bf * 0.35))
+            if na <= 0:
+                continue
+            # Premultiplied additive glow
+            nr = min(255, int((br * bf + lr * lf) / max(0.001, na)))
+            ng = min(255, int((bg * bf + lg * lf) / max(0.001, na)))
+            nb = min(255, int((bb * bf + lb * lf) / max(0.001, na)))
+            o_px[x, y] = (nr, ng, nb, int(na * 255))
+    return out
+
+
+def soft_disc(radius: float, inner_rgba, outer_rgba, stretch_x: float = 1.0, stretch_y: float = 1.0) -> Image.Image:
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     px = img.load()
+    cx = cy = S / 2.0
     ir, ig, ib, ia = inner_rgba
     or_, og, ob, oa = outer_rgba
-    x0 = max(0, int(CX - r_outer - 1))
-    x1 = min(S, int(CX + r_outer + 2))
-    y0 = max(0, int(CY - r_outer - 1))
-    y1 = min(S, int(CY + r_outer + 2))
-    for y in range(y0, y1):
-        dy = y - CY
-        for x in range(x0, x1):
-            dx = x - CX
+    for y in range(S):
+        dy = (y - cy) / stretch_y
+        for x in range(S):
+            dx = (x - cx) / stretch_x
             d = math.hypot(dx, dy)
-            if d <= r_outer:
-                t = (d / r_outer) ** 1.4
-                r = int(ir + (or_ - ir) * t)
-                g = int(ig + (og - ig) * t)
-                b = int(ib + (ob - ib) * t)
-                a = int(ia + (oa - ia) * t)
-                px[x, y] = (r, g, b, a)
+            if d < radius:
+                t = (d / radius) ** 1.6
+                px[x, y] = (
+                    int(ir + (or_ - ir) * t),
+                    int(ig + (og - ig) * t),
+                    int(ib + (ob - ib) * t),
+                    int(ia + (oa - ia) * t),
+                )
+    return img
 
 
-def render_storm(f: int) -> Image.Image:
-    """Row 7: Deep storm-navy eye laced with crackling jagged cyan lightning bolts."""
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw_radial_disc(base, 64, (8, 22, 52, 245), (12, 48, 92, 0))
-    draw_radial_disc(base, 40, (6, 16, 40, 250), (14, 42, 86, 200))
-
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-
-    phase = (f / FRAMES) * TAU
-    # Outer crackling electric ring
-    ring_pts = []
-    for i in range(28):
-        a = (i / 28.0) * TAU + phase * 0.5
-        jitter = math.sin(i * 3.7 + f * 1.9) * 5.5 + math.cos(i * 7.1 - f * 2.3) * 3.0
-        r = 46 + jitter
-        ring_pts.append((CX + math.cos(a) * r, CY + math.sin(a) * r))
-    ring_pts.append(ring_pts[0])
-    gd.line(ring_pts, fill=(70, 225, 255, 235), width=5)
-    gd.line(ring_pts, fill=(220, 252, 255, 255), width=2)
-
-    # 5 jagged radial lightning bolts snapping outward
-    for b in range(5):
-        base_angle = (b / 5.0) * TAU + phase + math.sin(f * 0.8 + b * 2.1) * 0.25
-        pts = [(CX, CY)]
-        for step in range(1, 7):
-            frac = step / 6.0
-            r = 8 + frac * 72
-            jag = math.sin(step * 4.3 + b * 3.1 + f * 2.7) * (10.0 * frac)
-            a = base_angle + jag / max(18.0, r)
-            pts.append((CX + math.cos(a) * r, CY + math.sin(a) * r))
-        gd.line(pts, fill=(45, 200, 255, 230), width=6)
-        gd.line(pts, fill=(235, 255, 255, 255), width=2)
-
-    # Bright electric core spark
-    r_core = 12 + math.sin(phase * 4) * 3
-    gd.ellipse([CX - r_core, CY - r_core, CX + r_core, CY + r_core], fill=(225, 252, 255, 255))
-
-    return downsample(add_glow(base, glow, radius=5.0))
+def scale_center(img: Image.Image, factor: float, angle: float = 0.0) -> Image.Image:
+    ns = max(4, int(round(S * factor)))
+    resized = img.resize((ns, ns), Image.Resampling.BICUBIC)
+    if angle != 0.0:
+        resized = resized.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True)
+    canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ox = (S - resized.width) // 2
+    oy = (S - resized.height) // 2
+    canvas.alpha_composite(resized, (ox, oy))
+    return canvas
 
 
-def render_temporal(f: int) -> Image.Image:
-    """Row 8: Arcane golden clockwork astrolabe with rotating gear & sweeping hands."""
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw_radial_disc(base, 66, (30, 20, 8, 245), (56, 36, 10, 0))
-    draw_radial_disc(base, 48, (24, 15, 6, 248), (44, 28, 10, 225))
-
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-
-    phase = (f / FRAMES) * TAU
-    # Outer rotating cog/gear teeth
-    teeth = 12
-    gear_pts = []
-    for i in range(teeth * 2):
-        a0 = (i / (teeth * 2.0)) * TAU + phase * 0.5
-        a1 = ((i + 0.5) / (teeth * 2.0)) * TAU + phase * 0.5
-        r = 62 if i % 2 == 0 else 52
-        gear_pts.append((CX + math.cos(a0) * r, CY + math.sin(a0) * r))
-        gear_pts.append((CX + math.cos(a1) * r, CY + math.sin(a1) * r))
-    gear_pts.append(gear_pts[0])
-    gd.line(gear_pts, fill=(255, 204, 72, 245), width=4)
-
-    # Inner clock rim
-    gd.ellipse([CX - 46, CY - 46, CX + 46, CY + 46], outline=(255, 222, 115, 255), width=4)
-    gd.ellipse([CX - 34, CY - 34, CX + 34, CY + 34], outline=(190, 140, 48, 180), width=2)
-
-    # 12 hour ticks
-    for h in range(12):
-        a = (h / 12.0) * TAU - math.pi / 2
-        r0 = 36 if h % 3 == 0 else 40
-        r1 = 45
-        w = 4 if h % 3 == 0 else 2
-        gd.line(
-            [(CX + math.cos(a) * r0, CY + math.sin(a) * r0), (CX + math.cos(a) * r1, CY + math.sin(a) * r1)],
-            fill=(255, 232, 150, 250),
-            width=w,
-        )
-
-    # Minute hand (full 360° sweep in 32 frames) & hour hand (slower counter-harmonic)
-    a_min = phase - math.pi / 2
-    a_hr = -phase * 0.5 - math.pi / 6
-    gd.line([(CX, CY), (CX + math.cos(a_min) * 38, CY + math.sin(a_min) * 38)], fill=(255, 248, 205, 255), width=5)
-    gd.line([(CX, CY), (CX + math.cos(a_hr) * 26, CY + math.sin(a_hr) * 26)], fill=(255, 180, 55, 255), width=6)
-
-    # Center jewel pivot
-    gd.ellipse([CX - 7, CY - 7, CX + 7, CY + 7], fill=(255, 248, 210, 255))
-
-    return downsample(add_glow(base, glow, radius=4.0))
+def build_storm(sheet: Image.Image, ring_sheet: Image.Image, f: int) -> Image.Image:
+    # Dark stormy core (soft feathered, like DARK's contrast)
+    out = soft_disc(20, (8, 22, 48, 235), (14, 46, 88, 0))
+    # Original HUNGRY turbulent cloud ring tinted deep storm-cyan
+    hungry = colorize_luma(crop_strip(sheet, 3, f), (55, 195, 255), alpha_scale=0.65)
+    hungry = scale_center(hungry, 0.88, angle=f * (360.0 / FRAMES))
+    out = additive_over(out, hungry)
+    # Original lightningringv.png scaled cleanly inside the node
+    ring = crop_ring(ring_sheet, f // 2).resize((S, S), Image.Resampling.BICUBIC)
+    ring = colorize_luma(ring, (110, 238, 255), alpha_scale=0.95)
+    out = additive_over(out, ring)
+    # Original UNSTABLE crackling spark core on top
+    unstable = colorize_luma(crop_strip(sheet, 6, f), (185, 248, 255), alpha_scale=0.95)
+    out = additive_over(out, unstable)
+    return out
 
 
-def render_eldritch(f: int) -> Image.Image:
-    """Row 9: Unblinking/pulsing Eldritch Void Eye + 6 orbiting violet rune shards."""
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw_radial_disc(base, 72, (16, 4, 30, 245), (30, 6, 54, 0))
-
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    phase = (f / FRAMES) * TAU
-
-    # Almond/eye outer contour (blinks/squints slightly)
-    eye_h = 34 + math.sin(phase * 2) * 5
-    eye_w = 58
-    top_pts = []
-    bot_pts = []
-    for i in range(25):
-        t = (i / 24.0) * 2.0 - 1.0  # -1..1
-        x = CX + t * eye_w
-        y_off = (1.0 - t * t) * eye_h
-        top_pts.append((x, CY - y_off))
-        bot_pts.append((x, CY + y_off))
-    eye_poly = top_pts + list(reversed(bot_pts))
-
-    # Fill eye sclera with dark eldritch violet, then glowing iris, then pitch-black vertical slit pupil
-    bd = ImageDraw.Draw(base)
-    bd.polygon(eye_poly, fill=(38, 10, 68, 250))
-
-    # Glowing purple-magenta iris
-    ir_r = 25 + math.sin(phase * 2) * 2
-    gd.ellipse([CX - ir_r, CY - ir_r, CX + ir_r, CY + ir_r], fill=(165, 55, 255, 245))
-    gd.ellipse([CX - ir_r * 0.72, CY - ir_r * 0.72, CX + ir_r * 0.72, CY + ir_r * 0.72], fill=(228, 125, 255, 255))
-
-    # Eye outline glow
-    gd.line(eye_poly + [eye_poly[0]], fill=(205, 110, 255, 255), width=4)
-
-    # 6 orbiting eldritch diamond rune shards
-    for k in range(6):
-        a = -phase + (k / 6.0) * TAU
-        rx = CX + math.cos(a) * 68
-        ry = CY + math.sin(a) * 68
-        sz = 7 + math.sin(phase * 2 + k) * 2
-        shard = [(rx, ry - sz), (rx + sz * 0.65, ry), (rx, ry + sz), (rx - sz * 0.65, ry)]
-        gd.polygon(shard, fill=(215, 130, 255, 240))
-
-    combined = add_glow(base, glow, radius=5.0)
-    # Draw pitch-black vertical slit pupil on top so it stays razor-dark!
-    cd = ImageDraw.Draw(combined)
-    slit_w = 5.5 + math.sin(phase) * 2.0
-    slit_h = 22.0
-    slit = [(CX, CY - slit_h), (CX + slit_w, CY), (CX, CY + slit_h), (CX - slit_w, CY)]
-    cd.polygon(slit, fill=(4, 0, 10, 255))
-
-    return downsample(combined)
+def build_temporal(sheet: Image.Image, _ring: Image.Image, f: int) -> Image.Image:
+    # Warm smoky amber-bronze orb derived from TAINTED
+    out = soft_disc(21, (36, 22, 6, 230), (64, 38, 8, 0))
+    smoke = colorize_luma(crop_strip(sheet, 5, f), (175, 115, 28), alpha_scale=0.68, gamma=1.1)
+    smoke = scale_center(smoke, 0.92)
+    out = Image.alpha_composite(out, smoke)
+    # Two counter-rotating PURE feathered ripples in antique gold (offset by 16 frames -> endless chrono-pulse)
+    p1 = colorize_luma(crop_strip(sheet, 4, f), (255, 212, 92), alpha_scale=0.92)
+    p1 = scale_center(p1, 0.96, angle=f * (180.0 / FRAMES))
+    p2 = colorize_luma(crop_strip(sheet, 4, (FRAMES - f) % FRAMES), (255, 168, 52), alpha_scale=0.70)
+    p2 = scale_center(p2, 0.72, angle=-f * (180.0 / FRAMES))
+    out = additive_over(out, p1)
+    out = additive_over(out, p2)
+    # Crisp bright NORMAL core spark
+    core = colorize_luma(crop_strip(sheet, 1, f), (255, 242, 185), alpha_scale=0.95)
+    out = additive_over(out, core)
+    return out
 
 
-def render_alchemical(f: int) -> Image.Image:
-    """Row 10: Swirling teal/magenta transmutation vortex + inscribed hexagram + bubbles."""
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw_radial_disc(base, 68, (8, 34, 32, 245), (14, 52, 48, 0))
-    draw_radial_disc(base, 46, (6, 26, 28, 248), (12, 44, 46, 210))
-
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    phase = (f / FRAMES) * TAU
-
-    # 3 swirling spiral vortex arms (alternating teal & magenta)
-    for arm in range(3):
-        pts = []
-        col = (42, 255, 205, 240) if arm != 1 else (230, 90, 255, 235)
-        for s in range(28):
-            frac = s / 27.0
-            r = 6 + frac * 62
-            a = phase + (arm / 3.0) * TAU + frac * 3.1
-            pts.append((CX + math.cos(a) * r, CY + math.sin(a) * r))
-        gd.line(pts, fill=col, width=5)
-
-    # Counter-rotating alchemical transmutation triangles (Star of Alchemy)
-    for sign, col in ((1, (90, 255, 225, 220)), (-1, (240, 130, 255, 205))):
-        tri = []
-        for v in range(3):
-            a = sign * phase * 0.5 + (v / 3.0) * TAU + (0 if sign == 1 else math.pi / 3)
-            tri.append((CX + math.cos(a) * 44, CY + math.sin(a) * 44))
-        tri.append(tri[0])
-        gd.line(tri, fill=col, width=3)
-
-    # Bubbling alchemical droplets
-    for b in range(6):
-        b_phase = ((f / FRAMES) + b / 6.0) % 1.0
-        angle = b * 1.15 + phase * 0.3
-        r = 16 + b_phase * 54
-        bx = CX + math.cos(angle) * r
-        by = CY + math.sin(angle) * r
-        br = max(2.0, (1.0 - b_phase) * 7.5)
-        alpha = int(255 * math.sin(b_phase * math.pi))
-        gd.ellipse([bx - br, by - br, bx + br, by + br], outline=(170, 255, 240, alpha), width=2)
-
-    return downsample(add_glow(base, glow, radius=4.5))
+def build_eldritch(sheet: Image.Image, _ring: Image.Image, f: int) -> Image.Image:
+    # Evolved DARK node: spiky abyssal corona shifted toward crimson-violet + subtle swirling HUNGRY haze
+    dark = crop_strip(sheet, 2, f)
+    corona = colorize_luma(dark, (178, 52, 255), alpha_scale=1.0, gamma=0.9)
+    corona = scale_center(corona, 1.12, angle=-f * (90.0 / FRAMES))
+    out = soft_disc(24, (22, 4, 36, 200), (42, 6, 68, 0))
+    out = Image.alpha_composite(out, corona)
+    # Subtle outer abyssal mist from HUNGRY rotating backwards
+    mist = colorize_luma(crop_strip(sheet, 3, (FRAMES - f) % FRAMES), (140, 32, 215), alpha_scale=0.45)
+    mist = scale_center(mist, 1.05, angle=-f * (180.0 / FRAMES))
+    out = additive_over(out, mist)
+    # Organic vertical void rift in the center (soft feathered, subtly breathing — matches DARK's black hole)
+    pulse = 1.0 + math.sin((f / FRAMES) * math.tau) * 0.14
+    rift_glow = soft_disc(13.5, (230, 95, 255, 220), (120, 20, 210, 0), stretch_x=0.68 * pulse, stretch_y=1.18)
+    out = additive_over(out, rift_glow)
+    rift = soft_disc(10.5, (4, 0, 10, 255), (12, 0, 24, 0), stretch_x=0.48 * pulse, stretch_y=1.08)
+    out = Image.alpha_composite(out, rift)
+    return out
 
 
-def render_verdant(f: int) -> Image.Image:
-    """Row 11: Blooming 6-petal emerald lotus mandala + golden pollen motes."""
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw_radial_disc(base, 66, (8, 42, 16, 245), (14, 62, 22, 0))
-
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    phase = (f / FRAMES) * TAU
-    breathe = 1.0 + math.sin(phase) * 0.11
-
-    # 6 outer emerald petals + 6 inner lime petals
-    for layer, (count, r_len, r_wid, rot, col_fill, col_edge) in enumerate([
-        (6, 62 * breathe, 20, phase * 0.25, (28, 175, 65, 220), (110, 255, 130, 250)),
-        (6, 40 * breathe, 14, -phase * 0.25 + math.pi / 6, (85, 235, 100, 230), (210, 255, 165, 255)),
-    ]):
-        for p in range(count):
-            a = rot + (p / count) * TAU
-            ca, sa = math.cos(a), math.sin(a)
-            pa, qa = -sa, ca
-            pts = [
-                (CX + ca * 8, CY + sa * 8),
-                (CX + ca * (r_len * 0.55) + pa * r_wid, CY + sa * (r_len * 0.55) + qa * r_wid),
-                (CX + ca * r_len, CY + sa * r_len),
-                (CX + ca * (r_len * 0.55) - pa * r_wid, CY + sa * (r_len * 0.55) - qa * r_wid),
-            ]
-            gd.polygon(pts, fill=col_fill)
-            gd.line(pts + [pts[0]], fill=col_edge, width=3)
-
-    # Golden blooming heart
-    hr = 13 + math.sin(phase * 2) * 2
-    gd.ellipse([CX - hr, CY - hr, CX + hr, CY + hr], fill=(255, 235, 115, 255))
-
-    # Drifting golden pollen motes
-    for m in range(8):
-        mp = ((f / FRAMES) + m / 8.0) % 1.0
-        a = (m / 8.0) * TAU + mp * 0.7
-        r = 24 + mp * 52
-        mx = CX + math.cos(a) * r
-        my = CY + math.sin(a) * r
-        al = int(255 * math.sin(mp * math.pi))
-        gd.ellipse([mx - 3.5, my - 3.5, mx + 3.5, my + 3.5], fill=(255, 245, 145, al))
-
-    return downsample(add_glow(base, glow, radius=4.0))
+def build_alchemical(sheet: Image.Image, _ring: Image.Image, f: int) -> Image.Image:
+    # Alchemical cousin of TAINTED: dual swirling transmutation clouds (emerald-teal + magenta)
+    out = soft_disc(22, (6, 30, 30, 225), (12, 48, 46, 0))
+    t1 = colorize_luma(crop_strip(sheet, 5, f), (38, 245, 198), alpha_scale=0.90)
+    t1 = scale_center(t1, 1.02, angle=f * (180.0 / FRAMES))
+    t2 = colorize_luma(crop_strip(sheet, 5, (f + 16) % FRAMES), (218, 72, 255), alpha_scale=0.68)
+    t2 = scale_center(t2, 0.84, angle=-f * (180.0 / FRAMES))
+    out = Image.alpha_composite(out, t1)
+    out = additive_over(out, t2)
+    # Swirling transmutation eddy from HUNGRY + fine sparks from UNSTABLE
+    eddy = colorize_luma(crop_strip(sheet, 3, f), (95, 255, 220), alpha_scale=0.50)
+    eddy = scale_center(eddy, 0.82, angle=f * (360.0 / FRAMES))
+    out = additive_over(out, eddy)
+    sparks = colorize_luma(crop_strip(sheet, 6, (f + 8) % FRAMES), (190, 255, 245), alpha_scale=0.75)
+    out = additive_over(out, sparks)
+    return out
 
 
-def render_resonant(f: int) -> Image.Image:
-    """Row 12: Rotating faceted harmonic crystal + 2 expanding concentric resonance waves."""
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw_radial_disc(base, 64, (14, 24, 48, 242), (20, 38, 72, 0))
+def build_verdant(sheet: Image.Image, _ring: Image.Image, f: int) -> Image.Image:
+    # Living botanical twin of PURE: deep moss-green core + blooming emerald PURE rings + golden pollen motes
+    out = soft_disc(20, (8, 36, 14, 225), (16, 58, 22, 0))
+    aura = colorize_luma(crop_strip(sheet, 0, f), (38, 198, 68), alpha_scale=0.55)
+    aura = scale_center(aura, 0.72)
+    out = Image.alpha_composite(out, aura)
+    # Feathered PURE petals blooming in bright spring-lime
+    pure = colorize_luma(crop_strip(sheet, 4, f), (112, 255, 118), alpha_scale=0.95)
+    pure = scale_center(pure, 1.0, angle=f * (90.0 / FRAMES))
+    out = additive_over(out, pure)
+    # Warm golden pollen motes from UNSTABLE
+    pollen = colorize_luma(crop_strip(sheet, 6, f), (255, 234, 118), alpha_scale=0.88)
+    out = additive_over(out, pollen)
+    return out
 
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    phase = (f / FRAMES) * TAU
 
-    # 2 expanding harmonic shockwave rings (seamless loop every 16 frames)
-    for w_idx in range(2):
-        wp = ((f / (FRAMES / 2.0)) + w_idx * 0.5) % 1.0
-        r = 20 + wp * 58
-        al = int(245 * math.sin(wp * math.pi))
-        col = (115, 225, 255, al) if w_idx == 0 else (255, 226, 130, al)
-        gd.ellipse([CX - r, CY - r, CX + r, CY + r], outline=col, width=4)
-
-    # Rotating faceted 3D-like octahedron crystal in the center
-    spin = phase
-    top = (CX, CY - 38)
-    bot = (CX, CY + 38)
-    # 4 equatorial vertices projected in 3D
-    eq = []
-    for k in range(4):
-        a = spin + k * (math.pi / 2)
-        ex = CX + math.cos(a) * 26
-        ey = CY + math.sin(a) * 8
-        eq.append((ex, ey, math.sin(a)))
-
-    # Draw back-to-front facets with sky-blue / gold harmonic shading
-    for k in range(4):
-        v0 = eq[k]
-        v1 = eq[(k + 1) % 4]
-        depth = (v0[2] + v1[2]) * 0.5
-        if depth >= -0.15:
-            shade = 0.65 + 0.35 * max(0.0, depth)
-            c_top = (int(120 * shade + 70), int(215 * shade + 40), 255, 235)
-            c_bot = (int(230 * shade + 25), int(195 * shade + 35), int(115 * shade + 30), 235)
-            gd.polygon([top, (v0[0], v0[1]), (v1[0], v1[1])], fill=c_top)
-            gd.polygon([bot, (v0[0], v0[1]), (v1[0], v1[1])], fill=c_bot)
-            gd.line([top, (v0[0], v0[1]), bot], fill=(240, 252, 255, 255), width=3)
-            gd.line([(v0[0], v0[1]), (v1[0], v1[1])], fill=(255, 246, 200, 255), width=3)
-
-    return downsample(add_glow(base, glow, radius=4.0))
+def build_resonant(sheet: Image.Image, _ring: Image.Image, f: int) -> Image.Image:
+    # Harmonic astral cousin of NORMAL + PURE: alternating sky-blue and pale-gold resonance waves
+    out = soft_disc(20, (12, 24, 48, 220), (18, 40, 76, 0))
+    w1 = colorize_luma(crop_strip(sheet, 4, f), (98, 226, 255), alpha_scale=0.92)
+    w2 = colorize_luma(crop_strip(sheet, 4, (f + 16) % FRAMES), (255, 226, 138), alpha_scale=0.82)
+    w2 = scale_center(w2, 0.86)
+    out = additive_over(out, w1)
+    out = additive_over(out, w2)
+    # Crisp luminous NORMAL star heart with subtle breathing aura
+    star = colorize_luma(crop_strip(sheet, 1, f), (232, 248, 255), alpha_scale=1.0)
+    star = scale_center(star, 1.15)
+    out = additive_over(out, star)
+    return out
 
 
 def main():
     sheet = Image.open(NODES_PNG).convert("RGBA")
+    ring_sheet = Image.open(RING_PNG).convert("RGBA")
     assert sheet.size == (2048, 2048), f"Unexpected nodes.png size: {sheet.size}"
 
-    generators = {
-        7: render_storm,
-        8: render_temporal,
-        9: render_eldritch,
-        10: render_alchemical,
-        11: render_verdant,
-        12: render_resonant,
+    # Read from an immutable snapshot of original rows 0..6
+    source = sheet.copy()
+
+    builders = {
+        7: build_storm,
+        8: build_temporal,
+        9: build_eldritch,
+        10: build_alchemical,
+        11: build_verdant,
+        12: build_resonant,
     }
 
-    for row, fn in generators.items():
+    for row, fn in builders.items():
         for frame in range(FRAMES):
-            sprite = fn(frame)
-            sheet.paste(sprite, (frame * FRAME_SIZE, row * FRAME_SIZE))
+            sprite = fn(source, ring_sheet, frame)
+            sheet.paste(sprite, (frame * S, row * S))
         print(f"Generated row {row} ({fn.__name__}) — {FRAMES} frames")
 
     sheet.save(NODES_PNG)

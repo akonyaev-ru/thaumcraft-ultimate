@@ -111,32 +111,32 @@ public final class NodeRendering {
             case STORM -> {
                 blend = BLEND_TRANSLUCENT;
                 strip = 7;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case TEMPORAL -> {
                 blend = BLEND_TRANSLUCENT;
                 strip = 8;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case ELDRITCH -> {
                 blend = BLEND_TRANSLUCENT;
                 strip = 9;
-                scale *= 1.5F;
+                scale *= 1.15F;
             }
             case ALCHEMICAL -> {
                 blend = BLEND_TRANSLUCENT;
                 strip = 10;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case VERDANT -> {
                 blend = BLEND_TRANSLUCENT;
                 strip = 11;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
             case RESONANT -> {
                 blend = BLEND_TRANSLUCENT;
                 strip = 12;
-                scale *= 1.45F;
+                scale *= 1.15F;
             }
         }
         int centerStrip = strip;
