@@ -109,29 +109,34 @@ public final class NodeRendering {
                 strip = 3;
             }
             case STORM -> {
-                strip = 6;
-                coreColor = 0x55DDFF;
+                blend = BLEND_TRANSLUCENT;
+                strip = 7;
+                scale *= 1.45F;
             }
             case TEMPORAL -> {
-                strip = 4;
-                coreColor = 0xFFD452;
+                blend = BLEND_TRANSLUCENT;
+                strip = 8;
+                scale *= 1.45F;
             }
             case ELDRITCH -> {
                 blend = BLEND_TRANSLUCENT;
-                strip = 2;
-                coreColor = 0xA855FF;
+                strip = 9;
+                scale *= 1.5F;
             }
             case ALCHEMICAL -> {
-                strip = 5;
-                coreColor = 0x44FFCC;
+                blend = BLEND_TRANSLUCENT;
+                strip = 10;
+                scale *= 1.45F;
             }
             case VERDANT -> {
-                strip = 4;
-                coreColor = 0x66FF77;
+                blend = BLEND_TRANSLUCENT;
+                strip = 11;
+                scale *= 1.45F;
             }
             case RESONANT -> {
-                strip = 1;
-                coreColor = 0x88DDFF;
+                blend = BLEND_TRANSLUCENT;
+                strip = 12;
+                scale *= 1.45F;
             }
         }
         int centerStrip = strip;

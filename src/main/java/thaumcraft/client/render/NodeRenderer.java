@@ -107,7 +107,12 @@ public abstract class NodeRenderer<T extends BlockEntity> implements BlockEntity
             }
             if (state.type == NodeGeometry.CoreType.DARK
                 || state.type == NodeGeometry.CoreType.TAINTED
-                || state.type == NodeGeometry.CoreType.ELDRITCH) {
+                || state.type == NodeGeometry.CoreType.STORM
+                || state.type == NodeGeometry.CoreType.TEMPORAL
+                || state.type == NodeGeometry.CoreType.ELDRITCH
+                || state.type == NodeGeometry.CoreType.ALCHEMICAL
+                || state.type == NodeGeometry.CoreType.VERDANT
+                || state.type == NodeGeometry.CoreType.RESONANT) {
                 state.needsTranslucent = true;
             }
         }
