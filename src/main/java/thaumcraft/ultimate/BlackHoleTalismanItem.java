@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 
 public class BlackHoleTalismanItem extends Item {
     public BlackHoleTalismanItem(Properties properties) {
@@ -106,7 +107,8 @@ public class BlackHoleTalismanItem extends Item {
             return InteractionResult.PASS;
         }
         BlockPos placePos = context.getClickedPos().relative(context.getClickedFace());
-        BlockPlaceContext placeCtx = new BlockPlaceContext(level, player, context.getHand(), new ItemStack(blockItem), context.getHitResult());
+        BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), context.getClickedPos(), context.isInside());
+        BlockPlaceContext placeCtx = new BlockPlaceContext(level, player, context.getHand(), new ItemStack(blockItem), hit);
         if (!placeCtx.canPlace()) {
             return InteractionResult.PASS;
         }
