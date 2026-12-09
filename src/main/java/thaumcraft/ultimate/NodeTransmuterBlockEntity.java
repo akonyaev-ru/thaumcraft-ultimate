@@ -253,11 +253,4 @@ public class NodeTransmuterBlockEntity extends TcBlockEntity {
         super.saveAdditional(output);
         output.store("catalyst", ItemStack.OPTIONAL_CODEC, catalyst);
     }
-
-    private void sync() {
-        setChanged();
-        if (level != null && !level.isClientSide()) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-        }
-    }
 }

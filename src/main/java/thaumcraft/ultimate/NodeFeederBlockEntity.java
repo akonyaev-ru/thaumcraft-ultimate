@@ -97,7 +97,7 @@ public class NodeFeederBlockEntity extends TcBlockEntity {
             if (phialAspects == null || phialAspects.size() == 0) {
                 return false;
             }
-            Aspect aspect = phialAspects.getAspects()[0];
+            Aspect aspect = phialAspects.getAspects().get(0);
             return feedSingleAspect(level, player, stack, node, aspect, 6, true);
         }
 
@@ -107,7 +107,7 @@ public class NodeFeederBlockEntity extends TcBlockEntity {
             if (crystalAspects == null || crystalAspects.size() == 0) {
                 return false;
             }
-            Aspect aspect = crystalAspects.getAspects()[0];
+            Aspect aspect = crystalAspects.getAspects().get(0);
             return feedSingleAspect(level, player, stack, node, aspect, 3, false);
         }
 
