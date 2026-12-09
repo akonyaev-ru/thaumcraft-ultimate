@@ -78,8 +78,11 @@ public class Thaumcraft {
         ModRecipes.register(modEventBus);
         ModCapabilities.register();
         ModPayloads.register();
+        thaumcraft.ultimate.UltimateWands.init();
         ConfigRecipes.init();
+        thaumcraft.ultimate.UltimateRecipes.init();
         ConfigResearch.init();
+        thaumcraft.ultimate.UltimateResearch.init();
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

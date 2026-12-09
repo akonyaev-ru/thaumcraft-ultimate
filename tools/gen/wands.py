@@ -12,6 +12,8 @@ CAPS = {
     "inert_thaumium": "wand_cap_thaumium_inert",
     "void": "wand_cap_void",
     "inert_void": "wand_cap_void_inert",
+    "ultimate_astral": "wand_cap_ultimate_astral",
+    "inert_ultimate_astral": "wand_cap_ultimate_astral_inert",
 }
 
 RODS = {
@@ -23,6 +25,7 @@ RODS = {
     "reed": "reed",
     "blazing": "blaze",
     "bone": "bone",
+    "ultimate_astral": "ultimate_astral",
 }
 
 

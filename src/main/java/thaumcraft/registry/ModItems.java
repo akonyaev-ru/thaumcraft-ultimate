@@ -240,6 +240,8 @@ public final class ModItems {
     public static final DeferredItem<Item> INERT_THAUMIUM_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "inert_thaumium_wand_cap");
     public static final DeferredItem<Item> VOID_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "void_wand_cap");
     public static final DeferredItem<Item> INERT_VOID_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "inert_void_wand_cap");
+    public static final DeferredItem<Item> ULTIMATE_ASTRAL_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_astral_wand_cap");
+    public static final DeferredItem<Item> INERT_ULTIMATE_ASTRAL_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "inert_ultimate_astral_wand_cap");
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");
@@ -257,6 +259,8 @@ public final class ModItems {
     public static final DeferredItem<Item> BLAZING_STAFF_CORE = RegistryHelper.registerSimpleItem(ITEMS, "blazing_staff_core");
     public static final DeferredItem<Item> BONE_STAFF_CORE = RegistryHelper.registerSimpleItem(ITEMS, "bone_staff_core");
     public static final DeferredItem<Item> PRIMAL_STAFF_CORE = RegistryHelper.registerSimpleItem(ITEMS, "primal_staff_core");
+    public static final DeferredItem<Item> ULTIMATE_ASTRAL_ROD = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_astral_rod");
+    public static final DeferredItem<Item> ULTIMATE_ASTRAL_STAFF_CORE = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_astral_staff_core");
     public static final DeferredItem<ThaumometerItem> THAUMOMETER = RegistryHelper.registerItem(ITEMS, "thaumometer", ThaumometerItem::new, ThaumometerItem::properties);
     public static final DeferredItem<GogglesItem> GOGGLES_OF_REVEALING = RegistryHelper.registerItem(ITEMS, "goggles_of_revealing", GogglesItem::new, GogglesItem::properties);
     public static final DeferredItem<ScribingToolsItem> SCRIBING_TOOLS = RegistryHelper.registerItem(ITEMS, "scribing_tools", ScribingToolsItem::new, ScribingToolsItem::properties);
