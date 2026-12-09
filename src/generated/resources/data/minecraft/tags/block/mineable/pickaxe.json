@@ -206,11 +206,19 @@
       "required": false
     },
     {
+      "id": "thaumcraft:node_feeder",
+      "required": false
+    },
+    {
       "id": "thaumcraft:node_stabilizer",
       "required": false
     },
     {
       "id": "thaumcraft:node_transducer",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:node_transmuter",
       "required": false
     },
     {
@@ -251,6 +259,10 @@
     },
     {
       "id": "thaumcraft:thaumium_block",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:transvector_dislocator",
       "required": false
     },
     {

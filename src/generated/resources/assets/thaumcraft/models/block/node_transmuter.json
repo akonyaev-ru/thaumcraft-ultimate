@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/node_transmuter_top",
+    "side": "thaumcraft:block/node_transmuter_side",
+    "bottom": "thaumcraft:block/node_transmuter_bottom"
+  }
+}

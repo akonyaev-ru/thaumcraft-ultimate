@@ -47,6 +47,7 @@ ITEMS = {
     "uncommon_loot_bag": "lootbagunc",
     "rare_loot_bag": "lootbagrare",
     "balanced_shard": "shard_balanced",
+    "transvector_binder": "transvector_binder",
 }
 
 

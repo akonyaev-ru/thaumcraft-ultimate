@@ -3,6 +3,7 @@ package thaumcraft.ultimate;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.ItemStack;
@@ -34,6 +35,12 @@ public final class UltimateKeys {
         "sky_pearl_target",
         GlobalPos.CODEC,
         GlobalPos.STREAM_CODEC
+    );
+
+    public static final StackKey<BlockPos> BINDER_SOURCE = StackKey.register(
+        "transvector_binder_source",
+        BlockPos.CODEC,
+        BlockPos.STREAM_CODEC
     );
 
     private UltimateKeys() {

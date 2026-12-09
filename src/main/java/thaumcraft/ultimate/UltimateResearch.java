@@ -73,6 +73,50 @@ public final class UltimateResearch {
             .registerResearchItem();
 
         new ResearchItem(
+            "NODE_TRANSMUTER",
+            CATEGORY,
+            new AspectList().add(Aspect.EXCHANGE, 10).add(Aspect.AURA, 10).add(Aspect.MAGIC, 8).add(Aspect.ORDER, 8),
+            -4, -2, 2,
+            TcStack.of("thaumcraft:node_transmuter")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.NODE_TRANSMUTER.1"),
+                ResearchPage.text("tc.research_page.NODE_TRANSMUTER.2"),
+                ResearchPage.infusion("NodeTransmuter")
+            )
+            .setParents("NODE_BREEDING")
+            .registerResearchItem();
+
+        new ResearchItem(
+            "NODE_FEEDER",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 10).add(Aspect.LIFE, 8).add(Aspect.CRYSTAL, 8),
+            2, -2, 2,
+            TcStack.of("thaumcraft:node_feeder")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.NODE_FEEDER.1"),
+                ResearchPage.infusion("NodeFeeder")
+            )
+            .setParents("ULTIMATE_NODES")
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TRANSVECTOR_DISLOCATOR",
+            CATEGORY,
+            new AspectList().add(Aspect.TRAVEL, 10).add(Aspect.EXCHANGE, 8).add(Aspect.MECHANISM, 8),
+            4, -2, 2,
+            TcStack.of("thaumcraft:transvector_dislocator")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TRANSVECTOR_DISLOCATOR.1"),
+                ResearchPage.infusion("TransvectorDislocator"),
+                ResearchPage.arcane("TransvectorBinder")
+            )
+            .setParents("NODE_FEEDER")
+            .registerResearchItem();
+
+        new ResearchItem(
             "CAP_ultimate_astral",
             CATEGORY,
             new AspectList().add(Aspect.AURA, 8).add(Aspect.ORDER, 8).add(Aspect.CRYSTAL, 6).add(Aspect.TOOL, 8),

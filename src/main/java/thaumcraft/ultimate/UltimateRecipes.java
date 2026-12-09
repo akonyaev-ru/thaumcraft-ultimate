@@ -478,5 +478,70 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:salis_mundus")
             )
         ));
+
+        // === Node Transmuter ===
+        TcRecipes.register(new InfusionRecipe(
+            "NodeTransmuter",
+            "NODE_TRANSMUTER",
+            TcStack.of("thaumcraft:node_transmuter"),
+            6,
+            new AspectList().add(Aspect.EXCHANGE, 48).add(Aspect.AURA, 48).add(Aspect.MAGIC, 32).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:node_stabilizer"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        // === Node Feeding Pedestal ===
+        TcRecipes.register(new InfusionRecipe(
+            "NodeFeeder",
+            "NODE_FEEDER",
+            TcStack.of("thaumcraft:node_feeder"),
+            5,
+            new AspectList().add(Aspect.AURA, 40).add(Aspect.LIFE, 32).add(Aspect.CRYSTAL, 32).add(Aspect.MAGIC, 24),
+            TcIngredient.item("thaumcraft:arcane_pedestal"),
+            List.of(
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:gold_ingot")
+            )
+        ));
+
+        // === Transvector Dislocator & Binder ===
+        TcRecipes.register(new InfusionRecipe(
+            "TransvectorDislocator",
+            "TRANSVECTOR_DISLOCATOR",
+            TcStack.of("thaumcraft:transvector_dislocator"),
+            5,
+            new AspectList().add(Aspect.TRAVEL, 40).add(Aspect.EXCHANGE, 32).add(Aspect.MECHANISM, 32).add(Aspect.MAGIC, 24),
+            TcIngredient.item("minecraft:piston"),
+            List.of(
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:arcane_stone"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:arcane_stone"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "TransvectorBinder",
+            "TRANSVECTOR_DISLOCATOR",
+            TcStack.of("thaumcraft:transvector_binder"),
+            new AspectList().add(Aspect.ORDER, 20).add(Aspect.AIR, 20),
+            3, 3,
+            List.of(
+                TcIngredient.EMPTY, TcIngredient.EMPTY, TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:thaumium_ingot"), TcIngredient.EMPTY,
+                TcIngredient.item("thaumcraft:greatwood_log"), TcIngredient.EMPTY, TcIngredient.EMPTY
+            )
+        ));
     }
 }

@@ -56,7 +56,49 @@ def world_blocks(ctx):
     ctx.simple_state("node_breeder")
     ctx.block_item("node_breeder")
     ctx.self_drop("node_breeder")
-    ctx.mineable("pickaxe", "cinnabar_ore", "amber_ore", "osmotic_enchanter", "celestial_gateway", "node_breeder")
+    for bname in ("node_transmuter", "node_feeder"):
+        ctx.block_model(bname, {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {
+                "top": ctx.ref(f"{bname}_top", "block"),
+                "side": ctx.ref(f"{bname}_side", "block"),
+                "bottom": ctx.ref(f"{bname}_bottom", "block"),
+            },
+        })
+        ctx.simple_state(bname)
+        ctx.block_item(bname)
+        ctx.self_drop(bname)
+    ctx.block_model("transvector_dislocator", {
+        "parent": "minecraft:block/orientable",
+        "textures": {
+            "top": ctx.ref("transvector_dislocator_side", "block"),
+            "side": ctx.ref("transvector_dislocator_side", "block"),
+            "front": ctx.ref("transvector_dislocator_front", "block"),
+        },
+    })
+    dislocator_rot = {
+        "north": {},
+        "east": {"y": 90},
+        "south": {"y": 180},
+        "west": {"y": 270},
+        "up": {"x": 270},
+        "down": {"x": 90},
+    }
+    ctx.blockstate("transvector_dislocator", {
+        "variants": {
+            f"facing={facing},powered={powered}": {"model": ctx.ref("transvector_dislocator"), **rot}
+            for facing, rot in dislocator_rot.items()
+            for powered in ("false", "true")
+        }
+    })
+    ctx.block_item("transvector_dislocator")
+    ctx.self_drop("transvector_dislocator")
+    ctx.mineable(
+        "pickaxe",
+        "cinnabar_ore", "amber_ore",
+        "osmotic_enchanter", "celestial_gateway", "node_breeder",
+        "node_transmuter", "node_feeder", "transvector_dislocator",
+    )
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")
     ctx.tag_both("c:ores/cinnabar", "cinnabar_ore")

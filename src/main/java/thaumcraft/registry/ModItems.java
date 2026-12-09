@@ -253,6 +253,7 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.ShadowbeamFocusItem> FOCUS_SHADOWBEAM = RegistryHelper.registerItem(ITEMS, "focus_shadowbeam", thaumcraft.ultimate.ShadowbeamFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.XpDrainFocusItem> FOCUS_XP_DRAIN = RegistryHelper.registerItem(ITEMS, "focus_xp_drain", thaumcraft.ultimate.XpDrainFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.CelestialRecallFocusItem> FOCUS_CELESTIAL_RECALL = RegistryHelper.registerItem(ITEMS, "focus_celestial_recall", thaumcraft.ultimate.CelestialRecallFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.TransvectorBinderItem> TRANSVECTOR_BINDER = RegistryHelper.registerItem(ITEMS, "transvector_binder", thaumcraft.ultimate.TransvectorBinderItem::new, properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

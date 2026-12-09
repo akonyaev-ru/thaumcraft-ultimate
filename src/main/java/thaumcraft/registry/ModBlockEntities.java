@@ -100,6 +100,18 @@ public final class ModBlockEntities {
         "node_breeder",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.NodeBreederBlockEntity::new, ModBlocks.NODE_BREEDER.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.NodeTransmuterBlockEntity>> NODE_TRANSMUTER = BLOCK_ENTITIES.register(
+        "node_transmuter",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.NodeTransmuterBlockEntity::new, ModBlocks.NODE_TRANSMUTER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.NodeFeederBlockEntity>> NODE_FEEDER = BLOCK_ENTITIES.register(
+        "node_feeder",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.NodeFeederBlockEntity::new, ModBlocks.NODE_FEEDER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.TransvectorDislocatorBlockEntity>> TRANSVECTOR_DISLOCATOR = BLOCK_ENTITIES.register(
+        "transvector_dislocator",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.TransvectorDislocatorBlockEntity::new, ModBlocks.TRANSVECTOR_DISLOCATOR.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

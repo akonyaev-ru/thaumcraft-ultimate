@@ -150,6 +150,21 @@ public final class ModBlocks {
         thaumcraft.ultimate.NodeBreederBlock::new,
         properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 9)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.NodeTransmuterBlock> NODE_TRANSMUTER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "node_transmuter",
+        thaumcraft.ultimate.NodeTransmuterBlock::new,
+        properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 8)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.NodeFeederBlock> NODE_FEEDER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "node_feeder",
+        thaumcraft.ultimate.NodeFeederBlock::new,
+        properties -> rock(properties, 3.5F, 10.0F).lightLevel(state -> 7)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.TransvectorDislocatorBlock> TRANSVECTOR_DISLOCATOR = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "transvector_dislocator",
+        thaumcraft.ultimate.TransvectorDislocatorBlock::new,
+        properties -> rock(properties, 3.5F, 10.0F)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),
