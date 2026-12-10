@@ -304,7 +304,19 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
         boolean hit = super.doHurtTarget(target);
         if (hit) {
             if (getUpgradeAmount(2) > 0) target.igniteForSeconds(getUpgradeAmount(2) * 4);
-            if (getGolemDecoration().contains("V") && target instanceof net.minecraft.world.entity.LivingEntity living && owner != null) living.setLastHurtByPlayer(level.getPlayerByUUID(owner));
+            if (target instanceof net.minecraft.world.entity.LivingEntity living) {
+                if (getGolemDecoration().contains("V") && owner != null) living.setLastHurtByPlayer(level.getPlayerByUUID(owner));
+                GolemType type = getGolemType();
+                if (type == GolemType.VOID) {
+                    living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 80, 1));
+                } else if (type == GolemType.SHADOW) {
+                    living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                    living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
+                } else if (type == GolemType.ICHOR) {
+                    living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 80, 1));
+                    heal(2.0F);
+                }
+            }
             startRightArmTimer();
         }
         return hit;
@@ -437,24 +449,6 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
     public void startRightArmTimer() { if (rightArm == 0) { rightArm = 5; level().broadcastEntityEvent(this, (byte) 8); } }
     public int getActionTimer() { return 3 - Math.abs(action - 3); }
     @Override public void handleEntityEvent(byte event) { switch (event) { case 4 -> action = 6; case 5 -> healing = 5; case 6 -> leftArm = 5; case 7 -> bootup = 33; case 8 -> rightArm = 5; default -> super.handleEntityEvent(event); } }
-    @Override
-    public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
-        boolean hit = super.doHurtTarget(target);
-        if (hit && target instanceof net.minecraft.world.entity.LivingEntity living && !level().isClientSide()) {
-            GolemType type = getGolemType();
-            if (type == GolemType.VOID) {
-                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 80, 1));
-            } else if (type == GolemType.SHADOW) {
-                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
-                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
-            } else if (type == GolemType.ICHOR) {
-                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 80, 1));
-                heal(2.0F);
-            }
-        }
-        return hit;
-    }
-
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(net.minecraft.world.damagesource.DamageTypes.CACTUS)) return false;
