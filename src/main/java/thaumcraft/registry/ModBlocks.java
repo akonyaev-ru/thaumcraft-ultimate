@@ -245,6 +245,11 @@ public final class ModBlocks {
         thaumcraft.ultimate.ArcaneLiftPadBlock::new,
         properties -> rock(properties, 3.0F, 12.0F).noOcclusion().lightLevel(state -> 10)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.PocketPlaneAnchorBlock> POCKET_PLANE_ANCHOR = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "pocket_plane_anchor",
+        thaumcraft.ultimate.PocketPlaneAnchorBlock::new,
+        properties -> rock(properties, 5.0F, 35.0F).noOcclusion().lightLevel(state -> 14)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

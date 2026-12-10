@@ -2001,5 +2001,40 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:salis_mundus")
             )
         ));
+
+        // === Pocket Plane Sanctuary (Stage 4) ===
+        TcRecipes.register(new InfusionRecipe(
+            "UltimatePocketPlaneKey",
+            "POCKET_PLANE",
+            TcStack.of("thaumcraft:pocket_plane_key"),
+            7,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.TRAVEL, 64).add(Aspect.ORDER, 48).add(Aspect.MAGIC, 48),
+            TcIngredient.item("thaumcraft:gold_arcane_key"),
+            List.of(
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("thaumcraft:silverwood_log"),
+                TcIngredient.item("minecraft:amethyst_block"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimatePocketPlaneAnchor",
+            "POCKET_PLANE",
+            TcStack.of("thaumcraft:pocket_plane_anchor"),
+            6,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.ORDER, 64).add(Aspect.TRAVEL, 48).add(Aspect.AURA, 32),
+            TcIngredient.item("thaumcraft:astral_waystone"),
+            List.of(
+                TcIngredient.item("thaumcraft:silverwood_log"),
+                TcIngredient.item("minecraft:amethyst_block"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("thaumcraft:silverwood_log"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
     }
 }

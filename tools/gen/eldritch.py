@@ -139,3 +139,37 @@ def generate(ctx):
             "biome_source": {"type": "minecraft:fixed", "biome": f"{NS}:eldritch"},
         },
     })
+
+    # === Pocket Plane (Stage 4 personal arcane sanctuary dimension) ===
+    pocket_dim_type = {
+        "ambient_light": 0.35,
+        "coordinate_scale": 1.0,
+        "has_ceiling": False,
+        "has_skylight": True,
+        "height": 256,
+        "infiniburn": "#minecraft:infiniburn_overworld",
+        "logical_height": 256,
+        "min_y": 0,
+        "monster_spawn_block_light_limit": 0,
+        "monster_spawn_light_level": 0,
+        "ultrawarm": False,
+        "natural": False,
+        "piglin_safe": True,
+        "bed_works": True,
+        "respawn_anchor_works": False,
+        "has_raids": False,
+        "fixed_time": 13500,
+        "effects": "minecraft:overworld",
+    }
+    ctx.write(data / NS / "dimension_type" / "pocket_plane.json", pocket_dim_type)
+    ctx.write(data / NS / "dimension" / "pocket_plane.json", {
+        "type": f"{NS}:pocket_plane",
+        "generator": {
+            "type": "minecraft:flat",
+            "settings": {
+                "biome": "minecraft:the_void",
+                "layers": [],
+                "structure_overrides": [],
+            },
+        },
+    })

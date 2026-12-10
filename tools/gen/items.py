@@ -74,6 +74,7 @@ ITEMS = {
     "node_resonator": "node_resonator",
     "essentia_ledger": "essentia_ledger",
     "portal_grimoire": "portal_grimoire",
+    "pocket_plane_key": "pocket_plane_key",
 }
 
 

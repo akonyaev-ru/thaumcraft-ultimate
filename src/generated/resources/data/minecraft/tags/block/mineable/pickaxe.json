@@ -290,6 +290,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:pocket_plane_anchor",
+      "required": false
+    },
+    {
       "id": "thaumcraft:restricted_essentia_tube",
       "required": false
     },

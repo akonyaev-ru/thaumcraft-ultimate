@@ -128,6 +128,9 @@ public final class AstralWaystoneData extends SavedData {
         if (dim.equals(Level.END)) {
             return Component.translatable("tc.astral_waystone.dim.end");
         }
+        if (dim.equals(PocketPlaneData.DIMENSION)) {
+            return Component.translatable("tc.astral_waystone.dim.pocket_plane");
+        }
         return Component.literal(dim.location().getPath());
     }
 

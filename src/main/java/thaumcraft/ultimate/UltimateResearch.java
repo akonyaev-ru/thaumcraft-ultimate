@@ -762,5 +762,22 @@ public final class UltimateResearch {
             .setParents("ULTIMATE_FOCI")
             .setSpecial()
             .registerResearchItem();
+
+        // === Pocket Plane Sanctuary (Stage 4) ===
+        new ResearchItem(
+            "POCKET_PLANE",
+            CATEGORY,
+            new AspectList().add(Aspect.VOID, 16).add(Aspect.TRAVEL, 16).add(Aspect.ORDER, 14).add(Aspect.MAGIC, 14),
+            10, -8, 3,
+            TcStack.of("thaumcraft:pocket_plane_key")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.POCKET_PLANE.1"),
+                ResearchPage.infusion("UltimatePocketPlaneKey"),
+                ResearchPage.infusion("UltimatePocketPlaneAnchor")
+            )
+            .setParents("ASTRAL_TRAVEL")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

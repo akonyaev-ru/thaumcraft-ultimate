@@ -2197,5 +2197,19 @@
   "tc.arcane_lift_pad.tooltip": "Vertical magical elevator (up to 48 blocks through floors). Jump (Space) to ascend, Sneak (Shift) to descend.",
   "tc.research_name.ASTRAL_TRAVEL": "Astral Waystones & Levitation",
   "tc.research_text.ASTRAL_TRAVEL": "Instant cross-dimension portals and silent vertical tower elevators",
-  "tc.research_page.ASTRAL_TRAVEL.1": "Connect your base, node farms, Nether fortresses, and End islands with Astral Waystones. Every placed Waystone automatically joins your world's portal network and can be named via Anvil or Name Tag. Shift+RMB cycles targets, RMB teleports instantly.<BR>Carry the Portal Grimoire to teleport to any Waystone from anywhere, and place Arcane Lift Pads vertically on tower floors to glide up with Jump or down with Sneak (up to 48 blocks)."
+  "tc.research_page.ASTRAL_TRAVEL.1": "Connect your base, node farms, Nether fortresses, and End islands with Astral Waystones. Every placed Waystone automatically joins your world's portal network and can be named via Anvil or Name Tag. Shift+RMB cycles targets, RMB teleports instantly.<BR>Carry the Portal Grimoire to teleport to any Waystone from anywhere, and place Arcane Lift Pads vertically on tower floors to glide up with Jump or down with Sneak (up to 48 blocks).",
+  "block.thaumcraft.pocket_plane_anchor": "Pocket Plane Anchor",
+  "item.thaumcraft.pocket_plane_anchor": "Pocket Plane Anchor",
+  "item.thaumcraft.pocket_plane_key": "Pocket Plane Key",
+  "tc.astral_waystone.dim.pocket_plane": "Pocket Plane",
+  "tc.pocket_plane.unavailable": "Pocket Plane dimension is not loaded.",
+  "tc.pocket_plane.entered": "Stepped into your personal Pocket Plane Sanctuary!",
+  "tc.pocket_plane.left": "Returned from the Pocket Plane to your previous location.",
+  "tc.pocket_plane.home_set": "Pocket Plane arrival point set to [%s, %s, %s].",
+  "tc.pocket_plane.rescued": "The Pocket Plane gently returned you to your sanctuary!",
+  "tc.pocket_plane_key.tooltip": "RMB: enter your personal peaceful Pocket Plane (21×21 floating sanctuary, zero hostile mobs) or return to your exact entry point. Shift+RMB inside sets arrival spot.",
+  "tc.pocket_plane_anchor.tooltip": "Sanctuary doorway totem. RMB inside Pocket Plane returns home; RMB outside opens your Pocket Plane.",
+  "tc.research_name.POCKET_PLANE": "Pocket Plane Sanctuary",
+  "tc.research_text.POCKET_PLANE": "Your own peaceful floating dimension — mobile magical laboratory",
+  "tc.research_page.POCKET_PLANE.1": "Fold a quiet corner of the astral void into your own personal Pocket Plane. On first entry, a peaceful 21×21 floating sanctuary of Arcane Stone, Silverwood, Amethyst, and Nitor materializes with eternal twilight and zero hostile mobs.<BR>Use the Pocket Plane Key from anywhere in any dimension to enter your laboratory and return to the exact spot you left. Place a Pocket Plane Anchor as a permanent doorway, and never fear the void — falling off the island gently returns you to safety."
 }

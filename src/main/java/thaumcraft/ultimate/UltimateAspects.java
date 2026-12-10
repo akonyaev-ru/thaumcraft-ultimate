@@ -169,5 +169,9 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:astral_waystone", tags().add(Aspect.TRAVEL, 32).add(Aspect.ELDRITCH, 24).add(Aspect.ORDER, 24).add(Aspect.MAGIC, 20));
         register("thaumcraft:portal_grimoire", tags().add(Aspect.TRAVEL, 28).add(Aspect.MIND, 24).add(Aspect.ELDRITCH, 20).add(Aspect.AURA, 16));
         register("thaumcraft:arcane_lift_pad", tags().add(Aspect.FLIGHT, 20).add(Aspect.MOTION, 20).add(Aspect.AIR, 16).add(Aspect.ORDER, 12));
+
+        // === Pocket Plane Sanctuary (Stage 4) ===
+        register("thaumcraft:pocket_plane_key", tags().add(Aspect.VOID, 32).add(Aspect.TRAVEL, 32).add(Aspect.ORDER, 24).add(Aspect.MAGIC, 24));
+        register("thaumcraft:pocket_plane_anchor", tags().add(Aspect.VOID, 32).add(Aspect.ORDER, 32).add(Aspect.TRAVEL, 24).add(Aspect.AURA, 20));
     }
 }

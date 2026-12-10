@@ -147,6 +147,16 @@ def world_blocks(ctx):
             sculpted_box([1.2, 2.4, 12.4], [3.6, 4.0, 14.8], top="#side", side="#side", bottom="#bottom"),
             sculpted_box([12.4, 2.4, 12.4], [14.8, 4.0, 14.8], top="#side", side="#side", bottom="#bottom"),
         ],
+        "pocket_plane_anchor": [
+            # Stepped silverwood-gold dimensional altar plinth
+            sculpted_box([1, 0, 1], [15, 2.5, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([3, 2.5, 3], [13, 4.5, 13], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Sculpted dimensional obelisk shaft + equatorial gold stabilizer ring
+            sculpted_box([5, 4.5, 5], [11, 10.5, 11], top="#top", side="#side", bottom="#bottom"),
+            sculpted_box([2.2, 8.2, 2.2], [13.8, 9.8, 13.8], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Floating golden-cyan Pocket Plane crystal orb & crown
+            sculpted_box([4.5, 11.2, 4.5], [11.5, 15.8, 11.5], top="#top", side="#top", bottom="#top"),
+        ],
     }
     for bname, elements in SCULPTED_TOTEMS.items():
         ctx.block_model(bname, {
@@ -222,7 +232,7 @@ def world_blocks(ctx):
         "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font",
         "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer",
         "sanctuary_obelisk", "hungry_node_dispenser", "essentia_crystallarium", "ichor_bellows",
-        "astral_waystone", "arcane_lift_pad",
+        "astral_waystone", "arcane_lift_pad", "pocket_plane_anchor",
     )
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")
