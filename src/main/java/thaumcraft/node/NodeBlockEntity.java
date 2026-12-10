@@ -763,34 +763,8 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleHungryNodeSecond(ServerLevel serverLevel, boolean change) {
-        if (!hasNodeType(NodeType.HUNGRY) || count % 50 != 0 || isPrismProtected(serverLevel)) {
-            return change;
-        }
-        RandomSource random = serverLevel.getRandom();
-        int targetX = worldPosition.getX() + random.nextInt(16) - random.nextInt(16);
-        int targetY = worldPosition.getY() + random.nextInt(16) - random.nextInt(16);
-        int targetZ = worldPosition.getZ() + random.nextInt(16) - random.nextInt(16);
-        BlockPos probe = new BlockPos(targetX, worldPosition.getY(), targetZ);
-        if (!serverLevel.hasChunksAt(worldPosition.offset(-16, -16, -16), worldPosition.offset(16, 16, 16)) || !serverLevel.hasChunkAt(probe)) {
-            return change;
-        }
-        int height = serverLevel.getHeight(Heightmap.Types.MOTION_BLOCKING, targetX, targetZ);
-        if (targetY > height) {
-            targetY = height;
-        }
-        Vec3 from = Vec3.atCenterOf(worldPosition);
-        Vec3 to = new Vec3(targetX + 0.5, targetY + 0.5, targetZ + 0.5);
-        BlockHitResult hit = serverLevel.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
-        if (hit.getType() == HitResult.Type.BLOCK && worldPosition.distSqr(hit.getBlockPos()) < 256.0) {
-            BlockPos blockPos = hit.getBlockPos();
-            BlockState state = serverLevel.getBlockState(blockPos);
-            if (!state.isAir()) {
-                float hardness = state.getDestroySpeed(serverLevel, blockPos);
-                if (hardness >= 0.0F && hardness < 5.0F) {
-                    serverLevel.destroyBlock(blockPos, true);
-                }
-            }
-        }
+        // Block destruction by Hungry Nodes is disabled in Thaumcraft Ultimate so single-player bases
+        // stay safe without server claims; pulling, damage, and item-drop feeding remain active in handleHungryNodeFirst.
         return change;
     }
 
