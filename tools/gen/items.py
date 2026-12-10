@@ -49,7 +49,6 @@ ITEMS = {
     "balanced_shard": "shard_balanced",
     "transvector_binder": "transvector_binder",
     "primal_aura_heart": "primal_aura_heart",
-    "aura_awakener": "aura_awakener",
     "quicksilver_limbs": "quicksilver_limbs",
     "diamond_skin": "diamond_skin",
     "chameleon_skin": "chameleon_skin",
@@ -73,10 +72,6 @@ ITEMS = {
     "ember_heart": "ember_heart",
     "ender_disjunction_ring": "ender_disjunction_ring",
     "node_resonator": "node_resonator",
-    "taint_lure": "taint_lure",
-    "taint_heart": "taint_heart",
-    "chronos_key": "chronos_key",
-    "chronos_hourglass": "chronos_hourglass",
 }
 
 

@@ -261,7 +261,6 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.HealFocusItem> FOCUS_HEAL = RegistryHelper.registerItem(ITEMS, "focus_heal", thaumcraft.ultimate.HealFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.TransvectorBinderItem> TRANSVECTOR_BINDER = RegistryHelper.registerItem(ITEMS, "transvector_binder", thaumcraft.ultimate.TransvectorBinderItem::new, properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> PRIMAL_AURA_HEART = RegistryHelper.registerItem(ITEMS, "primal_aura_heart", Item::new, properties -> properties.rarity(Rarity.EPIC));
-    public static final DeferredItem<thaumcraft.ultimate.AuraAwakenerItem> AURA_AWAKENER = RegistryHelper.registerItem(ITEMS, "aura_awakener", thaumcraft.ultimate.AuraAwakenerItem::new, properties -> properties.stacksTo(16).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> ULTIMATE_CREATION_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_creation_wand_cap");
     public static final DeferredItem<Item> INERT_ULTIMATE_CREATION_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "inert_ultimate_creation_wand_cap");
     public static final DeferredItem<Item> ULTIMATE_CREATION_ROD = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_creation_rod");
@@ -300,11 +299,6 @@ public final class ModItems {
     public static final DeferredItem<Item> ENDER_DISJUNCTION_RING = RegistryHelper.registerItem(ITEMS, "ender_disjunction_ring", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
     // === Vis Empire (Hybrid Node Mastery) ===
     public static final DeferredItem<thaumcraft.ultimate.NodeResonatorItem> NODE_RESONATOR = RegistryHelper.registerItem(ITEMS, "node_resonator", thaumcraft.ultimate.NodeResonatorItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
-    // === Endgame Boss Summoners & Trophies ===
-    public static final DeferredItem<thaumcraft.ultimate.TaintLureItem> TAINT_LURE = RegistryHelper.registerItem(ITEMS, "taint_lure", thaumcraft.ultimate.TaintLureItem::new, properties -> properties.stacksTo(16).rarity(Rarity.EPIC));
-    public static final DeferredItem<Item> TAINT_HEART = RegistryHelper.registerItem(ITEMS, "taint_heart", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<thaumcraft.ultimate.ChronosKeyItem> CHRONOS_KEY = RegistryHelper.registerItem(ITEMS, "chronos_key", thaumcraft.ultimate.ChronosKeyItem::new, properties -> properties.stacksTo(16).rarity(Rarity.EPIC));
-    public static final DeferredItem<thaumcraft.ultimate.ChronosHourglassItem> CHRONOS_HOURGLASS = RegistryHelper.registerItem(ITEMS, "chronos_hourglass", thaumcraft.ultimate.ChronosHourglassItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

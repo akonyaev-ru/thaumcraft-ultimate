@@ -31,7 +31,6 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:ultimate_ichor_staff_core", tags().add(Aspect.AURA, 36).add(Aspect.MAGIC, 28).add(Aspect.ENERGY, 24).add(Aspect.ORDER, 16));
 
         register("thaumcraft:primal_aura_heart", tags().add(Aspect.AURA, 32).add(Aspect.ELDRITCH, 24).add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 24));
-        register("thaumcraft:aura_awakener", tags().add(Aspect.AURA, 16).add(Aspect.ELDRITCH, 12).add(Aspect.ENERGY, 12).add(Aspect.ENTROPY, 8));
         register("thaumcraft:inert_ultimate_creation_wand_cap", tags().add(Aspect.METAL, 12).add(Aspect.AURA, 16).add(Aspect.ORDER, 12));
         register("thaumcraft:ultimate_creation_wand_cap", tags().add(Aspect.AURA, 28).add(Aspect.MAGIC, 24).add(Aspect.ORDER, 20).add(Aspect.ENERGY, 16));
         register("thaumcraft:ultimate_creation_rod", tags().add(Aspect.AURA, 40).add(Aspect.MAGIC, 32).add(Aspect.LIGHT, 24).add(Aspect.ENERGY, 24));
@@ -124,14 +123,5 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:node_essentia_condenser", tags().add(Aspect.AURA, 24).add(Aspect.MAGIC, 20).add(Aspect.EXCHANGE, 16).add(Aspect.CRAFT, 12));
         register("thaumcraft:node_stabilizer_prism", tags().add(Aspect.ORDER, 28).add(Aspect.AURA, 24).add(Aspect.TRAP, 20).add(Aspect.CRYSTAL, 16));
         register("thaumcraft:node_resonator", tags().add(Aspect.AURA, 16).add(Aspect.SENSES, 16).add(Aspect.ORDER, 12).add(Aspect.CRYSTAL, 10));
-
-        // === Boss Entity ===
-        register("thaumcraft:taint_lure", tags().add(Aspect.TAINT, 24).add(Aspect.SOUL, 16).add(Aspect.ELDRITCH, 16));
-        register("thaumcraft:taint_heart", tags().add(Aspect.TAINT, 32).add(Aspect.HEAL, 24).add(Aspect.LIFE, 24).add(Aspect.ORDER, 20));
-        register("thaumcraft:chronos_key", tags().add(Aspect.ORDER, 24).add(Aspect.MOTION, 24).add(Aspect.AURA, 20).add(Aspect.ELDRITCH, 16));
-        register("thaumcraft:chronos_hourglass", tags().add(Aspect.ORDER, 32).add(Aspect.MOTION, 32).add(Aspect.AURA, 24).add(Aspect.MAGIC, 24));
-        entity("thaumcraft:aura_avatar", tags().add(Aspect.AURA, 32).add(Aspect.ELDRITCH, 24).add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 24));
-        entity("thaumcraft:taint_matriarch", tags().add(Aspect.TAINT, 48).add(Aspect.ELDRITCH, 24).add(Aspect.POISON, 24).add(Aspect.LIFE, 20));
-        entity("thaumcraft:chronos_archon", tags().add(Aspect.ORDER, 48).add(Aspect.MOTION, 36).add(Aspect.AURA, 32).add(Aspect.ELDRITCH, 24));
     }
 }

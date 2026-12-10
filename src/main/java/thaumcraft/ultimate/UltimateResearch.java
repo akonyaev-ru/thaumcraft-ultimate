@@ -318,17 +318,21 @@ public final class UltimateResearch {
             .setSpecial()
             .registerResearchItem();
 
+        // === Vis Empire (Hybrid Node Mastery) ===
         new ResearchItem(
-            "AURA_AVATAR",
+            "NODE_EMPIRE",
             CATEGORY,
-            new AspectList().add(Aspect.AURA, 16).add(Aspect.ELDRITCH, 14).add(Aspect.ENERGY, 14).add(Aspect.MAGIC, 14),
+            new AspectList().add(Aspect.AURA, 16).add(Aspect.ORDER, 14).add(Aspect.LIGHT, 14).add(Aspect.EXCHANGE, 14),
             0, -4, 3,
-            TcStack.of("thaumcraft:aura_awakener")
+            TcStack.of("thaumcraft:aura_beacon")
         )
             .setPages(
-                ResearchPage.text("tc.research_page.AURA_AVATAR.1"),
-                ResearchPage.text("tc.research_page.AURA_AVATAR.2"),
-                ResearchPage.infusion("AuraAwakener")
+                ResearchPage.text("tc.research_page.NODE_EMPIRE.1"),
+                ResearchPage.infusion("PrimalAuraHeart"),
+                ResearchPage.infusion("VeAuraBeacon"),
+                ResearchPage.infusion("VeNodeEssentiaCondenser"),
+                ResearchPage.infusion("VeNodeStabilizerPrism"),
+                ResearchPage.arcane("VeNodeResonator")
             )
             .setParents("NODE_BREEDING", "NODE_FEEDER")
             .setSpecial()
@@ -346,7 +350,7 @@ public final class UltimateResearch {
                 ResearchPage.arcane("WandCapUltimateCreationInert"),
                 ResearchPage.infusion("WandCapUltimateCreation")
             )
-            .setParents("AURA_AVATAR")
+            .setParents("NODE_EMPIRE")
             .setSpecial()
             .registerResearchItem();
 
@@ -362,7 +366,7 @@ public final class UltimateResearch {
                 ResearchPage.infusion("WandRodUltimateCreation"),
                 ResearchPage.arcane("WandRodUltimateCreationStaff")
             )
-            .setParents("AURA_AVATAR")
+            .setParents("NODE_EMPIRE")
             .setSpecial()
             .registerResearchItem();
 
@@ -592,55 +596,6 @@ public final class UltimateResearch {
                 ResearchPage.infusion("AmEnderDisjunctionRing")
             )
             .setParents("AM_INVENTARIUM")
-            .setSpecial()
-            .registerResearchItem();
-
-        // === Vis Empire (Hybrid Node Mastery) ===
-        new ResearchItem(
-            "NODE_EMPIRE",
-            CATEGORY,
-            new AspectList().add(Aspect.AURA, 16).add(Aspect.ORDER, 14).add(Aspect.LIGHT, 14).add(Aspect.EXCHANGE, 14),
-            0, -6, 3,
-            TcStack.of("thaumcraft:aura_beacon")
-        )
-            .setPages(
-                ResearchPage.text("tc.research_page.NODE_EMPIRE.1"),
-                ResearchPage.infusion("VeAuraBeacon"),
-                ResearchPage.infusion("VeNodeEssentiaCondenser"),
-                ResearchPage.infusion("VeNodeStabilizerPrism"),
-                ResearchPage.arcane("VeNodeResonator")
-            )
-            .setParents("AURA_AVATAR")
-            .setSpecial()
-            .registerResearchItem();
-
-        new ResearchItem(
-            "BOSS_TAINT_MATRIARCH",
-            CATEGORY,
-            new AspectList().add(Aspect.TAINT, 18).add(Aspect.ELDRITCH, 16).add(Aspect.POISON, 14).add(Aspect.LIFE, 14),
-            -2, -7, 3,
-            TcStack.of("thaumcraft:taint_heart")
-        )
-            .setPages(
-                ResearchPage.text("tc.research_page.BOSS_TAINT_MATRIARCH.1"),
-                ResearchPage.infusion("BossTaintLure")
-            )
-            .setParents("AURA_AVATAR")
-            .setSpecial()
-            .registerResearchItem();
-
-        new ResearchItem(
-            "BOSS_CHRONOS_ARCHON",
-            CATEGORY,
-            new AspectList().add(Aspect.ORDER, 20).add(Aspect.MOTION, 18).add(Aspect.AURA, 16).add(Aspect.ELDRITCH, 16),
-            2, -7, 3,
-            TcStack.of("thaumcraft:chronos_hourglass")
-        )
-            .setPages(
-                ResearchPage.text("tc.research_page.BOSS_CHRONOS_ARCHON.1"),
-                ResearchPage.infusion("BossChronosKey")
-            )
-            .setParents("AURA_AVATAR")
             .setSpecial()
             .registerResearchItem();
     }
