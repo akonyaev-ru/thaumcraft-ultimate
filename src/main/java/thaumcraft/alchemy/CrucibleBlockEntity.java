@@ -224,6 +224,22 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
+        if (thaumcraft.ultimate.IchorBellowsBlockEntity.hasNearbyIchorBellows(serverLevel, worldPosition)) {
+            thaumcraft.ultimate.EssentiaCrystallariumBlockEntity vault = thaumcraft.ultimate.EssentiaCrystallariumBlockEntity.findNearestVault(
+                serverLevel,
+                worldPosition,
+                thaumcraft.ultimate.EssentiaCrystallariumBlockEntity.WIRELESS_COLLECT_RANGE
+            );
+            if (vault != null && aspects.size() > 0) {
+                Aspect spilled = aspects.getAspects().get(0);
+                if (aspects.getAmount(spilled) > 0 && vault.addToContainer(spilled, 1) == 0) {
+                    aspects.remove(spilled, 1);
+                    thaumcraft.ultimate.EssentiaCrystallariumBlockEntity.emitCollectTrail(serverLevel, vault.getBlockPos(), worldPosition, spilled);
+                    sync();
+                }
+            }
+            return;
+        }
         RandomSource random = serverLevel.getRandom();
         if (random.nextInt(4) != 0) {
             return;

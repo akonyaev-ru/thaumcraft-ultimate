@@ -127,6 +127,21 @@ public class AdvancedAlchemicalFurnaceBlockEntity extends TcBlockEntity {
         return false;
     }
 
+    public void boostFromIchorBellows() {
+        if (processed > 0) {
+            processed = Math.max(0, processed - 3);
+        }
+        if (heat < MAX_POWER) {
+            heat = Math.min(MAX_POWER, heat + 2);
+        }
+        if (power1 < MAX_POWER) {
+            power1 = Math.min(MAX_POWER, power1 + 1);
+        }
+        if (power2 < MAX_POWER) {
+            power2 = Math.min(MAX_POWER, power2 + 1);
+        }
+    }
+
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumcraft:block/ichor_bellows"
+    },
+    "facing=east": {
+      "model": "thaumcraft:block/ichor_bellows",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumcraft:block/ichor_bellows",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumcraft:block/ichor_bellows",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "thaumcraft:block/ichor_bellows",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "thaumcraft:block/ichor_bellows",
+      "x": 90
+    }
+  }
+}

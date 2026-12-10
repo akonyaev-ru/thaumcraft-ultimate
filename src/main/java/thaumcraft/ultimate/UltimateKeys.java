@@ -62,6 +62,18 @@ public final class UltimateKeys {
         GlobalPos.STREAM_CODEC
     );
 
+    public static final StackKey<GlobalPos> ESSENTIA_VAULT_TARGET = StackKey.register(
+        "ult_essentia_vault_target",
+        GlobalPos.CODEC,
+        GlobalPos.STREAM_CODEC
+    );
+
+    public static final StackKey<String> LEDGER_ASPECT = StackKey.register(
+        "ult_ledger_aspect",
+        Codec.STRING,
+        ByteBufCodecs.STRING_UTF8
+    );
+
     private UltimateKeys() {
     }
 

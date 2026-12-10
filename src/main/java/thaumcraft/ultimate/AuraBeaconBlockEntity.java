@@ -1,9 +1,13 @@
 package thaumcraft.ultimate;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -29,10 +33,54 @@ import thaumcraft.wand.Wands;
  */
 public class AuraBeaconBlockEntity extends TcBlockEntity {
     public static final double RADIUS = 32.0;
+    private static final Map<ResourceKey<Level>, Set<BlockPos>> ACTIVE = new ConcurrentHashMap<>();
     private int ticks;
 
     public AuraBeaconBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.AURA_BEACON.get(), pos, state);
+    }
+
+    public static boolean isNearActiveBeacon(ServerLevel level, BlockPos target) {
+        Set<BlockPos> set = ACTIVE.get(level.dimension());
+        if (set == null || set.isEmpty()) {
+            return false;
+        }
+        double rSq = RADIUS * RADIUS;
+        for (BlockPos pos : set) {
+            if (pos.distSqr(target) <= rSq && level.isLoaded(pos)
+                && level.getBlockEntity(pos) instanceof AuraBeaconBlockEntity
+                && findAttachedNode(level, pos) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void clearLevel(Level level) {
+        ACTIVE.remove(level.dimension());
+    }
+
+    public static void clearAll() {
+        ACTIVE.clear();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) {
+            ACTIVE.computeIfAbsent(level.dimension(), k -> ConcurrentHashMap.newKeySet()).add(worldPosition.immutable());
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level != null && !level.isClientSide()) {
+            Set<BlockPos> set = ACTIVE.get(level.dimension());
+            if (set != null) {
+                set.remove(worldPosition);
+            }
+        }
+        super.setRemoved();
     }
 
     public static @Nullable NodeBlockEntity findAttachedNode(ServerLevel level, BlockPos center) {

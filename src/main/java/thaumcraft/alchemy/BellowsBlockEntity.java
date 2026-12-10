@@ -63,6 +63,10 @@ public class BellowsBlockEntity extends TcBlockEntity {
                 && level.getBlockEntity(neighbour) instanceof BellowsBlockEntity
                 && !level.hasNeighborSignal(neighbour)) {
                 bellows++;
+            } else if (state.getBlock() instanceof thaumcraft.ultimate.IchorBellowsBlock
+                && state.getValue(thaumcraft.ultimate.IchorBellowsBlock.FACING) == direction.getOpposite()
+                && !level.hasNeighborSignal(neighbour)) {
+                bellows += thaumcraft.ultimate.IchorBellowsBlockEntity.BELLOWS_EQUIVALENT;
             }
         }
         return bellows;

@@ -225,6 +225,16 @@ public final class ModBlocks {
         thaumcraft.ultimate.HungryNodeDispenserBlock::new,
         properties -> rock(properties, 3.5F, 12.0F).noOcclusion().lightLevel(state -> 8)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.EssentiaCrystallariumBlock> ESSENTIA_CRYSTALLARIUM = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "essentia_crystallarium",
+        thaumcraft.ultimate.EssentiaCrystallariumBlock::new,
+        properties -> rock(properties, 4.5F, 24.0F).noOcclusion().lightLevel(state -> 12)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.IchorBellowsBlock> ICHOR_BELLOWS = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "ichor_bellows",
+        thaumcraft.ultimate.IchorBellowsBlock::new,
+        properties -> rock(properties, 4.0F, 20.0F).noOcclusion().lightLevel(state -> 9)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

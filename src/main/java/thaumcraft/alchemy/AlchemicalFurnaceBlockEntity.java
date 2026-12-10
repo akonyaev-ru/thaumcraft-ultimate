@@ -115,6 +115,17 @@ public class AlchemicalFurnaceBlockEntity extends TcBlockEntity implements World
         bellows = -1;
     }
 
+    public void boostSmeltFromIchorBellows(int extraTicks) {
+        if (burnTime > 0 && canSmelt()) {
+            cookTime += extraTicks;
+            if (cookTime >= smeltTime) {
+                cookTime = 0;
+                smeltItem();
+                setChanged();
+            }
+        }
+    }
+
     public static boolean isFuel(ItemStack stack) {
         return stack.getBurnTime(null) > 0;
     }
@@ -227,7 +238,7 @@ public class AlchemicalFurnaceBlockEntity extends TcBlockEntity implements World
         if (visSize > MAX_VIS - aspects.visSize()) {
             return false;
         }
-        smeltTime = (int) (visSize * 10 * (1.0F - 0.125F * bellows));
+        smeltTime = Math.max(8, (int) (visSize * 10 * Math.max(0.15F, 1.0F - 0.125F * bellows)));
         return true;
     }
 

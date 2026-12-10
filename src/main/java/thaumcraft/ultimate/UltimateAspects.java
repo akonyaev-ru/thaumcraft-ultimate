@@ -153,5 +153,10 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:void_golem", tags().add(Aspect.SOUL, 20).add(Aspect.VOID, 28).add(Aspect.ELDRITCH, 16).add(Aspect.MOTION, 16));
         register("thaumcraft:shadow_golem", tags().add(Aspect.SOUL, 24).add(Aspect.DARKNESS, 28).add(Aspect.WEAPON, 24).add(Aspect.METAL, 20));
         register("thaumcraft:ichor_golem", tags().add(Aspect.SOUL, 32).add(Aspect.AURA, 32).add(Aspect.MAGIC, 32).add(Aspect.MOTION, 24));
+
+        // === Crystalline Essentia Vault & Alchemy Mastery ===
+        register("thaumcraft:essentia_crystallarium", tags().add(Aspect.VOID, 32).add(Aspect.CRYSTAL, 32).add(Aspect.EXCHANGE, 24).add(Aspect.MAGIC, 24));
+        register("thaumcraft:ichor_bellows", tags().add(Aspect.FIRE, 32).add(Aspect.AIR, 32).add(Aspect.ORDER, 24).add(Aspect.MAGIC, 24));
+        register("thaumcraft:essentia_ledger", tags().add(Aspect.MIND, 20).add(Aspect.EXCHANGE, 20).add(Aspect.CRYSTAL, 16).add(Aspect.MAGIC, 16));
     }
 }

@@ -707,5 +707,23 @@ public final class UltimateResearch {
             .setParents("SANCTUARY_BASE")
             .setSpecial()
             .registerResearchItem();
+
+        // === Crystalline Essentia Vault & Alchemy Mastery ===
+        new ResearchItem(
+            "ESSENTIA_VAULT",
+            CATEGORY,
+            new AspectList().add(Aspect.VOID, 16).add(Aspect.CRYSTAL, 14).add(Aspect.EXCHANGE, 14).add(Aspect.FIRE, 12),
+            8, -7, 3,
+            TcStack.of("thaumcraft:essentia_crystallarium")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ESSENTIA_VAULT.1"),
+                ResearchPage.infusion("UltimateEssentiaCrystallarium"),
+                ResearchPage.infusion("UltimateIchorBellows"),
+                ResearchPage.infusion("UltimateEssentiaLedger")
+            )
+            .setParents("SANCTUARY_BASE")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

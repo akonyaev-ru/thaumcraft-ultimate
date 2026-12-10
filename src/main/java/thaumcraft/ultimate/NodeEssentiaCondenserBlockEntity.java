@@ -55,6 +55,18 @@ public class NodeEssentiaCondenserBlockEntity extends TcBlockEntity {
         Aspect chosen = aspects.get(Math.floorMod(condenser.aspectIndex++, aspects.size()));
         int amount = hybrid ? 2 : 1;
 
+        // Pass 0: Stream directly into any nearby Crystalline Essentia Vault (within 16 blocks)
+        EssentiaCrystallariumBlockEntity vault = EssentiaCrystallariumBlockEntity.findNearestVault(
+            serverLevel,
+            pos,
+            EssentiaCrystallariumBlockEntity.WIRELESS_COLLECT_RANGE
+        );
+        if (vault != null && vault.addToContainer(chosen, amount) < amount) {
+            EssentiaCrystallariumBlockEntity.emitCollectTrail(serverLevel, vault.getBlockPos(), pos, chosen);
+            emitCondenseFx(serverLevel, pos, vault.getBlockPos());
+            return;
+        }
+
         // Pass 1: Look for matching or filtered JarBlockEntity within 4 blocks
         JarBlockEntity emptyJar = null;
         BlockPos emptyJarPos = null;

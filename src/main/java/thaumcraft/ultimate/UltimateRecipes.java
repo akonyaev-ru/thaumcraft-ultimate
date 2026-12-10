@@ -1830,5 +1830,57 @@ public final class UltimateRecipes {
                 TcIngredient.item("minecraft:nether_star")
             )
         ));
+
+        // === Crystalline Essentia Vault & Alchemy Mastery ===
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateEssentiaCrystallarium",
+            "ESSENTIA_VAULT",
+            TcStack.of("thaumcraft:essentia_crystallarium"),
+            6,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.MAGIC, 64).add(Aspect.EXCHANGE, 48).add(Aspect.CRYSTAL, 48),
+            TcIngredient.item("thaumcraft:essentia_reservoir"),
+            List.of(
+                TcIngredient.item("thaumcraft:essentia_mirror"),
+                TcIngredient.item("thaumcraft:void_jar"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("thaumcraft:essentia_mirror"),
+                TcIngredient.item("thaumcraft:void_jar"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:amethyst_block")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateIchorBellows",
+            "ESSENTIA_VAULT",
+            TcStack.of("thaumcraft:ichor_bellows"),
+            7,
+            new AspectList().add(Aspect.FIRE, 64).add(Aspect.AIR, 64).add(Aspect.ORDER, 48).add(Aspect.MAGIC, 48),
+            TcIngredient.item("thaumcraft:arcane_bellows"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateEssentiaLedger",
+            "ESSENTIA_VAULT",
+            TcStack.of("thaumcraft:essentia_ledger"),
+            4,
+            new AspectList().add(Aspect.MIND, 32).add(Aspect.EXCHANGE, 32).add(Aspect.MAGIC, 24).add(Aspect.CRYSTAL, 24),
+            TcIngredient.item("minecraft:book"),
+            List.of(
+                TcIngredient.item("thaumcraft:glass_phial"),
+                TcIngredient.item("thaumcraft:essentia_mirror"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
     }
 }

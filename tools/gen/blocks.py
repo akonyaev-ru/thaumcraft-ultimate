@@ -108,6 +108,21 @@ def world_blocks(ctx):
             sculpted_box([1, 4, 1], [15, 12, 15], top="#top", side="#side", bottom="#bottom"),
             sculpted_box([3, 12, 3], [13, 16, 13], top="#top", side="#side", bottom="#bottom"),
         ],
+        "essentia_crystallarium": [
+            # Wide arcane plinth & stepped collar
+            sculpted_box([1, 0, 1], [15, 2.5, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([2.5, 2.5, 2.5], [13.5, 4.5, 13.5], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Luminous recessed central crystal core
+            sculpted_box([4, 4.5, 4], [12, 11.5, 12], top="#top", side="#side", bottom="#bottom"),
+            # 4 sculpted arcane cage pillars
+            sculpted_box([2, 4.5, 2], [3.8, 12, 3.8], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([12.2, 4.5, 2], [14, 12, 3.8], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([2, 4.5, 12.2], [3.8, 12, 14], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([12.2, 4.5, 12.2], [14, 12, 14], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Upper crown ring & floating radiant crystal spire
+            sculpted_box([2.5, 11.5, 2.5], [13.5, 13, 13.5], top="#top", side="#bottom", bottom="#bottom"),
+            sculpted_box([5.2, 13.2, 5.2], [10.8, 16, 10.8], top="#top", side="#top", bottom="#top"),
+        ],
     }
     for bname, elements in SCULPTED_TOTEMS.items():
         ctx.block_model(bname, {
@@ -148,6 +163,33 @@ def world_blocks(ctx):
     })
     ctx.block_item("transvector_dislocator")
     ctx.self_drop("transvector_dislocator")
+
+    # Directional sculpted 3D model for Ichor Bellows
+    ctx.block_model("ichor_bellows", {
+        "parent": "minecraft:block/block",
+        "textures": {
+            "particle": ctx.ref("ichor_bellows_side", "block"),
+            "top": ctx.ref("ichor_bellows_top", "block"),
+            "side": ctx.ref("ichor_bellows_side", "block"),
+            "bottom": ctx.ref("ichor_bellows_bottom", "block"),
+        },
+        "elements": [
+            sculpted_box([2, 0, 2.5], [14, 3, 14.5], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([5.5, 4.5, 0], [10.5, 9.5, 3], top="#top", side="#top", bottom="#top"),
+            sculpted_box([2.5, 3, 3], [13.5, 11, 14], top="#side", side="#side", bottom="#bottom"),
+            sculpted_box([1.5, 11, 2.5], [14.5, 13.5, 14.5], top="#top", side="#bottom", bottom="#bottom"),
+            sculpted_box([5.5, 13.5, 6], [10.5, 15.2, 11], top="#top", side="#top", bottom="#bottom"),
+        ],
+    })
+    ctx.blockstate("ichor_bellows", {
+        "variants": {
+            f"facing={facing}": {"model": ctx.ref("ichor_bellows"), **rot}
+            for facing, rot in dislocator_rot.items()
+        }
+    })
+    ctx.block_item("ichor_bellows")
+    ctx.self_drop("ichor_bellows")
+
     ctx.mineable(
         "pickaxe",
         "cinnabar_ore", "amber_ore",
@@ -155,7 +197,7 @@ def world_blocks(ctx):
         "node_transmuter", "node_feeder", "transvector_dislocator", "curative_vat", "sauna_stove",
         "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font",
         "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer",
-        "sanctuary_obelisk", "hungry_node_dispenser",
+        "sanctuary_obelisk", "hungry_node_dispenser", "essentia_crystallarium", "ichor_bellows",
     )
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")

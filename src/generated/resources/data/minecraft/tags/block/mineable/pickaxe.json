@@ -150,6 +150,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:essentia_crystallarium",
+      "required": false
+    },
+    {
       "id": "thaumcraft:essentia_crystallizer",
       "required": false
     },
@@ -187,6 +191,10 @@
     },
     {
       "id": "thaumcraft:hungry_node_dispenser",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ichor_bellows",
       "required": false
     },
     {

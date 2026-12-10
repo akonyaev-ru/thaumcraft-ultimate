@@ -72,6 +72,7 @@ ITEMS = {
     "ember_heart": "ember_heart",
     "ender_disjunction_ring": "ender_disjunction_ring",
     "node_resonator": "node_resonator",
+    "essentia_ledger": "essentia_ledger",
 }
 
 

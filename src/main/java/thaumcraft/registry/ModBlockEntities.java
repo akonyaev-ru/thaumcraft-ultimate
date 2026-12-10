@@ -156,6 +156,14 @@ public final class ModBlockEntities {
         "hungry_node_dispenser",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.HungryNodeDispenserBlockEntity::new, ModBlocks.HUNGRY_NODE_DISPENSER.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.EssentiaCrystallariumBlockEntity>> ESSENTIA_CRYSTALLARIUM = BLOCK_ENTITIES.register(
+        "essentia_crystallarium",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.EssentiaCrystallariumBlockEntity::new, ModBlocks.ESSENTIA_CRYSTALLARIUM.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.IchorBellowsBlockEntity>> ICHOR_BELLOWS = BLOCK_ENTITIES.register(
+        "ichor_bellows",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.IchorBellowsBlockEntity::new, ModBlocks.ICHOR_BELLOWS.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

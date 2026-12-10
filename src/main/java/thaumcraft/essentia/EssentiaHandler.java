@@ -16,6 +16,7 @@ import thaumcraft.aspect.AspectSource;
 import thaumcraft.device.EssentiaMirrorBlockEntity;
 import thaumcraft.network.EssentiaSourceFxPayload;
 import thaumcraft.platform.ModNetwork;
+import thaumcraft.ultimate.EssentiaCrystallariumBlockEntity;
 
 public final class EssentiaHandler {
     private static final long DELAY_TICKS = 100L;
@@ -128,6 +129,12 @@ public final class EssentiaHandler {
                         sourceList.add(target);
                     }
                 }
+            }
+        }
+        int vaultRange = Math.max(range, EssentiaCrystallariumBlockEntity.WIRELESS_PROVIDE_RANGE);
+        for (BlockPos vaultPos : EssentiaCrystallariumBlockEntity.getActiveVaultsInRange(level, origin, vaultRange)) {
+            if (!sourceList.contains(vaultPos)) {
+                sourceList.add(0, vaultPos);
             }
         }
         if (sourceList.isEmpty()) {
