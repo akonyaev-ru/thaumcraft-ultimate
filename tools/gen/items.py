@@ -75,6 +75,7 @@ ITEMS = {
     "essentia_ledger": "essentia_ledger",
     "portal_grimoire": "portal_grimoire",
     "pocket_plane_key": "pocket_plane_key",
+    "insight_quill": "insight_quill",
 }
 
 

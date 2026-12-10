@@ -315,6 +315,8 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.PortalGrimoireItem> PORTAL_GRIMOIRE = RegistryHelper.registerItem(ITEMS, "portal_grimoire", thaumcraft.ultimate.PortalGrimoireItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
     // === Pocket Plane Sanctuary (Stage 4) ===
     public static final DeferredItem<thaumcraft.ultimate.PocketPlaneKeyItem> POCKET_PLANE_KEY = RegistryHelper.registerItem(ITEMS, "pocket_plane_key", thaumcraft.ultimate.PocketPlaneKeyItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    // === Mage Comfort 2.0 (Stage 5) ===
+    public static final DeferredItem<thaumcraft.ultimate.InsightQuillItem> INSIGHT_QUILL = RegistryHelper.registerItem(ITEMS, "insight_quill", thaumcraft.ultimate.InsightQuillItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

@@ -779,5 +779,23 @@ public final class UltimateResearch {
             .setParents("ASTRAL_TRAVEL")
             .setSpecial()
             .registerResearchItem();
+
+        // === Mage Comfort 2.0 (Stage 5) ===
+        new ResearchItem(
+            "MAGE_COMFORT_II",
+            CATEGORY,
+            new AspectList().add(Aspect.MIND, 16).add(Aspect.MAGIC, 14).add(Aspect.PLANT, 14).add(Aspect.CRYSTAL, 14),
+            10, -6, 3,
+            TcStack.of("thaumcraft:crystal_growth_totem")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.MAGE_COMFORT_II.1"),
+                ResearchPage.infusion("UltimateInsightQuill"),
+                ResearchPage.infusion("UltimateArcaneDisenchanter"),
+                ResearchPage.infusion("UltimateCrystalGrowthTotem")
+            )
+            .setParents("POCKET_PLANE")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

@@ -74,6 +74,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:arcane_disenchanter",
+      "required": false
+    },
+    {
       "id": "thaumcraft:arcane_lamp",
       "required": false
     },
@@ -135,6 +139,10 @@
     },
     {
       "id": "thaumcraft:crusted_stone",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crystal_growth_totem",
       "required": false
     },
     {

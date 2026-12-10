@@ -157,6 +157,26 @@ def world_blocks(ctx):
             # Floating golden-cyan Pocket Plane crystal orb & crown
             sculpted_box([4.5, 11.2, 4.5], [11.5, 15.8, 11.5], top="#top", side="#top", bottom="#top"),
         ],
+        "arcane_disenchanter": [
+            # Stepped obsidian-violet enchanting pedestal base
+            sculpted_box([1, 0, 1], [15, 3, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([3, 3, 3], [13, 8.5, 13], top="#bottom", side="#side", bottom="#bottom"),
+            # Wide ornate lectern table top with glowing glyph center
+            sculpted_box([1.5, 8.5, 1.5], [14.5, 11, 14.5], top="#top", side="#bottom", bottom="#bottom"),
+            # Floating open crystal spellbook cradle on top
+            sculpted_box([4.2, 11.5, 5.2], [11.8, 14.8, 10.8], top="#top", side="#side", bottom="#bottom"),
+        ],
+        "crystal_growth_totem": [
+            # Emerald-trimmed stone planter base
+            sculpted_box([1.5, 0, 1.5], [14.5, 3.5, 14.5], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Sculpted botanical crystal pillar
+            sculpted_box([4, 3.5, 4], [12, 11, 12], top="#top", side="#side", bottom="#bottom"),
+            # Leaf-gold crown ring + radiant emerald crystal spire + 4 side buds
+            sculpted_box([2.5, 10.5, 2.5], [13.5, 12.2, 13.5], top="#top", side="#bottom", bottom="#bottom"),
+            sculpted_box([5.2, 12.2, 5.2], [10.8, 16, 10.8], top="#top", side="#top", bottom="#top"),
+            sculpted_box([2.2, 6, 6.5], [4, 9.5, 9.5], top="#top", side="#top", bottom="#top"),
+            sculpted_box([12, 6, 6.5], [13.8, 9.5, 9.5], top="#top", side="#top", bottom="#top"),
+        ],
     }
     for bname, elements in SCULPTED_TOTEMS.items():
         ctx.block_model(bname, {
@@ -233,6 +253,7 @@ def world_blocks(ctx):
         "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer",
         "sanctuary_obelisk", "hungry_node_dispenser", "essentia_crystallarium", "ichor_bellows",
         "astral_waystone", "arcane_lift_pad", "pocket_plane_anchor",
+        "arcane_disenchanter", "crystal_growth_totem",
     )
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")

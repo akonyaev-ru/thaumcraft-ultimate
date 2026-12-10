@@ -173,5 +173,10 @@ public final class UltimateAspects extends AspectRegistrar {
         // === Pocket Plane Sanctuary (Stage 4) ===
         register("thaumcraft:pocket_plane_key", tags().add(Aspect.VOID, 32).add(Aspect.TRAVEL, 32).add(Aspect.ORDER, 24).add(Aspect.MAGIC, 24));
         register("thaumcraft:pocket_plane_anchor", tags().add(Aspect.VOID, 32).add(Aspect.ORDER, 32).add(Aspect.TRAVEL, 24).add(Aspect.AURA, 20));
+
+        // === Mage Comfort 2.0 (Stage 5) ===
+        register("thaumcraft:insight_quill", tags().add(Aspect.MIND, 28).add(Aspect.MAGIC, 24).add(Aspect.ORDER, 16));
+        register("thaumcraft:arcane_disenchanter", tags().add(Aspect.MAGIC, 32).add(Aspect.EXCHANGE, 28).add(Aspect.MIND, 24));
+        register("thaumcraft:crystal_growth_totem", tags().add(Aspect.PLANT, 32).add(Aspect.LIFE, 28).add(Aspect.CRYSTAL, 24));
     }
 }

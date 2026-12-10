@@ -250,6 +250,16 @@ public final class ModBlocks {
         thaumcraft.ultimate.PocketPlaneAnchorBlock::new,
         properties -> rock(properties, 5.0F, 35.0F).noOcclusion().lightLevel(state -> 14)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.ArcaneDisenchanterBlock> ARCANE_DISENCHANTER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "arcane_disenchanter",
+        thaumcraft.ultimate.ArcaneDisenchanterBlock::new,
+        properties -> rock(properties, 4.0F, 20.0F).noOcclusion().lightLevel(state -> 11)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.CrystalGrowthTotemBlock> CRYSTAL_GROWTH_TOTEM = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "crystal_growth_totem",
+        thaumcraft.ultimate.CrystalGrowthTotemBlock::new,
+        properties -> rock(properties, 4.0F, 18.0F).noOcclusion().lightLevel(state -> 12)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

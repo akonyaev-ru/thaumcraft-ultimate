@@ -2036,5 +2036,56 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:salis_mundus")
             )
         ));
+
+        // === Mage Comfort 2.0 (Stage 5) ===
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateInsightQuill",
+            "MAGE_COMFORT_II",
+            TcStack.of("thaumcraft:insight_quill"),
+            4,
+            new AspectList().add(Aspect.MIND, 48).add(Aspect.MAGIC, 32).add(Aspect.ORDER, 24).add(Aspect.AIR, 24),
+            TcIngredient.item("thaumcraft:scribing_tools"),
+            List.of(
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:experience_bottle"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateArcaneDisenchanter",
+            "MAGE_COMFORT_II",
+            TcStack.of("thaumcraft:arcane_disenchanter"),
+            5,
+            new AspectList().add(Aspect.MAGIC, 64).add(Aspect.EXCHANGE, 48).add(Aspect.MIND, 32).add(Aspect.ORDER, 32),
+            TcIngredient.item("minecraft:enchanting_table"),
+            List.of(
+                TcIngredient.item("minecraft:grindstone"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:book"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateCrystalGrowthTotem",
+            "MAGE_COMFORT_II",
+            TcStack.of("thaumcraft:crystal_growth_totem"),
+            5,
+            new AspectList().add(Aspect.PLANT, 64).add(Aspect.LIFE, 48).add(Aspect.CRYSTAL, 48).add(Aspect.EARTH, 32),
+            TcIngredient.item("thaumcraft:silverwood_sapling"),
+            List.of(
+                TcIngredient.item("thaumcraft:shimmerleaf"),
+                TcIngredient.item("thaumcraft:cinderpearl"),
+                TcIngredient.item("thaumcraft:ethereal_bloom"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:greatwood_sapling"),
+                TcIngredient.item("minecraft:emerald_block")
+            )
+        ));
     }
 }

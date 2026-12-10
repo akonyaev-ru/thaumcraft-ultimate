@@ -168,6 +168,14 @@ public final class ModBlockEntities {
         "astral_waystone",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.AstralWaystoneBlockEntity::new, ModBlocks.ASTRAL_WAYSTONE.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.ArcaneDisenchanterBlockEntity>> ARCANE_DISENCHANTER = BLOCK_ENTITIES.register(
+        "arcane_disenchanter",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.ArcaneDisenchanterBlockEntity::new, ModBlocks.ARCANE_DISENCHANTER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.CrystalGrowthTotemBlockEntity>> CRYSTAL_GROWTH_TOTEM = BLOCK_ENTITIES.register(
+        "crystal_growth_totem",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.CrystalGrowthTotemBlockEntity::new, ModBlocks.CRYSTAL_GROWTH_TOTEM.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)
