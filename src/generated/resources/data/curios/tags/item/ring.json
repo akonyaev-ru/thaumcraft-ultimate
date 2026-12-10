@@ -26,7 +26,15 @@
       "required": false
     },
     {
+      "id": "thaumcraft:avarice_pearl",
+      "required": false
+    },
+    {
       "id": "thaumcraft:charged_shielding_ring",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ender_disjunction_ring",
       "required": false
     },
     {

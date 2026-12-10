@@ -1239,5 +1239,168 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:tainted_goo")
             )
         ));
+
+        // === Automagy ===
+        TcRecipes.register(new InfusionRecipe(
+            "AmInventariumCore",
+            "AM_INVENTARIUM",
+            TcStack.of("thaumcraft:inventarium_core"),
+            6,
+            new AspectList().add(Aspect.MIND, 48).add(Aspect.VOID, 40).add(Aspect.ORDER, 40).add(Aspect.MAGIC, 32),
+            TcIngredient.item("minecraft:ender_chest"),
+            List.of(
+                TcIngredient.item("thaumcraft:zombie_brain"),
+                TcIngredient.item("thaumcraft:mirrored_glass"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:mirrored_glass"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmCrystallineEye",
+            "AM_INVENTARIUM",
+            TcStack.of("thaumcraft:crystalline_eye"),
+            5,
+            new AspectList().add(Aspect.SENSES, 36).add(Aspect.CRYSTAL, 32).add(Aspect.TRAVEL, 24),
+            TcIngredient.item("minecraft:ender_eye"),
+            List.of(
+                TcIngredient.item("thaumcraft:mirrored_glass"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmHungryHandMirror",
+            "AM_INVENTARIUM",
+            TcStack.of("thaumcraft:hungry_hand_mirror"),
+            5,
+            new AspectList().add(Aspect.HUNGER, 40).add(Aspect.TRAVEL, 32).add(Aspect.VOID, 24),
+            TcIngredient.item("thaumcraft:hand_mirror"),
+            List.of(
+                TcIngredient.item("thaumcraft:hungry_chest"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:entropy_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmAlchemicalBoiler",
+            "AM_MACHINES",
+            TcStack.of("thaumcraft:alchemical_boiler"),
+            4,
+            new AspectList().add(Aspect.WATER, 40).add(Aspect.FIRE, 32).add(Aspect.CRAFT, 24),
+            TcIngredient.item("minecraft:cauldron"),
+            List.of(
+                TcIngredient.item("thaumcraft:nitor"),
+                TcIngredient.item("minecraft:water_bucket"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmThirstyTank",
+            "AM_MACHINES",
+            TcStack.of("thaumcraft:thirsty_tank"),
+            4,
+            new AspectList().add(Aspect.WATER, 48).add(Aspect.PLANT, 32).add(Aspect.LIFE, 24),
+            TcIngredient.item("thaumcraft:warded_jar"),
+            List.of(
+                TcIngredient.item("minecraft:water_bucket"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("minecraft:bone_block"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("thaumcraft:arcane_stone"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmMendingFont",
+            "AM_MACHINES",
+            TcStack.of("thaumcraft:mending_font"),
+            6,
+            new AspectList().add(Aspect.TOOL, 48).add(Aspect.HEAL, 40).add(Aspect.ORDER, 36).add(Aspect.MAGIC, 32),
+            TcIngredient.item("minecraft:anvil"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:experience_bottle"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:experience_bottle"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmCrystalBrain",
+            "AM_CURIOS",
+            TcStack.of("thaumcraft:crystal_brain"),
+            5,
+            new AspectList().add(Aspect.MIND, 48).add(Aspect.CRYSTAL, 32).add(Aspect.ORDER, 24),
+            TcIngredient.item("thaumcraft:zombie_brain"),
+            List.of(
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:experience_bottle"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmAvaricePearl",
+            "AM_CURIOS",
+            TcStack.of("thaumcraft:avarice_pearl"),
+            6,
+            new AspectList().add(Aspect.GREED, 48).add(Aspect.MAGIC, 32).add(Aspect.CRYSTAL, 24),
+            TcIngredient.item("minecraft:ender_pearl"),
+            List.of(
+                TcIngredient.item("thaumcraft:gold_coin"),
+                TcIngredient.item("minecraft:emerald"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:gold_coin"),
+                TcIngredient.item("minecraft:diamond"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmEmberHeart",
+            "AM_CURIOS",
+            TcStack.of("thaumcraft:ember_heart"),
+            5,
+            new AspectList().add(Aspect.FIRE, 48).add(Aspect.ENERGY, 32).add(Aspect.LIFE, 24),
+            TcIngredient.item("thaumcraft:nitor"),
+            List.of(
+                TcIngredient.item("minecraft:blaze_rod"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("minecraft:magma_cream"),
+                TcIngredient.item("thaumcraft:alumentum")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "AmEnderDisjunctionRing",
+            "AM_CURIOS",
+            TcStack.of("thaumcraft:ender_disjunction_ring"),
+            6,
+            new AspectList().add(Aspect.TRAP, 48).add(Aspect.TRAVEL, 40).add(Aspect.ELDRITCH, 32),
+            TcIngredient.item("thaumcraft:mundane_ring"),
+            List.of(
+                TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:chorus_fruit"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
     }
 }

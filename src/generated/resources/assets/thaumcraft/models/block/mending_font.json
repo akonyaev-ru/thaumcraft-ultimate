@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/mending_font_top",
+    "side": "thaumcraft:block/mending_font_side",
+    "bottom": "thaumcraft:block/mending_font_bottom"
+  }
+}

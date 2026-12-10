@@ -66,6 +66,12 @@ ITEMS = {
     "shadow_metal_ingot": "shadow_metal_ingot",
     "shard_of_creation": "shard_of_creation",
     "flyte_charm": "flyte_charm",
+    "crystalline_eye": "crystalline_eye",
+    "hungry_hand_mirror": "hungry_hand_mirror",
+    "crystal_brain": "crystal_brain",
+    "avarice_pearl": "avarice_pearl",
+    "ember_heart": "ember_heart",
+    "ender_disjunction_ring": "ender_disjunction_ring",
 }
 
 

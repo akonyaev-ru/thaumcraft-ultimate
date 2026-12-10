@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/inventarium_core_top",
+    "side": "thaumcraft:block/inventarium_core_side",
+    "bottom": "thaumcraft:block/inventarium_core_bottom"
+  }
+}

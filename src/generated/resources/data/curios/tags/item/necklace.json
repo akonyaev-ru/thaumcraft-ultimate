@@ -2,6 +2,14 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:crystal_brain",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ember_heart",
+      "required": false
+    },
+    {
       "id": "thaumcraft:emergency_shielding_amulet",
       "required": false
     },

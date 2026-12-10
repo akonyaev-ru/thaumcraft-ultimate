@@ -291,6 +291,13 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.DarkMatterFocusItem> FOCUS_DARK_MATTER = RegistryHelper.registerItem(ITEMS, "focus_dark_matter", thaumcraft.ultimate.DarkMatterFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.ShockwaveFocusItem> FOCUS_SHOCKWAVE = RegistryHelper.registerItem(ITEMS, "focus_shockwave", thaumcraft.ultimate.ShockwaveFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.TaintSwarmFocusItem> FOCUS_TAINT_SWARM = RegistryHelper.registerItem(ITEMS, "focus_taint_swarm", thaumcraft.ultimate.TaintSwarmFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    // === Automagy ===
+    public static final DeferredItem<thaumcraft.ultimate.CrystallineEyeItem> CRYSTALLINE_EYE = RegistryHelper.registerItem(ITEMS, "crystalline_eye", thaumcraft.ultimate.CrystallineEyeItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<thaumcraft.ultimate.HungryHandMirrorItem> HUNGRY_HAND_MIRROR = RegistryHelper.registerItem(ITEMS, "hungry_hand_mirror", thaumcraft.ultimate.HungryHandMirrorItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> CRYSTAL_BRAIN = RegistryHelper.registerItem(ITEMS, "crystal_brain", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> AVARICE_PEARL = RegistryHelper.registerItem(ITEMS, "avarice_pearl", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<thaumcraft.ultimate.EmberHeartItem> EMBER_HEART = RegistryHelper.registerItem(ITEMS, "ember_heart", thaumcraft.ultimate.EmberHeartItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> ENDER_DISJUNCTION_RING = RegistryHelper.registerItem(ITEMS, "ender_disjunction_ring", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

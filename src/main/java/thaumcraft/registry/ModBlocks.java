@@ -175,6 +175,26 @@ public final class ModBlocks {
         thaumcraft.ultimate.SaunaStoveBlock::new,
         properties -> rock(properties, 3.5F, 10.0F).lightLevel(state -> 11)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.InventariumCoreBlock> INVENTARIUM_CORE = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "inventarium_core",
+        thaumcraft.ultimate.InventariumCoreBlock::new,
+        properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 10)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.AlchemicalBoilerBlock> ALCHEMICAL_BOILER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "alchemical_boiler",
+        thaumcraft.ultimate.AlchemicalBoilerBlock::new,
+        properties -> rock(properties, 3.5F, 10.0F).lightLevel(state -> 12)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.ThirstyTankBlock> THIRSTY_TANK = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "thirsty_tank",
+        thaumcraft.ultimate.ThirstyTankBlock::new,
+        properties -> rock(properties, 3.5F, 10.0F).lightLevel(state -> 6)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.MendingFontBlock> MENDING_FONT = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "mending_font",
+        thaumcraft.ultimate.MendingFontBlock::new,
+        properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 9)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

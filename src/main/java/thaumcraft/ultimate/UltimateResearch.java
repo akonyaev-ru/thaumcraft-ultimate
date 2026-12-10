@@ -541,5 +541,58 @@ public final class UltimateResearch {
             .setParents("TM_SHADOW_ARMOR")
             .setSpecial()
             .registerResearchItem();
+
+        // === Automagy Branch ===
+        new ResearchItem(
+            "AM_INVENTARIUM",
+            CATEGORY,
+            new AspectList().add(Aspect.MIND, 12).add(Aspect.VOID, 12).add(Aspect.ORDER, 12).add(Aspect.TRAVEL, 10),
+            4, -4, 3,
+            TcStack.of("thaumcraft:inventarium_core")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.AM_INVENTARIUM.1"),
+                ResearchPage.infusion("AmInventariumCore"),
+                ResearchPage.infusion("AmCrystallineEye"),
+                ResearchPage.infusion("AmHungryHandMirror")
+            )
+            .setParents("TRANSVECTOR_DISLOCATOR")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "AM_MACHINES",
+            CATEGORY,
+            new AspectList().add(Aspect.WATER, 12).add(Aspect.FIRE, 10).add(Aspect.TOOL, 12).add(Aspect.HEAL, 10),
+            6, -4, 2,
+            TcStack.of("thaumcraft:alchemical_boiler")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.AM_MACHINES.1"),
+                ResearchPage.infusion("AmAlchemicalBoiler"),
+                ResearchPage.infusion("AmThirstyTank"),
+                ResearchPage.infusion("AmMendingFont")
+            )
+            .setParents("AM_INVENTARIUM")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "AM_CURIOS",
+            CATEGORY,
+            new AspectList().add(Aspect.GREED, 12).add(Aspect.MIND, 10).add(Aspect.FIRE, 10).add(Aspect.TRAP, 12),
+            4, -6, 2,
+            TcStack.of("thaumcraft:avarice_pearl")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.AM_CURIOS.1"),
+                ResearchPage.infusion("AmCrystalBrain"),
+                ResearchPage.infusion("AmAvaricePearl"),
+                ResearchPage.infusion("AmEmberHeart"),
+                ResearchPage.infusion("AmEnderDisjunctionRing")
+            )
+            .setParents("AM_INVENTARIUM")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

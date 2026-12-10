@@ -107,6 +107,18 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:focus_shockwave", tags().add(Aspect.AIR, 16).add(Aspect.MOTION, 16).add(Aspect.ENERGY, 12));
         register("thaumcraft:focus_taint_swarm", tags().add(Aspect.TAINT, 20).add(Aspect.POISON, 16).add(Aspect.ENTROPY, 12));
 
+        // === Automagy ===
+        register("thaumcraft:inventarium_core", tags().add(Aspect.MIND, 24).add(Aspect.VOID, 20).add(Aspect.ORDER, 16).add(Aspect.MAGIC, 16));
+        register("thaumcraft:alchemical_boiler", tags().add(Aspect.WATER, 20).add(Aspect.FIRE, 16).add(Aspect.CRAFT, 12).add(Aspect.MECHANISM, 10));
+        register("thaumcraft:thirsty_tank", tags().add(Aspect.WATER, 24).add(Aspect.PLANT, 16).add(Aspect.LIFE, 12).add(Aspect.VOID, 10));
+        register("thaumcraft:mending_font", tags().add(Aspect.TOOL, 20).add(Aspect.HEAL, 16).add(Aspect.ORDER, 16).add(Aspect.MAGIC, 14));
+        register("thaumcraft:crystalline_eye", tags().add(Aspect.SENSES, 16).add(Aspect.CRYSTAL, 12).add(Aspect.TRAVEL, 12).add(Aspect.MIND, 10));
+        register("thaumcraft:hungry_hand_mirror", tags().add(Aspect.HUNGER, 16).add(Aspect.TRAVEL, 14).add(Aspect.VOID, 12).add(Aspect.GREED, 10));
+        register("thaumcraft:crystal_brain", tags().add(Aspect.MIND, 20).add(Aspect.CRYSTAL, 14).add(Aspect.SENSES, 12).add(Aspect.ORDER, 10));
+        register("thaumcraft:avarice_pearl", tags().add(Aspect.GREED, 24).add(Aspect.MAGIC, 14).add(Aspect.CRYSTAL, 12));
+        register("thaumcraft:ember_heart", tags().add(Aspect.FIRE, 24).add(Aspect.ENERGY, 16).add(Aspect.LIFE, 12));
+        register("thaumcraft:ender_disjunction_ring", tags().add(Aspect.TRAP, 20).add(Aspect.TRAVEL, 16).add(Aspect.ELDRITCH, 14).add(Aspect.ORDER, 12));
+
         // === Boss Entity ===
         entity("thaumcraft:aura_avatar", tags().add(Aspect.AURA, 32).add(Aspect.ELDRITCH, 24).add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 24));
     }

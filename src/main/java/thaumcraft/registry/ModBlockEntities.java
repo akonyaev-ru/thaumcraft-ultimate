@@ -120,6 +120,22 @@ public final class ModBlockEntities {
         "sauna_stove",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.SaunaStoveBlockEntity::new, ModBlocks.SAUNA_STOVE.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.InventariumCoreBlockEntity>> INVENTARIUM_CORE = BLOCK_ENTITIES.register(
+        "inventarium_core",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.InventariumCoreBlockEntity::new, ModBlocks.INVENTARIUM_CORE.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.AlchemicalBoilerBlockEntity>> ALCHEMICAL_BOILER = BLOCK_ENTITIES.register(
+        "alchemical_boiler",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.AlchemicalBoilerBlockEntity::new, ModBlocks.ALCHEMICAL_BOILER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.ThirstyTankBlockEntity>> THIRSTY_TANK = BLOCK_ENTITIES.register(
+        "thirsty_tank",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.ThirstyTankBlockEntity::new, ModBlocks.THIRSTY_TANK.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.MendingFontBlockEntity>> MENDING_FONT = BLOCK_ENTITIES.register(
+        "mending_font",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.MendingFontBlockEntity::new, ModBlocks.MENDING_FONT.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

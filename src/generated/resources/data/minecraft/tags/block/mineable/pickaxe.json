@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:alchemical_boiler",
+      "required": false
+    },
+    {
       "id": "thaumcraft:alchemical_centrifuge",
       "required": false
     },
@@ -190,6 +194,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:inventarium_core",
+      "required": false
+    },
+    {
       "id": "thaumcraft:item_grate",
       "required": false
     },
@@ -199,6 +207,10 @@
     },
     {
       "id": "thaumcraft:lamp_of_growth",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:mending_font",
       "required": false
     },
     {
@@ -267,6 +279,10 @@
     },
     {
       "id": "thaumcraft:thaumium_block",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thirsty_tank",
       "required": false
     },
     {

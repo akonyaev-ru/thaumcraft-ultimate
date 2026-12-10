@@ -56,6 +56,12 @@ public final class UltimateKeys {
         ByteBufCodecs.COMPOUND_TAG
     );
 
+    public static final StackKey<GlobalPos> INVENTARIUM_TARGET = StackKey.register(
+        "am_inventarium_target",
+        GlobalPos.CODEC,
+        GlobalPos.STREAM_CODEC
+    );
+
     private UltimateKeys() {
     }
 

@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:hungry_hand_mirror",
+      "required": false
+    },
+    {
       "id": "thaumcraft:kinetic_shielding_girdle",
       "required": false
     },
