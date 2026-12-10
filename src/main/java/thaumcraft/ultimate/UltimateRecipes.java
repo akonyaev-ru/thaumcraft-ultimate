@@ -1763,5 +1763,72 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:salis_mundus")
             )
         ));
+
+        // === Endgame Golems (Silverwood, Void, Shadow, Ichor) ===
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateGolemSilverwood",
+            "ULTIMATE_GOLEMS",
+            TcStack.of("thaumcraft:silverwood_golem"),
+            4,
+            new AspectList().add(Aspect.SOUL, 24).add(Aspect.HEAL, 32).add(Aspect.MOTION, 24).add(Aspect.TREE, 24),
+            TcIngredient.item("thaumcraft:wood_golem"),
+            List.of(
+                TcIngredient.item("thaumcraft:silverwood_log"),
+                TcIngredient.item("thaumcraft:ethereal_bloom"),
+                TcIngredient.item("thaumcraft:silverwood_log"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateGolemVoid",
+            "ULTIMATE_GOLEMS",
+            TcStack.of("thaumcraft:void_golem"),
+            6,
+            new AspectList().add(Aspect.SOUL, 32).add(Aspect.VOID, 48).add(Aspect.MOTION, 32).add(Aspect.ELDRITCH, 24),
+            TcIngredient.item("thaumcraft:thaumium_golem"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:ender_pearl")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateGolemShadow",
+            "ULTIMATE_GOLEMS",
+            TcStack.of("thaumcraft:shadow_golem"),
+            7,
+            new AspectList().add(Aspect.SOUL, 40).add(Aspect.DARKNESS, 48).add(Aspect.WEAPON, 40).add(Aspect.METAL, 32),
+            TcIngredient.item("thaumcraft:void_golem"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateGolemIchor",
+            "ULTIMATE_GOLEMS",
+            TcStack.of("thaumcraft:ichor_golem"),
+            9,
+            new AspectList().add(Aspect.SOUL, 64).add(Aspect.AURA, 64).add(Aspect.MAGIC, 64).add(Aspect.MOTION, 48),
+            TcIngredient.item("thaumcraft:shadow_golem"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("minecraft:nether_star")
+            )
+        ));
     }
 }

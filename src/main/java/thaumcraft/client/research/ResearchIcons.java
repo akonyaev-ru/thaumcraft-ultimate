@@ -37,6 +37,10 @@ final class ResearchIcons {
             case "stone_golem" -> "golem_stone";
             case "iron_golem" -> "golem_iron";
             case "thaumium_golem" -> "golem_thaumium";
+            case "silverwood_golem" -> "golem_silverwood";
+            case "void_golem" -> "golem_void";
+            case "shadow_golem" -> "golem_shadow";
+            case "ichor_golem" -> "golem_ichor";
             case "golem_bell" -> "ironbell";
             case "golem_core_fishing" -> "golem_core_fish";
             case "golem_core_chop" -> "golem_core_lumber";

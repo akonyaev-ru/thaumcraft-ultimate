@@ -8,7 +8,11 @@ public enum GolemType {
     FLESH(15, 6, 0.35F, false, 2, 4, 40, 1),
     STONE(30, 12, 0.32F, true, 1, 16, 100, 3),
     IRON(35, 15, 0.31F, true, 1, 32, 125, 4),
-    THAUMIUM(40, 15, 0.32F, true, 2, 32, 100, 4);
+    THAUMIUM(40, 15, 0.32F, true, 2, 32, 100, 4),
+    SILVERWOOD(45, 14, 0.36F, false, 2, 32, 50, 3),
+    VOID(60, 18, 0.35F, true, 2, 64, 20, 5),
+    SHADOW(75, 20, 0.38F, true, 3, 64, 35, 7),
+    ICHOR(120, 24, 0.44F, true, 3, 64, 15, 9);
 
     public final int health;
     public final int armor;

@@ -109,7 +109,7 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         if (slots > 0) {
             for (int index = 0; index < Math.min(6, slots); index++) {
                 int slot = index + menu.currentScroll() * 6;
-                blit(graphics, 96 + index / 2 * 28, 12 + index % 2 * 31, 184, golem.getGolemType().ordinal() * 24, 24, 24);
+                blit(graphics, 96 + index / 2 * 28, 12 + index % 2 * 31, 184, Math.min(7, golem.getGolemType().ordinal()) * 24, 24, 24);
                 if (golem.getUpgradeAmount(4) > 0) {
                     blit(graphics, 96 + index / 2 * 28, 4 + index % 2 * 31, 72, 168, 24, 12);
                     swatch(graphics, 105 + index / 2 * 28, 7 + index % 2 * 31, golem.getColors(slot));

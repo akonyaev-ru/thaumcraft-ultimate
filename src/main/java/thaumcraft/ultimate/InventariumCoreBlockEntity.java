@@ -116,39 +116,51 @@ public class InventariumCoreBlockEntity extends TcBlockEntity {
         ));
     }
 
+    /**
+     * Live Container proxy exposing all linked chests within 16 blocks to Golems and Transfer API.
+     */
+    public static Container createLiveProxy(ServerLevel level, BlockPos center) {
+        return new NetworkProxyContainer(findNearbyContainers(level, center), 540);
+    }
+
     private record SlotRef(Container container, int slot) {
     }
 
     /**
-     * Live 54-slot proxy view backed directly by the real world containers so taking/placing
+     * Live proxy view backed directly by the real world containers so taking/placing
      * items never duplicates or loses anything.
      */
     private static final class NetworkProxyContainer implements Container {
         private final List<Container> containers;
-        private final List<SlotRef> refs = new ArrayList<>(MENU_SLOTS);
+        private final List<SlotRef> refs = new ArrayList<>();
+        private final int reportedSize;
 
         NetworkProxyContainer(List<Container> containers) {
+            this(containers, MENU_SLOTS);
+        }
+
+        NetworkProxyContainer(List<Container> containers, int maxSlots) {
             this.containers = containers;
-            // First map non-empty slots so player immediately sees stored items, then fill remaining slots with empty slots
             for (Container c : containers) {
-                for (int i = 0; i < c.getContainerSize() && refs.size() < MENU_SLOTS; i++) {
+                for (int i = 0; i < c.getContainerSize() && refs.size() < maxSlots; i++) {
                     if (!c.getItem(i).isEmpty()) {
                         refs.add(new SlotRef(c, i));
                     }
                 }
             }
             for (Container c : containers) {
-                for (int i = 0; i < c.getContainerSize() && refs.size() < MENU_SLOTS; i++) {
+                for (int i = 0; i < c.getContainerSize() && refs.size() < maxSlots; i++) {
                     if (c.getItem(i).isEmpty()) {
                         refs.add(new SlotRef(c, i));
                     }
                 }
             }
+            this.reportedSize = maxSlots == MENU_SLOTS ? MENU_SLOTS : refs.size();
         }
 
         @Override
         public int getContainerSize() {
-            return MENU_SLOTS;
+            return reportedSize;
         }
 
         @Override

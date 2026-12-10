@@ -1,4 +1,4 @@
-TYPES = ["straw", "wood", "tallow", "clay", "flesh", "stone", "iron", "thaumium"]
+TYPES = ["straw", "wood", "tallow", "clay", "flesh", "stone", "iron", "thaumium", "silverwood", "void", "shadow", "ichor"]
 CORES = {
     "fill": "fill", "empty": "empty", "gather": "gather", "harvest": "harvest", "guard": "guard",
     "decanting": "liquid", "alchemy": "essentia", "chop": "lumber", "use": "use", "butcher": "butcher",

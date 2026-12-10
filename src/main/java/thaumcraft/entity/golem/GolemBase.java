@@ -341,6 +341,28 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
                 regenTimer = (int) (getGolemType().regenDelay * (getGolemDecoration().contains("F") ? 0.66F : 1));
                 if (getHealth() < getMaxHealth()) { heal(1); level().broadcastEntityEvent(this, (byte) 5); }
             }
+            if (getGolemType() == GolemType.SILVERWOOD && tickCount % 60 == 0 && level() instanceof ServerLevel serverLevel) {
+                var auraBox = getBoundingBox().inflate(8.0);
+                for (Player nearbyPlayer : serverLevel.getEntitiesOfClass(Player.class, auraBox, p -> p.isAlive() && p.getHealth() < p.getMaxHealth())) {
+                    nearbyPlayer.heal(2.0F);
+                    serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, nearbyPlayer.getX(), nearbyPlayer.getY() + 1.0, nearbyPlayer.getZ(), 4, 0.3, 0.4, 0.3, 0.02);
+                }
+                for (GolemBase ally : serverLevel.getEntitiesOfClass(GolemBase.class, auraBox, g -> g.isAlive() && g.getHealth() < g.getMaxHealth())) {
+                    ally.heal(2.0F);
+                    serverLevel.broadcastEntityEvent(ally, (byte) 5);
+                }
+                BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+                for (int attempt = 0; attempt < 6; attempt++) {
+                    cursor.set(blockPosition().getX() + random.nextInt(13) - 6, blockPosition().getY() + random.nextInt(7) - 3, blockPosition().getZ() + random.nextInt(13) - 6);
+                    if (serverLevel.isLoaded(cursor)) {
+                        var b = serverLevel.getBlockState(cursor).getBlock();
+                        if (b == ModBlocks.FIBROUS_TAINT.get() || b == ModBlocks.FLUX_GOO.get() || b == ModBlocks.FLUX_GAS.get()) {
+                            serverLevel.removeBlock(cursor, false);
+                            serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.02);
+                        }
+                    }
+                }
+            }
             if (distanceToSqr(getRestrictCenter().getX(), getRestrictCenter().getY(), getRestrictCenter().getZ()) >= 2304 || isInWall()) returnHome();
         } else if (bootup > 0 && getCore() >= 0) bootup *= bootup / 33.1F;
     }
@@ -416,9 +438,33 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
     public int getActionTimer() { return 3 - Math.abs(action - 3); }
     @Override public void handleEntityEvent(byte event) { switch (event) { case 4 -> action = 6; case 5 -> healing = 5; case 6 -> leftArm = 5; case 7 -> bootup = 33; case 8 -> rightArm = 5; default -> super.handleEntityEvent(event); } }
     @Override
+    public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
+        boolean hit = super.doHurtTarget(target);
+        if (hit && target instanceof net.minecraft.world.entity.LivingEntity living && !level().isClientSide()) {
+            GolemType type = getGolemType();
+            if (type == GolemType.VOID) {
+                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 80, 1));
+            } else if (type == GolemType.SHADOW) {
+                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
+            } else if (type == GolemType.ICHOR) {
+                living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 80, 1));
+                heal(2.0F);
+            }
+        }
+        return hit;
+    }
+
+    @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(net.minecraft.world.damagesource.DamageTypes.CACTUS)) return false;
-        if (getGolemType() == GolemType.THAUMIUM && source.is(net.minecraft.world.damagesource.DamageTypes.MAGIC)) amount *= 0.5F;
+        GolemType type = getGolemType();
+        if (type == GolemType.ICHOR && source.is(net.minecraft.world.damagesource.DamageTypes.FALL)) return false;
+        if (source.is(net.minecraft.world.damagesource.DamageTypes.MAGIC)) {
+            if (type == GolemType.ICHOR) amount *= 0.2F;
+            else if (type == GolemType.VOID || type == GolemType.SHADOW) amount *= 0.35F;
+            else if (type == GolemType.THAUMIUM || type == GolemType.SILVERWOOD) amount *= 0.5F;
+        }
         var attacker = source.getDirectEntity();
         int entropy = getUpgradeAmount(5);
         if (attacker != null && attacker != this && entropy > 0 && !source.is(net.minecraft.world.damagesource.DamageTypes.THORNS)) attacker.hurt(damageSources().thorns(this), entropy * 2 + random.nextInt(entropy * 2));
@@ -432,7 +478,15 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
     @Override public boolean removeWhenFarAway(double distance) { return false; }
     @Override public boolean fireImmune() { return getGolemType().fireResist; }
     @Override public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) { return false; }
-    @Override protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean hit) { super.dropCustomDeathLoot(level, source, hit); dropCarried(); }
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean hit) {
+        super.dropCustomDeathLoot(level, source, hit);
+        dropCarried();
+        if (getGolemType().ordinal() >= GolemType.THAUMIUM.ordinal()) {
+            spawnAtLocation(toItem(false));
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, getX(), getY() + 0.5, getZ(), 14, 0.3, 0.3, 0.3, 0.05);
+        }
+    }
     @Override public Component getDisplayName() { return getName(); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) { return new GolemMenu(id, inventory, getId()); }
 

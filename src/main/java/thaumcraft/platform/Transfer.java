@@ -124,6 +124,10 @@ public final class Transfer {
     }
 
     private static @Nullable IItemHandler items(Level level, BlockPos pos, @Nullable Direction side) {
+        if (level instanceof net.minecraft.server.level.ServerLevel serverLevel
+            && level.getBlockEntity(pos) instanceof thaumcraft.ultimate.InventariumCoreBlockEntity) {
+            return new InvWrapper(thaumcraft.ultimate.InventariumCoreBlockEntity.createLiveProxy(serverLevel, pos));
+        }
         return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
     }
 

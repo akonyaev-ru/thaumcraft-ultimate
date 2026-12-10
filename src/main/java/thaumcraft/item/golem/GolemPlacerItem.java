@@ -16,6 +16,17 @@ import thaumcraft.registry.ModEntities;
 public class GolemPlacerItem extends Item {
     private final GolemType type;
     public GolemPlacerItem(Properties properties, GolemType type) { super(properties.stacksTo(1)); this.type = type; }
+    public GolemType getGolemType() { return type; }
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip, net.minecraft.world.item.TooltipFlag flag) {
+        if (type.ordinal() >= GolemType.SILVERWOOD.ordinal()) {
+            tooltip.add(net.minecraft.network.chat.Component.translatable("tc.golem." + type.name().toLowerCase(java.util.Locale.ROOT) + ".tooltip").withStyle(net.minecraft.ChatFormatting.AQUA));
+        }
+        if (type.ordinal() >= GolemType.THAUMIUM.ordinal()) {
+            tooltip.add(net.minecraft.network.chat.Component.translatable("tc.golem.death_return").withStyle(net.minecraft.ChatFormatting.GOLD));
+        }
+        super.appendHoverText(stack, context, tooltip, flag);
+    }
     @Override
     public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player) {
         return true;

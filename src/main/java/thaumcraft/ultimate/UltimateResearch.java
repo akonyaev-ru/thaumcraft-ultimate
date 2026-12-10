@@ -688,5 +688,24 @@ public final class UltimateResearch {
             .setParents("AM_MACHINES")
             .setSpecial()
             .registerResearchItem();
+
+        // === Endgame Golems ===
+        new ResearchItem(
+            "ULTIMATE_GOLEMS",
+            CATEGORY,
+            new AspectList().add(Aspect.SOUL, 16).add(Aspect.MOTION, 14).add(Aspect.MAGIC, 14).add(Aspect.VOID, 12),
+            4, -8, 3,
+            TcStack.of("thaumcraft:ichor_golem")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ULTIMATE_GOLEMS.1"),
+                ResearchPage.infusion("UltimateGolemSilverwood"),
+                ResearchPage.infusion("UltimateGolemVoid"),
+                ResearchPage.infusion("UltimateGolemShadow"),
+                ResearchPage.infusion("UltimateGolemIchor")
+            )
+            .setParents("SANCTUARY_BASE")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

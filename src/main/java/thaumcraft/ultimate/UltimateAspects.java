@@ -147,5 +147,11 @@ public final class UltimateAspects extends AspectRegistrar {
         // === Base Comfort & Protection ===
         register("thaumcraft:sanctuary_obelisk", tags().add(Aspect.ARMOR, 32).add(Aspect.ORDER, 32).add(Aspect.HEAL, 24).add(Aspect.MAGIC, 24));
         register("thaumcraft:hungry_node_dispenser", tags().add(Aspect.HUNGER, 24).add(Aspect.MECHANISM, 24).add(Aspect.EXCHANGE, 16).add(Aspect.AURA, 16));
+
+        // === Endgame Golems ===
+        register("thaumcraft:silverwood_golem", tags().add(Aspect.SOUL, 16).add(Aspect.HEAL, 20).add(Aspect.TREE, 16).add(Aspect.MOTION, 12));
+        register("thaumcraft:void_golem", tags().add(Aspect.SOUL, 20).add(Aspect.VOID, 28).add(Aspect.ELDRITCH, 16).add(Aspect.MOTION, 16));
+        register("thaumcraft:shadow_golem", tags().add(Aspect.SOUL, 24).add(Aspect.DARKNESS, 28).add(Aspect.WEAPON, 24).add(Aspect.METAL, 20));
+        register("thaumcraft:ichor_golem", tags().add(Aspect.SOUL, 32).add(Aspect.AURA, 32).add(Aspect.MAGIC, 32).add(Aspect.MOTION, 24));
     }
 }
