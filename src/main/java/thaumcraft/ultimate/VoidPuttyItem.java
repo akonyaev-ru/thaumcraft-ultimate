@@ -25,10 +25,10 @@ public class VoidPuttyItem extends Item {
         ItemStack putty = player.getItemInHand(hand);
         InteractionHand otherHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         ItemStack target = player.getItemInHand(otherHand);
-        if (!isRepairable(target)) {
+        if (!canRepairStack(target)) {
             target = findDamagedInInventory(player);
         }
-        if (!isRepairable(target)) {
+        if (!canRepairStack(target)) {
             if (!level.isClientSide()) {
                 player.displayClientMessage(Component.translatable("tc.void_putty.none").withStyle(ChatFormatting.YELLOW), true);
             }
@@ -49,19 +49,19 @@ public class VoidPuttyItem extends Item {
         return InteractionResultHolder.sidedSuccess(putty, level.isClientSide());
     }
 
-    private static boolean isRepairable(ItemStack stack) {
+    private static boolean canRepairStack(ItemStack stack) {
         return !stack.isEmpty() && stack.isDamageableItem() && stack.isDamaged();
     }
 
     private static ItemStack findDamagedInInventory(Player player) {
         for (ItemStack armor : player.getArmorSlots()) {
-            if (isRepairable(armor)) {
+            if (canRepairStack(armor)) {
                 return armor;
             }
         }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack s = player.getInventory().getItem(i);
-            if (isRepairable(s)) {
+            if (canRepairStack(s)) {
                 return s;
             }
         }
