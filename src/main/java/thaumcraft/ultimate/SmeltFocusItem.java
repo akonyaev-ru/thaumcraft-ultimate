@@ -5,7 +5,6 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -27,7 +26,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.wand.WandItem;
@@ -37,7 +35,6 @@ public class SmeltFocusItem extends FocusItem {
     private static final AspectList COST = new AspectList()
         .add(Aspect.FIRE, 40)
         .add(Aspect.ENTROPY, 20);
-    private static final ResourceLocation ORNAMENT = Thaumcraft.id("textures/item/focus_smelt_orn.png");
 
     public SmeltFocusItem(Properties properties) {
         super(properties);
@@ -46,11 +43,6 @@ public class SmeltFocusItem extends FocusItem {
     @Override
     public int getFocusColor(ItemStack focus) {
         return 0xFF5500;
-    }
-
-    @Override
-    public ResourceLocation getOrnamentTexture(ItemStack focus) {
-        return ORNAMENT;
     }
 
     @Override

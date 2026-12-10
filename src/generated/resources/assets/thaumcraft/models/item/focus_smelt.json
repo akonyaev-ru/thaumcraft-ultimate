@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumcraft:item/focus_smelt_orn",
-    "layer1": "thaumcraft:item/focus_smelt"
+    "layer0": "thaumcraft:item/focus_smelt"
   }
 }
