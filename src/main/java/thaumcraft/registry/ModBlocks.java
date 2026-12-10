@@ -195,6 +195,21 @@ public final class ModBlocks {
         thaumcraft.ultimate.MendingFontBlock::new,
         properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 9)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.AuraBeaconBlock> AURA_BEACON = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "aura_beacon",
+        thaumcraft.ultimate.AuraBeaconBlock::new,
+        properties -> rock(properties, 4.0F, 15.0F).lightLevel(state -> 14)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.NodeEssentiaCondenserBlock> NODE_ESSENTIA_CONDENSER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "node_essentia_condenser",
+        thaumcraft.ultimate.NodeEssentiaCondenserBlock::new,
+        properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 10)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.NodeStabilizerPrismBlock> NODE_STABILIZER_PRISM = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "node_stabilizer_prism",
+        thaumcraft.ultimate.NodeStabilizerPrismBlock::new,
+        properties -> rock(properties, 4.5F, 18.0F).lightLevel(state -> 11)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

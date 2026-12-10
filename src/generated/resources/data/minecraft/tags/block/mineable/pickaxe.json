@@ -102,6 +102,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:aura_beacon",
+      "required": false
+    },
+    {
       "id": "thaumcraft:celestial_gateway",
       "required": false
     },
@@ -222,11 +226,19 @@
       "required": false
     },
     {
+      "id": "thaumcraft:node_essentia_condenser",
+      "required": false
+    },
+    {
       "id": "thaumcraft:node_feeder",
       "required": false
     },
     {
       "id": "thaumcraft:node_stabilizer",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:node_stabilizer_prism",
       "required": false
     },
     {

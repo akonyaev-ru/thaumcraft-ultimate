@@ -1402,5 +1402,70 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:thaumium_ingot")
             )
         ));
+
+        // === Vis Empire (Hybrid Node Mastery) ===
+        TcRecipes.register(new InfusionRecipe(
+            "VeAuraBeacon",
+            "NODE_EMPIRE",
+            TcStack.of("thaumcraft:aura_beacon"),
+            7,
+            new AspectList().add(Aspect.AURA, 64).add(Aspect.LIGHT, 48).add(Aspect.ENERGY, 48).add(Aspect.ORDER, 32),
+            TcIngredient.item("minecraft:beacon"),
+            List.of(
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_block")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "VeNodeEssentiaCondenser",
+            "NODE_EMPIRE",
+            TcStack.of("thaumcraft:node_essentia_condenser"),
+            6,
+            new AspectList().add(Aspect.AURA, 48).add(Aspect.EXCHANGE, 48).add(Aspect.MAGIC, 40).add(Aspect.WATER, 32),
+            TcIngredient.item("thaumcraft:warded_jar"),
+            List.of(
+                TcIngredient.item("thaumcraft:vis_filter"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:mirrored_glass"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "VeNodeStabilizerPrism",
+            "NODE_EMPIRE",
+            TcStack.of("thaumcraft:node_stabilizer_prism"),
+            7,
+            new AspectList().add(Aspect.ORDER, 64).add(Aspect.TRAP, 48).add(Aspect.AURA, 48).add(Aspect.CRYSTAL, 32),
+            TcIngredient.item("thaumcraft:advanced_node_stabilizer"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:amethyst_block"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:amethyst_block")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "VeNodeResonator",
+            "NODE_EMPIRE",
+            TcStack.of("thaumcraft:node_resonator"),
+            new AspectList().add(Aspect.ORDER, 30).add(Aspect.AIR, 30).add(Aspect.WATER, 20),
+            3, 3,
+            List.of(
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:balanced_shard"), TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:thaumium_ingot"), TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"), TcIngredient.EMPTY, TcIngredient.EMPTY
+            )
+        ));
     }
 }

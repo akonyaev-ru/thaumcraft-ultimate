@@ -72,6 +72,7 @@ ITEMS = {
     "avarice_pearl": "avarice_pearl",
     "ember_heart": "ember_heart",
     "ender_disjunction_ring": "ender_disjunction_ring",
+    "node_resonator": "node_resonator",
 }
 
 

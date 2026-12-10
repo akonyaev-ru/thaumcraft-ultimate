@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/aura_beacon_top",
+    "side": "thaumcraft:block/aura_beacon_side",
+    "bottom": "thaumcraft:block/aura_beacon_bottom"
+  }
+}

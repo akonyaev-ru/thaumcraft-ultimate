@@ -136,6 +136,18 @@ public final class ModBlockEntities {
         "mending_font",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.MendingFontBlockEntity::new, ModBlocks.MENDING_FONT.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.AuraBeaconBlockEntity>> AURA_BEACON = BLOCK_ENTITIES.register(
+        "aura_beacon",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.AuraBeaconBlockEntity::new, ModBlocks.AURA_BEACON.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.NodeEssentiaCondenserBlockEntity>> NODE_ESSENTIA_CONDENSER = BLOCK_ENTITIES.register(
+        "node_essentia_condenser",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.NodeEssentiaCondenserBlockEntity::new, ModBlocks.NODE_ESSENTIA_CONDENSER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.NodeStabilizerPrismBlockEntity>> NODE_STABILIZER_PRISM = BLOCK_ENTITIES.register(
+        "node_stabilizer_prism",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.NodeStabilizerPrismBlockEntity::new, ModBlocks.NODE_STABILIZER_PRISM.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

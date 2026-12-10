@@ -119,6 +119,12 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:ember_heart", tags().add(Aspect.FIRE, 24).add(Aspect.ENERGY, 16).add(Aspect.LIFE, 12));
         register("thaumcraft:ender_disjunction_ring", tags().add(Aspect.TRAP, 20).add(Aspect.TRAVEL, 16).add(Aspect.ELDRITCH, 14).add(Aspect.ORDER, 12));
 
+        // === Vis Empire (Hybrid Node Mastery) ===
+        register("thaumcraft:aura_beacon", tags().add(Aspect.AURA, 32).add(Aspect.LIGHT, 24).add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 20));
+        register("thaumcraft:node_essentia_condenser", tags().add(Aspect.AURA, 24).add(Aspect.MAGIC, 20).add(Aspect.EXCHANGE, 16).add(Aspect.CRAFT, 12));
+        register("thaumcraft:node_stabilizer_prism", tags().add(Aspect.ORDER, 28).add(Aspect.AURA, 24).add(Aspect.TRAP, 20).add(Aspect.CRYSTAL, 16));
+        register("thaumcraft:node_resonator", tags().add(Aspect.AURA, 16).add(Aspect.SENSES, 16).add(Aspect.ORDER, 12).add(Aspect.CRYSTAL, 10));
+
         // === Boss Entity ===
         entity("thaumcraft:aura_avatar", tags().add(Aspect.AURA, 32).add(Aspect.ELDRITCH, 24).add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 24));
     }

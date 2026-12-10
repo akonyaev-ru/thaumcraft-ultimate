@@ -594,5 +594,24 @@ public final class UltimateResearch {
             .setParents("AM_INVENTARIUM")
             .setSpecial()
             .registerResearchItem();
+
+        // === Vis Empire (Hybrid Node Mastery) ===
+        new ResearchItem(
+            "NODE_EMPIRE",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 16).add(Aspect.ORDER, 14).add(Aspect.LIGHT, 14).add(Aspect.EXCHANGE, 14),
+            0, -6, 3,
+            TcStack.of("thaumcraft:aura_beacon")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.NODE_EMPIRE.1"),
+                ResearchPage.infusion("VeAuraBeacon"),
+                ResearchPage.infusion("VeNodeEssentiaCondenser"),
+                ResearchPage.infusion("VeNodeStabilizerPrism"),
+                ResearchPage.arcane("VeNodeResonator")
+            )
+            .setParents("AURA_AVATAR")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

@@ -163,6 +163,24 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
         return hasNodeType(NodeType.HUNGRY);
     }
 
+    public boolean isPrismProtected(@Nullable Level checkLevel) {
+        if (checkLevel == null) {
+            return false;
+        }
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dy = -2; dy <= 2; dy++) {
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    cursor.set(worldPosition.getX() + dx, worldPosition.getY() + dy, worldPosition.getZ() + dz);
+                    if (checkLevel.isLoaded(cursor) && checkLevel.getBlockState(cursor).is(ModBlocks.NODE_STABILIZER_PRISM.get())) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     public int getCount() {
         return count;
     }
@@ -424,10 +442,11 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
         if (!hasNodeType(NodeType.HUNGRY) || !WorldGenConfig.hardNode) {
             return change;
         }
+        boolean prismSafe = isPrismProtected(tickLevel);
         AABB area = new AABB(worldPosition).inflate(15.0);
         List<Entity> entities = tickLevel.getEntitiesOfClass(Entity.class, area);
         for (Entity entity : entities) {
-            if (entity instanceof Player player && player.getAbilities().invulnerable) {
+            if (entity instanceof Player player && (player.getAbilities().invulnerable || prismSafe)) {
                 continue;
             }
             if (entity.isAlive() && !entity.isInvulnerable() && tickLevel instanceof ServerLevel serverLevel) {
@@ -651,6 +670,9 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleTaintNode(ServerLevel serverLevel, boolean change) {
+        if (isPrismProtected(serverLevel)) {
+            return change;
+        }
         RandomSource random = serverLevel.getRandom();
         if (hasNodeType(NodeType.TAINTED) && count % 50 == 0) {
             int x = worldPosition.getX() + random.nextInt(8) - random.nextInt(8);
@@ -718,6 +740,9 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleDarkNode(ServerLevel serverLevel, boolean change) {
+        if (isPrismProtected(serverLevel)) {
+            return change;
+        }
         if (spreadsBiomes(serverLevel) && hasNodeType(NodeType.DARK) && count % 50 == 0) {
             RandomSource random = serverLevel.getRandom();
             int x = worldPosition.getX() + random.nextInt(12) - random.nextInt(12);
@@ -738,7 +763,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     }
 
     private boolean handleHungryNodeSecond(ServerLevel serverLevel, boolean change) {
-        if (!hasNodeType(NodeType.HUNGRY) || count % 50 != 0) {
+        if (!hasNodeType(NodeType.HUNGRY) || count % 50 != 0 || isPrismProtected(serverLevel)) {
             return change;
         }
         RandomSource random = serverLevel.getRandom();
