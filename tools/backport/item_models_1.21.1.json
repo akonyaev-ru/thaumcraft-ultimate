@@ -976,6 +976,23 @@
           "dyeable": false
         }
       ]
+    },
+    "shadow_fortress": {
+      "layer_id": "thaumcraft:shadow_fortress",
+      "layers": [
+        {
+          "layer": 1,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/shadow_fortress_layer_1.png",
+          "dyeable": false
+        },
+        {
+          "layer": 2,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/shadow_fortress_layer_2.png",
+          "dyeable": false
+        }
+      ]
     }
   },
   "model_loaders": {

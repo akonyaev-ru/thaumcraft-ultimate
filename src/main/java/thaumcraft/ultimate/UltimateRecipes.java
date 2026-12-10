@@ -1036,5 +1036,208 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:ichor_ingot")
             )
         ));
+
+        // === Tainted Magic ===
+        TcRecipes.register(new InfusionRecipe(
+            "TmShadowMetalIngot",
+            "TM_SHADOW_METAL",
+            TcStack.of("thaumcraft:shadow_metal_ingot", 2),
+            5,
+            new AspectList().add(Aspect.DARKNESS, 32).add(Aspect.METAL, 24).add(Aspect.VOID, 24),
+            TcIngredient.item("thaumcraft:void_metal_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:obsidian"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmShardOfCreation",
+            "TM_SHADOW_METAL",
+            TcStack.of("thaumcraft:shard_of_creation"),
+            9,
+            new AspectList()
+                .add(Aspect.AURA, 48).add(Aspect.ELDRITCH, 48).add(Aspect.MAGIC, 48)
+                .add(Aspect.ORDER, 32).add(Aspect.ENTROPY, 32),
+            TcIngredient.item("thaumcraft:balanced_shard"),
+            List.of(
+                TcIngredient.item("minecraft:nether_star"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:void_seed")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmShadowFortressHelmet",
+            "TM_SHADOW_ARMOR",
+            TcStack.of("thaumcraft:shadow_fortress_helmet"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 48).add(Aspect.DARKNESS, 40).add(Aspect.SENSES, 32).add(Aspect.VOID, 32),
+            TcIngredient.item("thaumcraft:fortress_helmet"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:goggles_of_revealing"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmShadowFortressChestplate",
+            "TM_SHADOW_ARMOR",
+            TcStack.of("thaumcraft:shadow_fortress_chestplate"),
+            8,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.DARKNESS, 48).add(Aspect.VOID, 40).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:fortress_chestplate"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:shard_of_creation"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmShadowFortressLeggings",
+            "TM_SHADOW_ARMOR",
+            TcStack.of("thaumcraft:shadow_fortress_leggings"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 56).add(Aspect.DARKNESS, 40).add(Aspect.VOID, 32).add(Aspect.METAL, 32),
+            TcIngredient.item("thaumcraft:fortress_leggings"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmVoidwalkerBoots",
+            "TM_SHADOW_ARMOR",
+            TcStack.of("thaumcraft:voidwalker_boots"),
+            8,
+            new AspectList().add(Aspect.TRAVEL, 64).add(Aspect.VOID, 48).add(Aspect.MOTION, 48).add(Aspect.FLIGHT, 32),
+            TcIngredient.item("thaumcraft:boots_traveller"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:void_seed")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmPrimalBlade",
+            "TM_WEAPONS_CHARM",
+            TcStack.of("thaumcraft:primal_blade"),
+            9,
+            new AspectList()
+                .add(Aspect.WEAPON, 64).add(Aspect.DARKNESS, 64).add(Aspect.ELDRITCH, 48)
+                .add(Aspect.AURA, 48).add(Aspect.ENTROPY, 40),
+            TcIngredient.item("thaumcraft:crimson_blade"),
+            List.of(
+                TcIngredient.item("thaumcraft:shard_of_creation"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmThaumicDisassembler",
+            "TM_WEAPONS_CHARM",
+            TcStack.of("thaumcraft:thaumic_disassembler"),
+            8,
+            new AspectList()
+                .add(Aspect.TOOL, 64).add(Aspect.MINE, 64).add(Aspect.MECHANISM, 48)
+                .add(Aspect.DARKNESS, 40).add(Aspect.MAGIC, 40),
+            TcIngredient.item("thaumcraft:primal_crusher"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:shard_of_creation"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("minecraft:diamond"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmFlyteCharm",
+            "TM_WEAPONS_CHARM",
+            TcStack.of("thaumcraft:flyte_charm"),
+            8,
+            new AspectList().add(Aspect.FLIGHT, 64).add(Aspect.AIR, 64).add(Aspect.MAGIC, 48).add(Aspect.AURA, 40),
+            TcIngredient.item("thaumcraft:primal_charm"),
+            List.of(
+                TcIngredient.item("thaumcraft:shard_of_creation"),
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("minecraft:elytra"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmFocusDarkMatter",
+            "TM_FOCI",
+            TcStack.of("thaumcraft:focus_dark_matter"),
+            7,
+            new AspectList().add(Aspect.DARKNESS, 64).add(Aspect.ENTROPY, 48).add(Aspect.VOID, 48).add(Aspect.WEAPON, 32),
+            TcIngredient.item("thaumcraft:focus_primal"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmFocusShockwave",
+            "TM_FOCI",
+            TcStack.of("thaumcraft:focus_shockwave"),
+            6,
+            new AspectList().add(Aspect.AIR, 48).add(Aspect.MOTION, 48).add(Aspect.ENERGY, 40),
+            TcIngredient.item("thaumcraft:focus_shock"),
+            List.of(
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:gunpowder"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TmFocusTaintSwarm",
+            "TM_FOCI",
+            TcStack.of("thaumcraft:focus_taint_swarm"),
+            7,
+            new AspectList().add(Aspect.TAINT, 64).add(Aspect.POISON, 48).add(Aspect.ENTROPY, 40),
+            TcIngredient.item("thaumcraft:focus_nine_hells"),
+            List.of(
+                TcIngredient.item("thaumcraft:tainted_goo"),
+                TcIngredient.item("thaumcraft:taint_tendril"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:tainted_goo")
+            )
+        ));
     }
 }

@@ -22,6 +22,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:primal_blade",
+      "required": false
+    },
+    {
       "id": "thaumcraft:primordial_axe",
       "required": false
     },

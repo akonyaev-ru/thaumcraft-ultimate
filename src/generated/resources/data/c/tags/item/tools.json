@@ -46,6 +46,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:primal_blade",
+      "required": false
+    },
+    {
       "id": "thaumcraft:primal_crusher",
       "required": false
     },
@@ -59,6 +63,10 @@
     },
     {
       "id": "thaumcraft:primordial_sword",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumic_disassembler",
       "required": false
     },
     {

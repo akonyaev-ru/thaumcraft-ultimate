@@ -42,6 +42,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:thaumic_disassembler",
+      "required": false
+    },
+    {
       "id": "thaumcraft:thaumium_axe",
       "required": false
     },

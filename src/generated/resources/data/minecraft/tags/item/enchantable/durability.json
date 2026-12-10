@@ -126,6 +126,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:primal_blade",
+      "required": false
+    },
+    {
       "id": "thaumcraft:primal_crusher",
       "required": false
     },
@@ -151,6 +155,22 @@
     },
     {
       "id": "thaumcraft:robe_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:shadow_fortress_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:shadow_fortress_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:shadow_fortress_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:thaumic_disassembler",
       "required": false
     },
     {
@@ -235,6 +255,10 @@
     },
     {
       "id": "thaumcraft:void_sword",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:voidwalker_boots",
       "required": false
     }
   ]

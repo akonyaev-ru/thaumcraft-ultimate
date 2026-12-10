@@ -30,6 +30,9 @@ FOCI = {
     "focus_containment": "focus_containment",
     "focus_disintegration": "focus_disintegration",
     "focus_illumination": "focus_illumination",
+    "focus_dark_matter": "focus_dark_matter",
+    "focus_shockwave": "focus_shockwave",
+    "focus_taint_swarm": "focus_taint_swarm",
 }
 ORNAMENT_FOCI = {
     "focus_nine_hells": ("focus_hellbat_orn", "focus_hellbat"),
@@ -64,6 +67,8 @@ TOOLS = {
     "primordial_sword": "primordial_sword",
     "primordial_hammer": "primordial_hammer",
     "primordial_axe": "primordial_axe",
+    "primal_blade": "primal_blade",
+    "thaumic_disassembler": "thaumic_disassembler",
 }
 
 ARROWS = {f"{element}_arrow": f"el_arrow_{element}" for element in PRIMAL_COLORS}
@@ -96,6 +101,10 @@ ARMOR_ICONS = {
     "ichor_chestplate": "ichor_chestplate",
     "ichor_leggings": "ichor_leggings",
     "ichor_boots": "ichor_boots",
+    "shadow_fortress_helmet": "shadow_fortress_helmet",
+    "shadow_fortress_chestplate": "shadow_fortress_chestplate",
+    "shadow_fortress_leggings": "shadow_fortress_leggings",
+    "voidwalker_boots": "voidwalker_boots",
 }
 
 DYED_ARMOR_ICONS = {
@@ -140,27 +149,30 @@ EQUIPMENT = {
     "cultist_boots": {"humanoid": "cultistboots"},
     "cultist_leader": {"humanoid": "cultist_leader_armor", "humanoid_leggings": "cultist_leader_armor"},
     "ichor": {"humanoid": "ichor_1", "humanoid_leggings": "ichor_2"},
+    "shadow_fortress": {"humanoid": "shadow_fortress_1", "humanoid_leggings": "shadow_fortress_2"},
 }
 DYED_EQUIPMENT = {"robe", "void_robe"}
 
 HEAD = [
     "thaumium_helmet", "fortress_helmet", "void_helmet", "void_robe_helmet", "crimson_cult_hood",
     "crimson_cult_helm", "crimson_praetor_helm", "goggles_of_revealing", "ichor_helmet",
+    "shadow_fortress_helmet",
 ]
 CHEST = [
     "thaumium_chestplate", "robe_chestplate", "hover_harness", "fortress_chestplate", "void_chestplate",
     "void_robe_chestplate", "crimson_cult_robe", "crimson_cult_chestplate", "crimson_praetor_chestplate",
-    "ichor_chestplate",
+    "ichor_chestplate", "shadow_fortress_chestplate",
 ]
 LEGS = [
     "thaumium_leggings", "robe_leggings", "fortress_leggings", "void_leggings", "void_robe_leggings",
     "crimson_cult_leggings", "crimson_cult_greaves", "crimson_praetor_greaves", "ichor_leggings",
+    "shadow_fortress_leggings",
 ]
-FEET = ["thaumium_boots", "robe_boots", "boots_traveller", "void_boots", "crimson_cult_boots", "ichor_boots"]
+FEET = ["thaumium_boots", "robe_boots", "boots_traveller", "void_boots", "crimson_cult_boots", "ichor_boots", "voidwalker_boots"]
 ARMOR = HEAD + CHEST + LEGS + FEET
 
-SWORDS = ["thaumium_sword", "void_sword", "elemental_sword", "crimson_blade", "awakened_ichor_sword", "primordial_sword"]
-PICKAXES = ["thaumium_pickaxe", "void_pickaxe", "elemental_pickaxe", "awakened_ichor_pickaxe", "primordial_hammer"]
+SWORDS = ["thaumium_sword", "void_sword", "elemental_sword", "crimson_blade", "awakened_ichor_sword", "primordial_sword", "primal_blade"]
+PICKAXES = ["thaumium_pickaxe", "void_pickaxe", "elemental_pickaxe", "awakened_ichor_pickaxe", "primordial_hammer", "thaumic_disassembler"]
 AXES = ["thaumium_axe", "void_axe", "elemental_axe", "awakened_ichor_axe", "primordial_axe"]
 SHOVELS = ["thaumium_shovel", "void_shovel", "elemental_shovel", "awakened_ichor_shovel"]
 HOES = ["thaumium_hoe", "void_hoe", "elemental_hoe"]

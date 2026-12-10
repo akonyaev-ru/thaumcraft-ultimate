@@ -24,6 +24,10 @@
     {
       "id": "thaumcraft:void_boots",
       "required": false
+    },
+    {
+      "id": "thaumcraft:voidwalker_boots",
+      "required": false
     }
   ]
 }

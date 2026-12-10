@@ -36,6 +36,7 @@ public final class TcMaterials {
     public static final TcArmorMaterial CULTIST_BOOTS_ARMOR = armor(15, 2, 6, 5, 2, 9, net.neoforged.neoforge.common.Tags.Items.INGOTS_IRON, "cultist_boots");
     public static final TcArmorMaterial CULTIST_LEADER_ARMOR = armor(40, 3, 7, 6, 3, 25, net.neoforged.neoforge.common.Tags.Items.INGOTS_IRON, "cultist_leader");
     public static final TcArmorMaterial ICHOR_ARMOR = new TcArmorMaterial(80, 4, 9, 7, 4, 30, SoundEvents.ARMOR_EQUIP_GENERIC, 3.0F, 0.1F, REPAIRS_ICHOR, "ichor");
+    public static final TcArmorMaterial SHADOW_FORTRESS_ARMOR = new TcArmorMaterial(65, 4, 8, 7, 4, 28, SoundEvents.ARMOR_EQUIP_GENERIC, 2.5F, 0.1F, REPAIRS_VOID_METAL, "shadow_fortress");
 
     private TcMaterials() {
     }

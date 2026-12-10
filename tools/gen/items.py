@@ -63,6 +63,9 @@ ITEMS = {
     "wg_ring_luck": "wg_ring_luck",
     "wg_vambrace_haste": "wg_vambrace_haste",
     "wg_hungry_bag": "wg_hungry_bag",
+    "shadow_metal_ingot": "shadow_metal_ingot",
+    "shard_of_creation": "shard_of_creation",
+    "flyte_charm": "flyte_charm",
 }
 
 

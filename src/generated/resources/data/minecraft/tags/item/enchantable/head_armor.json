@@ -26,6 +26,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:shadow_fortress_helmet",
+      "required": false
+    },
+    {
       "id": "thaumcraft:thaumium_helmet",
       "required": false
     },

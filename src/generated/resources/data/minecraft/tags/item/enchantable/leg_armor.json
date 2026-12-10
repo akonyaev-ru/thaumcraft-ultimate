@@ -26,6 +26,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:shadow_fortress_leggings",
+      "required": false
+    },
+    {
       "id": "thaumcraft:thaumium_leggings",
       "required": false
     },

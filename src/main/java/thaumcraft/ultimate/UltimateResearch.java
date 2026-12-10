@@ -472,5 +472,74 @@ public final class UltimateResearch {
             .setParents("WG_CLOAKS")
             .setSpecial()
             .registerResearchItem();
+
+        // === Tainted Magic Branch ===
+        new ResearchItem(
+            "TM_SHADOW_METAL",
+            CATEGORY,
+            new AspectList().add(Aspect.DARKNESS, 14).add(Aspect.METAL, 12).add(Aspect.VOID, 12).add(Aspect.AURA, 12),
+            -4, -4, 3,
+            TcStack.of("thaumcraft:shadow_metal_ingot")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TM_SHADOW_METAL.1"),
+                ResearchPage.infusion("TmShadowMetalIngot"),
+                ResearchPage.infusion("TmShardOfCreation")
+            )
+            .setParents("NODE_TRANSMUTER")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TM_SHADOW_ARMOR",
+            CATEGORY,
+            new AspectList().add(Aspect.ARMOR, 14).add(Aspect.DARKNESS, 14).add(Aspect.TRAVEL, 12).add(Aspect.VOID, 12),
+            -6, -4, 3,
+            TcStack.of("thaumcraft:shadow_fortress_helmet")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TM_SHADOW_ARMOR.1"),
+                ResearchPage.infusion("TmShadowFortressHelmet"),
+                ResearchPage.infusion("TmShadowFortressChestplate"),
+                ResearchPage.infusion("TmShadowFortressLeggings"),
+                ResearchPage.infusion("TmVoidwalkerBoots")
+            )
+            .setParents("TM_SHADOW_METAL")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TM_WEAPONS_CHARM",
+            CATEGORY,
+            new AspectList().add(Aspect.WEAPON, 16).add(Aspect.TOOL, 14).add(Aspect.FLIGHT, 14).add(Aspect.ELDRITCH, 14),
+            -4, -6, 3,
+            TcStack.of("thaumcraft:primal_blade")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TM_WEAPONS_CHARM.1"),
+                ResearchPage.infusion("TmPrimalBlade"),
+                ResearchPage.infusion("TmThaumicDisassembler"),
+                ResearchPage.infusion("TmFlyteCharm")
+            )
+            .setParents("TM_SHADOW_METAL")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TM_FOCI",
+            CATEGORY,
+            new AspectList().add(Aspect.DARKNESS, 14).add(Aspect.TAINT, 14).add(Aspect.ENERGY, 12).add(Aspect.ENTROPY, 12),
+            -6, -6, 3,
+            TcStack.of("thaumcraft:focus_dark_matter")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TM_FOCI.1"),
+                ResearchPage.infusion("TmFocusDarkMatter"),
+                ResearchPage.infusion("TmFocusShockwave"),
+                ResearchPage.infusion("TmFocusTaintSwarm")
+            )
+            .setParents("TM_SHADOW_ARMOR")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

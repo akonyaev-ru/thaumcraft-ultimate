@@ -58,9 +58,9 @@ public final class KamiArmorEvents {
             }
         }
 
-        // Chestplate: Robes of the Stratosphere creative flight
+        // Chestplate / Flyte Charm: creative flight
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        boolean wearingChest = chest.is(ModItems.ICHOR_CHESTPLATE.get());
+        boolean wearingChest = chest.is(ModItems.ICHOR_CHESTPLATE.get()) || TaintedMagicEvents.hasFlyteCharm(player);
         UUID id = player.getUUID();
         if (wearingChest) {
             if (!player.getAbilities().mayfly) {
