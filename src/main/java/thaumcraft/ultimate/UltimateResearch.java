@@ -613,5 +613,35 @@ public final class UltimateResearch {
             .setParents("AURA_AVATAR")
             .setSpecial()
             .registerResearchItem();
+
+        new ResearchItem(
+            "BOSS_TAINT_MATRIARCH",
+            CATEGORY,
+            new AspectList().add(Aspect.TAINT, 18).add(Aspect.ELDRITCH, 16).add(Aspect.POISON, 14).add(Aspect.LIFE, 14),
+            -2, -7, 3,
+            TcStack.of("thaumcraft:taint_heart")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.BOSS_TAINT_MATRIARCH.1"),
+                ResearchPage.infusion("BossTaintLure")
+            )
+            .setParents("AURA_AVATAR")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "BOSS_CHRONOS_ARCHON",
+            CATEGORY,
+            new AspectList().add(Aspect.ORDER, 20).add(Aspect.MOTION, 18).add(Aspect.AURA, 16).add(Aspect.ELDRITCH, 16),
+            2, -7, 3,
+            TcStack.of("thaumcraft:chronos_hourglass")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.BOSS_CHRONOS_ARCHON.1"),
+                ResearchPage.infusion("BossChronosKey")
+            )
+            .setParents("AURA_AVATAR")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

@@ -1467,5 +1467,40 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:thaumium_ingot"), TcIngredient.EMPTY, TcIngredient.EMPTY
             )
         ));
+
+        // === Endgame Boss Summoners ===
+        TcRecipes.register(new InfusionRecipe(
+            "BossTaintLure",
+            "BOSS_TAINT_MATRIARCH",
+            TcStack.of("thaumcraft:taint_lure"),
+            8,
+            new AspectList().add(Aspect.TAINT, 64).add(Aspect.ELDRITCH, 48).add(Aspect.POISON, 40).add(Aspect.SOUL, 32),
+            TcIngredient.item("thaumcraft:bottled_taint"),
+            List.of(
+                TcIngredient.item("thaumcraft:tainted_goo"),
+                TcIngredient.item("thaumcraft:taint_tendril"),
+                TcIngredient.item("thaumcraft:shadow_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:taint_tendril"),
+                TcIngredient.item("thaumcraft:tainted_goo")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "BossChronosKey",
+            "BOSS_CHRONOS_ARCHON",
+            TcStack.of("thaumcraft:chronos_key"),
+            9,
+            new AspectList().add(Aspect.ORDER, 64).add(Aspect.MOTION, 64).add(Aspect.AURA, 48).add(Aspect.ELDRITCH, 48),
+            TcIngredient.item("minecraft:clock"),
+            List.of(
+                TcIngredient.item("thaumcraft:shard_of_creation"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
     }
 }

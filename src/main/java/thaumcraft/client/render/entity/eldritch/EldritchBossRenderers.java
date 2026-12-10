@@ -23,6 +23,8 @@ public final class EldritchBossRenderers {
         event.registerEntityRenderer(EldritchEntities.TAINTACLE_GIANT.get(), TaintacleGiantRenderer::new);
         event.registerEntityRenderer(EldritchEntities.CULTIST_PORTAL.get(), CultistPortalRenderer::new);
         event.registerEntityRenderer(EldritchEntities.AURA_AVATAR.get(), AuraAvatarRenderer::new);
+        event.registerEntityRenderer(EldritchEntities.TAINT_MATRIARCH.get(), TaintMatriarchRenderer::new);
+        event.registerEntityRenderer(EldritchEntities.CHRONOS_ARCHON.get(), ChronosArchonRenderer::new);
         event.registerBlockEntityRenderer(EldritchContent.ELDRITCH_BLOCK_ENTITY.get(), EldritchBlockRenderer::new);
         event.registerBlockEntityRenderer(EldritchContent.ELDRITCH_PORTAL_ENTITY.get(), EldritchPortalBlockRenderer::new);
         event.registerBlockEntityRenderer(EldritchContent.ELDRITCH_NOTHING_ENTITY.get(), EldritchNothingRenderer::new);

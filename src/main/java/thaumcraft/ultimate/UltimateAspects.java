@@ -126,6 +126,12 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:node_resonator", tags().add(Aspect.AURA, 16).add(Aspect.SENSES, 16).add(Aspect.ORDER, 12).add(Aspect.CRYSTAL, 10));
 
         // === Boss Entity ===
+        register("thaumcraft:taint_lure", tags().add(Aspect.TAINT, 24).add(Aspect.SOUL, 16).add(Aspect.ELDRITCH, 16));
+        register("thaumcraft:taint_heart", tags().add(Aspect.TAINT, 32).add(Aspect.HEAL, 24).add(Aspect.LIFE, 24).add(Aspect.ORDER, 20));
+        register("thaumcraft:chronos_key", tags().add(Aspect.ORDER, 24).add(Aspect.MOTION, 24).add(Aspect.AURA, 20).add(Aspect.ELDRITCH, 16));
+        register("thaumcraft:chronos_hourglass", tags().add(Aspect.ORDER, 32).add(Aspect.MOTION, 32).add(Aspect.AURA, 24).add(Aspect.MAGIC, 24));
         entity("thaumcraft:aura_avatar", tags().add(Aspect.AURA, 32).add(Aspect.ELDRITCH, 24).add(Aspect.ENERGY, 24).add(Aspect.MAGIC, 24));
+        entity("thaumcraft:taint_matriarch", tags().add(Aspect.TAINT, 48).add(Aspect.ELDRITCH, 24).add(Aspect.POISON, 24).add(Aspect.LIFE, 20));
+        entity("thaumcraft:chronos_archon", tags().add(Aspect.ORDER, 48).add(Aspect.MOTION, 36).add(Aspect.AURA, 32).add(Aspect.ELDRITCH, 24));
     }
 }

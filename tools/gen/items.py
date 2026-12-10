@@ -73,6 +73,10 @@ ITEMS = {
     "ember_heart": "ember_heart",
     "ender_disjunction_ring": "ender_disjunction_ring",
     "node_resonator": "node_resonator",
+    "taint_lure": "taint_lure",
+    "taint_heart": "taint_heart",
+    "chronos_key": "chronos_key",
+    "chronos_hourglass": "chronos_hourglass",
 }
 
 

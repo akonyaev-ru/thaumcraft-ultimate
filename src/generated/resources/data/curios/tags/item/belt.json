@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:chronos_hourglass",
+      "required": false
+    },
+    {
       "id": "thaumcraft:focus_pouch",
       "required": false
     },

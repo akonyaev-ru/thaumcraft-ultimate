@@ -26,6 +26,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:taint_heart",
+      "required": false
+    },
+    {
       "id": "thaumcraft:vis_amulet",
       "required": false
     },
