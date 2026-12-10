@@ -22,6 +22,14 @@
       "required": false
     },
     {
+      "id": "thaumcraft:primordial_axe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:primordial_sword",
+      "required": false
+    },
+    {
       "id": "thaumcraft:thaumium_axe",
       "required": false
     },

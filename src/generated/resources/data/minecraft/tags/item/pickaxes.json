@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:primordial_hammer",
+      "required": false
+    },
+    {
       "id": "thaumcraft:thaumium_pickaxe",
       "required": false
     },

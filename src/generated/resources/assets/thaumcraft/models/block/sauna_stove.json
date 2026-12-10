@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/sauna_stove_top",
+    "side": "thaumcraft:block/sauna_stove_side",
+    "bottom": "thaumcraft:block/sauna_stove_bottom"
+  }
+}

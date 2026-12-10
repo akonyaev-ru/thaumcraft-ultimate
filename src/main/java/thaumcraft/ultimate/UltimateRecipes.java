@@ -859,5 +859,182 @@ public final class UltimateRecipes {
                 TcIngredient.item("minecraft:glowstone_dust")
             )
         ));
+
+        // === Witching Gadgets ===
+        TcRecipes.register(new InfusionRecipe(
+            "WgCloakRaven",
+            "WG_CLOAKS",
+            TcStack.of("thaumcraft:cloak_raven"),
+            4,
+            new AspectList().add(Aspect.FLIGHT, 36).add(Aspect.AIR, 32).add(Aspect.CLOTH, 24),
+            TcIngredient.item("thaumcraft:enchanted_fabric"),
+            List.of(
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:black_wool"),
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:black_wool")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgCloakWolf",
+            "WG_CLOAKS",
+            TcStack.of("thaumcraft:cloak_wolf"),
+            5,
+            new AspectList().add(Aspect.BEAST, 36).add(Aspect.WEAPON, 32).add(Aspect.CLOTH, 24),
+            TcIngredient.item("thaumcraft:enchanted_fabric"),
+            List.of(
+                TcIngredient.item("minecraft:bone"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("minecraft:leather"),
+                TcIngredient.item("minecraft:blaze_powder"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:leather")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgCloakStorage",
+            "WG_CLOAKS",
+            TcStack.of("thaumcraft:cloak_storage"),
+            5,
+            new AspectList().add(Aspect.VOID, 36).add(Aspect.CLOTH, 32).add(Aspect.GREED, 24),
+            TcIngredient.item("thaumcraft:enchanted_fabric"),
+            List.of(
+                TcIngredient.item("minecraft:ender_chest"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:leather"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:leather")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgSaunaStove",
+            "WG_SAUNA_GADGETS",
+            TcStack.of("thaumcraft:sauna_stove"),
+            4,
+            new AspectList().add(Aspect.FIRE, 32).add(Aspect.WATER, 32).add(Aspect.HEAL, 32).add(Aspect.ORDER, 24),
+            TcIngredient.item("thaumcraft:arcane_stone"),
+            List.of(
+                TcIngredient.item("thaumcraft:bath_salts"),
+                TcIngredient.item("thaumcraft:nitor"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:water_bucket"),
+                TcIngredient.item("thaumcraft:bath_salts"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgRingLuck",
+            "WG_SAUNA_GADGETS",
+            TcStack.of("thaumcraft:wg_ring_luck"),
+            5,
+            new AspectList().add(Aspect.GREED, 40).add(Aspect.MAGIC, 32).add(Aspect.ORDER, 24),
+            TcIngredient.item("thaumcraft:mundane_ring"),
+            List.of(
+                TcIngredient.item("thaumcraft:gold_coin"),
+                TcIngredient.item("minecraft:emerald"),
+                TcIngredient.item("minecraft:rabbit_foot"),
+                TcIngredient.item("thaumcraft:gold_coin"),
+                TcIngredient.item("minecraft:lapis_lazuli"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgVambraceHaste",
+            "WG_SAUNA_GADGETS",
+            TcStack.of("thaumcraft:wg_vambrace_haste"),
+            5,
+            new AspectList().add(Aspect.MOTION, 40).add(Aspect.TOOL, 32).add(Aspect.AIR, 24),
+            TcIngredient.item("thaumcraft:thaumium_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:quicksilver"),
+                TcIngredient.item("minecraft:redstone"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("minecraft:sugar"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgHungryBag",
+            "WG_SAUNA_GADGETS",
+            TcStack.of("thaumcraft:wg_hungry_bag"),
+            5,
+            new AspectList().add(Aspect.HUNGER, 40).add(Aspect.VOID, 32).add(Aspect.GREED, 24),
+            TcIngredient.item("thaumcraft:hungry_chest"),
+            List.of(
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("minecraft:leather")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgPrimordialSword",
+            "WG_PRIMORDIAL_GEAR",
+            TcStack.of("thaumcraft:primordial_sword"),
+            8,
+            new AspectList()
+                .add(Aspect.WEAPON, 64).add(Aspect.MAGIC, 48).add(Aspect.AURA, 40)
+                .add(Aspect.FIRE, 32).add(Aspect.AIR, 32).add(Aspect.ENTROPY, 32),
+            TcIngredient.item("thaumcraft:void_sword"),
+            List.of(
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgPrimordialHammer",
+            "WG_PRIMORDIAL_GEAR",
+            TcStack.of("thaumcraft:primordial_hammer"),
+            8,
+            new AspectList()
+                .add(Aspect.MINE, 64).add(Aspect.EARTH, 48).add(Aspect.FIRE, 40)
+                .add(Aspect.TOOL, 32).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:void_pickaxe"),
+            List.of(
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WgPrimordialAxe",
+            "WG_PRIMORDIAL_GEAR",
+            TcStack.of("thaumcraft:primordial_axe"),
+            8,
+            new AspectList()
+                .add(Aspect.TREE, 64).add(Aspect.TOOL, 48).add(Aspect.AIR, 40)
+                .add(Aspect.WATER, 32).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:void_axe"),
+            List.of(
+                TcIngredient.item("thaumcraft:primal_charm"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
     }
 }

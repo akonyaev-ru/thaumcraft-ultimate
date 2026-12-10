@@ -170,6 +170,11 @@ public final class ModBlocks {
         thaumcraft.ultimate.CurativeVatBlock::new,
         properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 10)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.SaunaStoveBlock> SAUNA_STOVE = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "sauna_stove",
+        thaumcraft.ultimate.SaunaStoveBlock::new,
+        properties -> rock(properties, 3.5F, 10.0F).lightLevel(state -> 11)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

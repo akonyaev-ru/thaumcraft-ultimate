@@ -116,6 +116,10 @@ public final class ModBlockEntities {
         "curative_vat",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.CurativeVatBlockEntity::new, ModBlocks.CURATIVE_VAT.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.SaunaStoveBlockEntity>> SAUNA_STOVE = BLOCK_ENTITIES.register(
+        "sauna_stove",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.SaunaStoveBlockEntity::new, ModBlocks.SAUNA_STOVE.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

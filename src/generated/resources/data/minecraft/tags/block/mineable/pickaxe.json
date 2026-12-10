@@ -250,6 +250,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:sauna_stove",
+      "required": false
+    },
+    {
       "id": "thaumcraft:tallow_block",
       "required": false
     },

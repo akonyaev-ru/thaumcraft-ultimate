@@ -57,6 +57,12 @@ ITEMS = {
     "blood_syringe": "blood_syringe",
     "awakened_blood": "awakened_blood",
     "void_putty": "void_putty",
+    "cloak_raven": "cloak_raven",
+    "cloak_wolf": "cloak_wolf",
+    "cloak_storage": "cloak_storage",
+    "wg_ring_luck": "wg_ring_luck",
+    "wg_vambrace_haste": "wg_vambrace_haste",
+    "wg_hungry_bag": "wg_hungry_bag",
 }
 
 

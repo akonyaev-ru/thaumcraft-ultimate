@@ -419,5 +419,58 @@ public final class UltimateResearch {
             .setParents("TH_CURATIVE_VAT")
             .setSpecial()
             .registerResearchItem();
+
+        // === Witching Gadgets Branch ===
+        new ResearchItem(
+            "WG_CLOAKS",
+            CATEGORY,
+            new AspectList().add(Aspect.CLOTH, 12).add(Aspect.FLIGHT, 10).add(Aspect.BEAST, 10).add(Aspect.VOID, 10),
+            -6, 0, 2,
+            TcStack.of("thaumcraft:cloak_raven")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.WG_CLOAKS.1"),
+                ResearchPage.infusion("WgCloakRaven"),
+                ResearchPage.infusion("WgCloakWolf"),
+                ResearchPage.infusion("WgCloakStorage")
+            )
+            .setParents("ULTIMATE_NODES")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "WG_PRIMORDIAL_GEAR",
+            CATEGORY,
+            new AspectList().add(Aspect.WEAPON, 14).add(Aspect.MINE, 14).add(Aspect.TREE, 12).add(Aspect.AURA, 12),
+            -6, -2, 3,
+            TcStack.of("thaumcraft:primordial_sword")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.WG_PRIMORDIAL_GEAR.1"),
+                ResearchPage.infusion("WgPrimordialSword"),
+                ResearchPage.infusion("WgPrimordialHammer"),
+                ResearchPage.infusion("WgPrimordialAxe")
+            )
+            .setParents("WG_CLOAKS")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "WG_SAUNA_GADGETS",
+            CATEGORY,
+            new AspectList().add(Aspect.HEAL, 12).add(Aspect.GREED, 10).add(Aspect.MOTION, 10).add(Aspect.HUNGER, 10),
+            -6, 2, 2,
+            TcStack.of("thaumcraft:sauna_stove")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.WG_SAUNA_GADGETS.1"),
+                ResearchPage.infusion("WgSaunaStove"),
+                ResearchPage.infusion("WgRingLuck"),
+                ResearchPage.infusion("WgVambraceHaste"),
+                ResearchPage.infusion("WgHungryBag")
+            )
+            .setParents("WG_CLOAKS")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

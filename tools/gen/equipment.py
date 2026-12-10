@@ -61,6 +61,9 @@ TOOLS = {
     "awakened_ichor_pickaxe": "awakened_ichor_pickaxe",
     "awakened_ichor_axe": "awakened_ichor_axe",
     "awakened_ichor_shovel": "awakened_ichor_shovel",
+    "primordial_sword": "primordial_sword",
+    "primordial_hammer": "primordial_hammer",
+    "primordial_axe": "primordial_axe",
 }
 
 ARROWS = {f"{element}_arrow": f"el_arrow_{element}" for element in PRIMAL_COLORS}
@@ -156,9 +159,9 @@ LEGS = [
 FEET = ["thaumium_boots", "robe_boots", "boots_traveller", "void_boots", "crimson_cult_boots", "ichor_boots"]
 ARMOR = HEAD + CHEST + LEGS + FEET
 
-SWORDS = ["thaumium_sword", "void_sword", "elemental_sword", "crimson_blade", "awakened_ichor_sword"]
-PICKAXES = ["thaumium_pickaxe", "void_pickaxe", "elemental_pickaxe", "awakened_ichor_pickaxe"]
-AXES = ["thaumium_axe", "void_axe", "elemental_axe", "awakened_ichor_axe"]
+SWORDS = ["thaumium_sword", "void_sword", "elemental_sword", "crimson_blade", "awakened_ichor_sword", "primordial_sword"]
+PICKAXES = ["thaumium_pickaxe", "void_pickaxe", "elemental_pickaxe", "awakened_ichor_pickaxe", "primordial_hammer"]
+AXES = ["thaumium_axe", "void_axe", "elemental_axe", "awakened_ichor_axe", "primordial_axe"]
 SHOVELS = ["thaumium_shovel", "void_shovel", "elemental_shovel", "awakened_ichor_shovel"]
 HOES = ["thaumium_hoe", "void_hoe", "elemental_hoe"]
 DIGGERS = PICKAXES + AXES + SHOVELS + HOES + ["primal_crusher"]
