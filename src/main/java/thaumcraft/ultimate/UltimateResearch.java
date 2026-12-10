@@ -299,5 +299,23 @@ public final class UltimateResearch {
             .setParents("KAMI_ICHOR")
             .setSpecial()
             .registerResearchItem();
+
+        new ResearchItem(
+            "TT_CLASSIC_FOCI",
+            CATEGORY,
+            new AspectList().add(Aspect.MOTION, 10).add(Aspect.FIRE, 10).add(Aspect.ARMOR, 10).add(Aspect.HEAL, 10),
+            -4, 0, 2,
+            TcStack.of("thaumcraft:focus_telekinesis")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TT_CLASSIC_FOCI.1"),
+                ResearchPage.infusion("TTFocusTelekinesis"),
+                ResearchPage.infusion("TTFocusSmelt"),
+                ResearchPage.infusion("TTFocusDeflect"),
+                ResearchPage.infusion("TTFocusHeal")
+            )
+            .setParents("ULTIMATE_NODES")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

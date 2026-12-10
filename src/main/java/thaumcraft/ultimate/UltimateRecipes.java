@@ -543,5 +543,66 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:greatwood_log"), TcIngredient.EMPTY, TcIngredient.EMPTY
             )
         ));
+
+        // === Classic Thaumic Tinkerer Foci ===
+        TcRecipes.register(new InfusionRecipe(
+            "TTFocusTelekinesis",
+            "TT_CLASSIC_FOCI",
+            TcStack.of("thaumcraft:focus_telekinesis"),
+            5,
+            new AspectList().add(Aspect.MOTION, 32).add(Aspect.AIR, 32).add(Aspect.MAGIC, 24).add(Aspect.ORDER, 24),
+            TcIngredient.item("minecraft:quartz"),
+            List.of(
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:feather")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TTFocusSmelt",
+            "TT_CLASSIC_FOCI",
+            TcStack.of("thaumcraft:focus_smelt"),
+            5,
+            new AspectList().add(Aspect.FIRE, 48).add(Aspect.ENTROPY, 32).add(Aspect.CRAFT, 24),
+            TcIngredient.item("thaumcraft:focus_fire"),
+            List.of(
+                TcIngredient.item("minecraft:blaze_rod"),
+                TcIngredient.item("minecraft:furnace"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("minecraft:magma_cream")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TTFocusDeflect",
+            "TT_CLASSIC_FOCI",
+            TcStack.of("thaumcraft:focus_deflect"),
+            5,
+            new AspectList().add(Aspect.ARMOR, 32).add(Aspect.AIR, 32).add(Aspect.ORDER, 32),
+            TcIngredient.item("minecraft:shield"),
+            List.of(
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TTFocusHeal",
+            "TT_CLASSIC_FOCI",
+            TcStack.of("thaumcraft:focus_heal"),
+            6,
+            new AspectList().add(Aspect.HEAL, 40).add(Aspect.LIFE, 32).add(Aspect.ORDER, 24),
+            TcIngredient.item("minecraft:golden_apple"),
+            List.of(
+                TcIngredient.item("minecraft:glistering_melon_slice"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("minecraft:ghast_tear")
+            )
+        ));
     }
 }

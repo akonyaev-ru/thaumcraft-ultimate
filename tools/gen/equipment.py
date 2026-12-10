@@ -24,12 +24,16 @@ FOCI = {
     "focus_primal": "focus_primal",
     "focus_xp_drain": "focus_xp_drain",
     "focus_celestial_recall": "focus_celestial_recall",
+    "focus_deflect": "focus_deflect",
+    "focus_heal": "focus_heal",
 }
 ORNAMENT_FOCI = {
     "focus_nine_hells": ("focus_hellbat_orn", "focus_hellbat"),
     "focus_equal_trade": ("focus_trade_orn", "focus_trade"),
     "focus_warding": ("focus_warding_orn", "focus_warding"),
     "focus_shadowbeam": ("focus_shadowbeam_orn", "focus_shadowbeam"),
+    "focus_telekinesis": ("focus_telekinesis_orn", "focus_telekinesis"),
+    "focus_smelt": ("focus_smelt_orn", "focus_smelt"),
 }
 
 TOOLS = {
