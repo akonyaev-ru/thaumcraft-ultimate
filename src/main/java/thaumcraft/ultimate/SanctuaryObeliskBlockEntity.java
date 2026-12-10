@@ -24,10 +24,14 @@ import thaumcraft.taint.TaintBiomes;
  * Flux Goo, Flux Gas, Fibrous Taint, or Tainted Land within the base.
  */
 public class SanctuaryObeliskBlockEntity extends TcBlockEntity {
-    public static final int[] RADII = {16, 32, 48};
+    public static final int MIN_RADIUS = 16;
+    public static final int BASE_MAX_RADIUS = 48;
+    public static final int HARD_MAX_RADIUS = 128;
+    public static final int STEP_RADIUS = 16;
     private static final Map<ResourceKey<Level>, Map<BlockPos, Integer>> ACTIVE = new ConcurrentHashMap<>();
 
     private int radius = 32;
+    private int maxRadius = BASE_MAX_RADIUS;
     private int ticks;
 
     public SanctuaryObeliskBlockEntity(BlockPos pos, BlockState state) {
@@ -38,17 +42,31 @@ public class SanctuaryObeliskBlockEntity extends TcBlockEntity {
         return radius;
     }
 
+    public int getMaxRadius() {
+        return maxRadius;
+    }
+
     public int cycleRadius() {
-        if (radius == 16) {
-            radius = 32;
-        } else if (radius == 32) {
-            radius = 48;
-        } else {
-            radius = 16;
+        radius += STEP_RADIUS;
+        if (radius > maxRadius) {
+            radius = MIN_RADIUS;
         }
         registerActive();
         sync();
         return radius;
+    }
+
+    public int expandMaxRadius(int bonus) {
+        if (maxRadius >= HARD_MAX_RADIUS) {
+            return 0;
+        }
+        int next = Math.min(HARD_MAX_RADIUS, maxRadius + bonus);
+        int gained = next - maxRadius;
+        maxRadius = next;
+        radius = maxRadius;
+        registerActive();
+        sync();
+        return gained;
     }
 
     private void registerActive() {
@@ -88,14 +106,17 @@ public class SanctuaryObeliskBlockEntity extends TcBlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        int loadedMax = input.getIntOr("maxRadius", BASE_MAX_RADIUS);
+        maxRadius = Math.max(BASE_MAX_RADIUS, Math.min(HARD_MAX_RADIUS, loadedMax));
         int loaded = input.getIntOr("radius", 32);
-        radius = (loaded == 16 || loaded == 32 || loaded == 48) ? loaded : 32;
+        radius = Math.max(MIN_RADIUS, Math.min(maxRadius, loaded));
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("radius", radius);
+        output.putInt("maxRadius", maxRadius);
     }
 
     public static boolean isProtected(Level level, BlockPos target) {
