@@ -102,7 +102,10 @@ public final class ArmorModels {
             ModItems.FORTRESS_LEGGINGS.get(),
             ModItems.RUNIC_GUARDIAN_HELMET.get(),
             ModItems.RUNIC_GUARDIAN_CHESTPLATE.get(),
-            ModItems.RUNIC_GUARDIAN_LEGGINGS.get()
+            ModItems.RUNIC_GUARDIAN_LEGGINGS.get(),
+            ModItems.SHADOW_FORTRESS_HELMET.get(),
+            ModItems.SHADOW_FORTRESS_CHESTPLATE.get(),
+            ModItems.SHADOW_FORTRESS_LEGGINGS.get()
         );
         register(
             event,
