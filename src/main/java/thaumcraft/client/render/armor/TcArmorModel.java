@@ -99,7 +99,9 @@ public class TcArmorModel extends HumanoidModel<LivingEntity> {
         int set = 0;
         ItemStack helmet = entity.getItemBySlot(EquipmentSlot.HEAD);
         for (ItemStack piece : new ItemStack[] {entity.getItemBySlot(EquipmentSlot.LEGS), entity.getItemBySlot(EquipmentSlot.CHEST), helmet}) {
-            if (piece.getItem() instanceof FortressArmorItem) {
+            if (piece.getItem() instanceof FortressArmorItem
+                || (piece.getItem() instanceof thaumcraft.ultimate.RunicArmorSetItem r
+                    && r.setKind() == thaumcraft.ultimate.RunicArmorSetItem.SetKind.RUNIC_GUARDIAN)) {
                 set++;
             }
         }

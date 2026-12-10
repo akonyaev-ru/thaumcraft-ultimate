@@ -94,7 +94,16 @@ public final class ArmorModels {
                 return thaumcraft.item.armor.RobeColor.get(stack) | 0xFF000000;
             }
         }, ModItems.ROBE_CHESTPLATE.get(), ModItems.ROBE_LEGGINGS.get(), ModItems.ROBE_BOOTS.get());
-        register(event, ArmorKind.FORTRESS, ModItems.FORTRESS_HELMET.get(), ModItems.FORTRESS_CHESTPLATE.get(), ModItems.FORTRESS_LEGGINGS.get());
+        register(
+            event,
+            ArmorKind.FORTRESS,
+            ModItems.FORTRESS_HELMET.get(),
+            ModItems.FORTRESS_CHESTPLATE.get(),
+            ModItems.FORTRESS_LEGGINGS.get(),
+            ModItems.RUNIC_GUARDIAN_HELMET.get(),
+            ModItems.RUNIC_GUARDIAN_CHESTPLATE.get(),
+            ModItems.RUNIC_GUARDIAN_LEGGINGS.get()
+        );
         register(
             event,
             ArmorKind.ROBE,
@@ -103,7 +112,10 @@ public final class ArmorModels {
             ModItems.CRIMSON_CULT_LEGGINGS.get(),
             ModItems.VOID_ROBE_HELMET.get(),
             ModItems.VOID_ROBE_CHESTPLATE.get(),
-            ModItems.VOID_ROBE_LEGGINGS.get()
+            ModItems.VOID_ROBE_LEGGINGS.get(),
+            ModItems.ARCHMAGE_HOOD.get(),
+            ModItems.ARCHMAGE_ROBE.get(),
+            ModItems.ARCHMAGE_LEGGINGS.get()
         );
         register(event, ArmorKind.KNIGHT, ModItems.CRIMSON_CULT_HELM.get(), ModItems.CRIMSON_CULT_CHESTPLATE.get(), ModItems.CRIMSON_CULT_GREAVES.get());
         register(
@@ -111,7 +123,10 @@ public final class ArmorModels {
             ArmorKind.LEADER,
             ModItems.CRIMSON_PRAETOR_HELM.get(),
             ModItems.CRIMSON_PRAETOR_CHESTPLATE.get(),
-            ModItems.CRIMSON_PRAETOR_GREAVES.get()
+            ModItems.CRIMSON_PRAETOR_GREAVES.get(),
+            ModItems.CRIMSON_PALADIN_HELMET.get(),
+            ModItems.CRIMSON_PALADIN_CHESTPLATE.get(),
+            ModItems.CRIMSON_PALADIN_LEGGINGS.get()
         );
     }
 
