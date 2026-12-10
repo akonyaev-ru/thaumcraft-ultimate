@@ -25,7 +25,12 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"
     };
     private static final int[] TARGET_TOGGLES = {1, 2, 3, 4};
-    private static final String[] TARGET_NAMES = {"Monsters", "Animals", "Players", "Creepers"};
+    private static final String[] TARGET_KEYS = {
+        "gui.thaumcraft.golem.target.monsters",
+        "gui.thaumcraft.golem.target.animals",
+        "gui.thaumcraft.golem.target.players",
+        "gui.thaumcraft.golem.target.creepers"
+    };
     private final GolemBase golem;
     private final int threat;
 
@@ -123,19 +128,19 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         if (core == 4 && golem.getUpgradeAmount(4) > 0) {
             for (int index = 0; index < TARGET_TOGGLES.length; index++) {
                 blit(graphics, 104, 5 + index * 16, 8, toggled(TARGET_TOGGLES[index]) ? 168 : 176, 8, 8);
-                text(graphics, TARGET_NAMES[index], 122, 6 + index * 16, 0xFFFFCCCC);
+                text(graphics, Component.translatable(TARGET_KEYS[index]).getString(), 122, 6 + index * 16, 0xFFFFCCCC);
             }
         }
         if (core == 0) {
             toggle(graphics, 62, 54, 0);
-            scaled(graphics, toggled(0) ? "Any amount" : "Precise amount", 66, 48, LABEL, 0.5F);
+            scaled(graphics, Component.translatable(toggled(0) ? "gui.thaumcraft.golem.any_amount" : "gui.thaumcraft.golem.precise_amount").getString(), 66, 48, LABEL, 0.5F);
         }
         if (core == 8) {
-            String[] names = {"Block", "Right click", "Not sneaking"};
-            String[] active = {"Empty space", "Left click", "Sneaking"};
+            String[] names = {"gui.thaumcraft.golem.use.block", "gui.thaumcraft.golem.use.right_click", "gui.thaumcraft.golem.use.not_sneaking"};
+            String[] active = {"gui.thaumcraft.golem.use.empty_space", "gui.thaumcraft.golem.use.left_click", "gui.thaumcraft.golem.use.sneaking"};
             for (int index = 0; index < 3; index++) {
                 toggle(graphics, 42, 40 + index * 10, index);
-                scaled(graphics, toggled(index) ? active[index] : names[index], 53, 42 + index * 10, LABEL, 0.5F);
+                scaled(graphics, Component.translatable(toggled(index) ? active[index] : names[index]).getString(), 53, 42 + index * 10, LABEL, 0.5F);
             }
         }
         if (golem.getUpgradeAmount(5) > 0 && (core == 0 || core == 1 || core == 2 || core == 8 || core == 10)) {
@@ -143,8 +148,8 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
             int y = core == 10 ? 12 : 0;
             for (int index = 0; index < 3; index++) {
                 toggle(graphics, x, 24 + y + index * 10, 5 + index);
-                String[] options = {"Use Ore dictionary", "Ignore item damage", "Ignore NBT values"};
-                scaled(graphics, options[index], x + 10, 26 + y + index * 10, toggled(5 + index) ? LABEL : 0xFF666666, 0.5F);
+                String[] options = {"gui.thaumcraft.golem.filter.oredict", "gui.thaumcraft.golem.filter.ignore_damage", "gui.thaumcraft.golem.filter.ignore_nbt"};
+                scaled(graphics, Component.translatable(options[index]).getString(), x + 10, 26 + y + index * 10, toggled(5 + index) ? LABEL : 0xFF666666, 0.5F);
             }
         }
         InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, leftPos + 26, topPos + 8, leftPos + 76, topPos + 78, 45, 0.0625F, mouseX, mouseY, golem);

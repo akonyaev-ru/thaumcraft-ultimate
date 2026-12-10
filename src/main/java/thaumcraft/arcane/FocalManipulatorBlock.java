@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
+import thaumcraft.blockentity.TcBlockEntity;
 import thaumcraft.platform.Menus;
 import thaumcraft.registry.ModBlockEntities;
 import thaumcraft.research.ResearchGate;
@@ -55,5 +56,11 @@ public class FocalManipulatorBlock extends Block implements EntityBlock {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        TcBlockEntity.beforeRemove(state, level, pos, newState);
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }

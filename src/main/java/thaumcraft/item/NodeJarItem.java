@@ -30,6 +30,15 @@ public class NodeJarItem extends BlockItem {
         return stack;
     }
 
+    public static ItemStack withSecondaryType(ItemStack stack, @Nullable NodeType secondaryType) {
+        if (secondaryType == null) {
+            return stack;
+        }
+        NodeJarData current = getData(stack);
+        NodeJarKeys.DATA.set(stack, new NodeJarData(current.type(), secondaryType, current.modifier(), current.id()));
+        return stack;
+    }
+
     public static @Nullable AspectList getAspects(ItemStack stack) {
         AspectList aspects = AspectKeys.ASPECTS.get(stack);
         return aspects == null || aspects.isEmpty() ? null : aspects;

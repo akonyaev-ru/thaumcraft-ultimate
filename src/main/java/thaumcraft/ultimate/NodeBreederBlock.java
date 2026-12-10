@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
+import thaumcraft.blockentity.TcBlockEntity;
+import thaumcraft.registry.ModBlocks;
 import thaumcraft.wand.Wands;
 
 public class NodeBreederBlock extends Block implements EntityBlock {
@@ -45,10 +47,19 @@ public class NodeBreederBlock extends Block implements EntityBlock {
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
-        if (!level.isClientSide() && breeder.insertJar(stack, player)) {
-            return ItemInteractionResult.CONSUME;
+        if (stack.is(ModBlocks.NODE_JAR_ITEM.get())) {
+            if (!level.isClientSide() && breeder.insertJar(stack, player)) {
+                return ItemInteractionResult.CONSUME;
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        TcBlockEntity.beforeRemove(state, level, pos, newState);
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override

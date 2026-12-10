@@ -163,7 +163,11 @@ public class NodeJarBlockEntity extends TcBlockEntity implements Node {
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
         if (drop && level != null) {
-            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, NodeJarItem.create(aspects, nodeType, secondaryNodeType, nodeModifier, id));
+            net.minecraft.world.item.ItemStack jar = NodeJarItem.create(aspects, nodeType, nodeModifier, id);
+            if (secondaryNodeType != null) {
+                NodeJarItem.withSecondaryType(jar, secondaryNodeType);
+            }
+            Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, jar);
             drop = false;
         }
     }

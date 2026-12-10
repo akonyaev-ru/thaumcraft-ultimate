@@ -69,6 +69,14 @@ public class SanctuaryObeliskBlockEntity extends TcBlockEntity {
         return gained;
     }
 
+    public static void clearLevel(Level level) {
+        ACTIVE.remove(level.dimension());
+    }
+
+    public static void clearAll() {
+        ACTIVE.clear();
+    }
+
     private void registerActive() {
         if (level != null && !level.isClientSide()) {
             ACTIVE.computeIfAbsent(level.dimension(), k -> new ConcurrentHashMap<>())

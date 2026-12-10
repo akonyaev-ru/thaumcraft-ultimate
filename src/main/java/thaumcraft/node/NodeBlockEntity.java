@@ -463,7 +463,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
             double dz = (worldPosition.getZ() + 0.5 - entity.getZ()) / 15.0;
             double length = Math.sqrt(dx * dx + dy * dy + dz * dz);
             double strength = 1.0 - length;
-            if (strength > 0.0) {
+            if (length > 1.0E-4 && strength > 0.0) {
                 strength *= strength;
                 entity.setDeltaMovement(entity.getDeltaMovement().add(
                     dx / length * strength * 0.15,

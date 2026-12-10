@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import javax.annotation.Nullable;
+import thaumcraft.blockentity.TcBlockEntity;
 import thaumcraft.wand.Wands;
 
 public class OsmoticEnchanterBlock extends Block implements EntityBlock {
@@ -76,5 +77,11 @@ public class OsmoticEnchanterBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
         return InteractionResult.PASS;
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        TcBlockEntity.beforeRemove(state, level, pos, newState);
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }

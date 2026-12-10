@@ -6,8 +6,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import thaumcraft.Thaumcraft;
+import thaumcraft.ultimate.ArcaneLiftEvents;
 import thaumcraft.ultimate.AuraBeaconBlockEntity;
 import thaumcraft.ultimate.EssentiaCrystallariumBlockEntity;
+import thaumcraft.ultimate.SanctuaryObeliskBlockEntity;
 
 @EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class EssentiaEvents {
@@ -20,6 +22,7 @@ public final class EssentiaEvents {
             EssentiaHandler.clearLevel(level);
             EssentiaCrystallariumBlockEntity.clearLevel(level);
             AuraBeaconBlockEntity.clearLevel(level);
+            SanctuaryObeliskBlockEntity.clearLevel(level);
         }
     }
 
@@ -28,5 +31,7 @@ public final class EssentiaEvents {
         EssentiaHandler.clearAll();
         EssentiaCrystallariumBlockEntity.clearAll();
         AuraBeaconBlockEntity.clearAll();
+        SanctuaryObeliskBlockEntity.clearAll();
+        ArcaneLiftEvents.clearAll();
     }
 }

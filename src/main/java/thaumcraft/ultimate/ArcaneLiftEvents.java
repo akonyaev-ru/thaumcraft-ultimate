@@ -104,4 +104,8 @@ public final class ArcaneLiftEvents {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         TRACKS.remove(event.getEntity().getUUID());
     }
+
+    public static void clearAll() {
+        TRACKS.clear();
+    }
 }

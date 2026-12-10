@@ -63,10 +63,12 @@ public final class KamiArmorEvents {
         boolean wearingChest = chest.is(ModItems.ICHOR_CHESTPLATE.get()) || TaintedMagicEvents.hasFlyteCharm(player);
         UUID id = player.getUUID();
         if (wearingChest) {
-            if (!player.getAbilities().mayfly) {
-                player.getAbilities().mayfly = true;
-                player.onUpdateAbilities();
+            if (!player.isCreative() && !player.isSpectator()) {
                 FLIGHT_GRANTED.add(id);
+                if (!player.getAbilities().mayfly) {
+                    player.getAbilities().mayfly = true;
+                    player.onUpdateAbilities();
+                }
             }
         } else if (FLIGHT_GRANTED.remove(id)) {
             if (!player.isCreative() && !player.isSpectator()) {
