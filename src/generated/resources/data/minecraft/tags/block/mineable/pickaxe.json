@@ -186,6 +186,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:hungry_node_dispenser",
+      "required": false
+    },
+    {
       "id": "thaumcraft:infernal_furnace",
       "required": false
     },
@@ -275,6 +279,10 @@
     },
     {
       "id": "thaumcraft:runic_matrix",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:sanctuary_obelisk",
       "required": false
     },
     {

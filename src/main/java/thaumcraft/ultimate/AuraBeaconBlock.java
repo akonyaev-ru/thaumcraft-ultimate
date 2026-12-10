@@ -49,8 +49,8 @@ public class AuraBeaconBlock extends Block implements EntityBlock {
                 NodeType primary = node.getNodeType();
                 NodeType secondary = node.getSecondaryNodeType();
                 Component typeLabel = secondary != null
-                    ? Component.translatable("nodetype." + primary.name()).append(" + ").append(Component.translatable("nodetype." + secondary.name()))
-                    : Component.translatable("nodetype." + primary.name());
+                    ? Component.translatable("nodetype." + primary.name() + ".name").append(" + ").append(Component.translatable("nodetype." + secondary.name() + ".name"))
+                    : Component.translatable("nodetype." + primary.name() + ".name");
                 String rate = secondary != null ? "2.5x" : "1.0x";
                 serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.5F, 1.35F);
                 player.displayClientMessage(

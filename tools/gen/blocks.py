@@ -56,7 +56,7 @@ def world_blocks(ctx):
     ctx.simple_state("node_breeder")
     ctx.block_item("node_breeder")
     ctx.self_drop("node_breeder")
-    for bname in ("node_transmuter", "node_feeder", "curative_vat", "sauna_stove", "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font", "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer"):
+    for bname in ("node_transmuter", "node_feeder", "curative_vat", "sauna_stove", "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font", "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer", "sanctuary_obelisk", "hungry_node_dispenser"):
         ctx.block_model(bname, {
             "parent": "minecraft:block/cube_bottom_top",
             "textures": {
@@ -100,6 +100,7 @@ def world_blocks(ctx):
         "node_transmuter", "node_feeder", "transvector_dislocator", "curative_vat", "sauna_stove",
         "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font",
         "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer",
+        "sanctuary_obelisk", "hungry_node_dispenser",
     )
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")

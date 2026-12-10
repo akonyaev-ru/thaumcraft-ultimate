@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "thaumcraft:block/sanctuary_obelisk_top",
+    "side": "thaumcraft:block/sanctuary_obelisk_side",
+    "bottom": "thaumcraft:block/sanctuary_obelisk_bottom"
+  }
+}

@@ -671,5 +671,22 @@ public final class UltimateResearch {
             .setParents("ULTIMATE_QOL")
             .setSpecial()
             .registerResearchItem();
+
+        // === Base Comfort & Protection ===
+        new ResearchItem(
+            "SANCTUARY_BASE",
+            CATEGORY,
+            new AspectList().add(Aspect.ARMOR, 14).add(Aspect.ORDER, 14).add(Aspect.MECHANISM, 12).add(Aspect.HUNGER, 12),
+            6, -6, 3,
+            TcStack.of("thaumcraft:sanctuary_obelisk")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.SANCTUARY_BASE.1"),
+                ResearchPage.infusion("BaseSanctuaryObelisk"),
+                ResearchPage.infusion("BaseHungryNodeDispenser")
+            )
+            .setParents("AM_MACHINES")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

@@ -1728,5 +1728,40 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:salis_mundus")
             )
         ));
+
+        // === Base Comfort & Protection ===
+        TcRecipes.register(new InfusionRecipe(
+            "BaseSanctuaryObelisk",
+            "SANCTUARY_BASE",
+            TcStack.of("thaumcraft:sanctuary_obelisk"),
+            6,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.ORDER, 64).add(Aspect.MAGIC, 48).add(Aspect.HEAL, 32),
+            TcIngredient.item("thaumcraft:warding_paving_stone"),
+            List.of(
+                TcIngredient.item("thaumcraft:ethereal_bloom"),
+                TcIngredient.item("thaumcraft:thaumium_block"),
+                TcIngredient.item("thaumcraft:silverwood_log"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:ethereal_bloom"),
+                TcIngredient.item("minecraft:emerald_block")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "BaseHungryNodeDispenser",
+            "SANCTUARY_BASE",
+            TcStack.of("thaumcraft:hungry_node_dispenser"),
+            5,
+            new AspectList().add(Aspect.HUNGER, 48).add(Aspect.MECHANISM, 48).add(Aspect.AURA, 32).add(Aspect.EXCHANGE, 32),
+            TcIngredient.item("minecraft:dropper"),
+            List.of(
+                TcIngredient.item("thaumcraft:hungry_chest"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:hopper"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
     }
 }

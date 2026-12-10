@@ -29,6 +29,9 @@ public final class TaintSpread {
     }
 
     public static boolean spreadFibres(ServerLevel level, BlockPos pos) {
+        if (thaumcraft.ultimate.SanctuaryObeliskBlockEntity.isProtected(level, pos)) {
+            return false;
+        }
         if (!hasAdjacentSolid(level, pos) || onlyAdjacentToTaint(level, pos)) {
             return false;
         }
@@ -56,6 +59,9 @@ public final class TaintSpread {
     }
 
     public static boolean taintFromFlux(ServerLevel level, BlockPos pos) {
+        if (thaumcraft.ultimate.SanctuaryObeliskBlockEntity.isProtected(level, pos)) {
+            return false;
+        }
         if (!level.hasChunkAt(pos) || !level.isEmptyBlock(pos.above())) {
             return false;
         }

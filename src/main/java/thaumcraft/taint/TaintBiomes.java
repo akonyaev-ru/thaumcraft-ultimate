@@ -44,6 +44,9 @@ public final class TaintBiomes {
         int xOffset = level.getRandom().nextInt(3) - 1;
         int zOffset = level.getRandom().nextInt(3) - 1;
         BlockPos target = pos.offset(xOffset, 0, zOffset);
+        if (thaumcraft.ultimate.SanctuaryObeliskBlockEntity.isProtected(level, target)) {
+            return false;
+        }
         if (isTainted(level, target) || level.getRandom().nextInt(spreadRate * 5) != 0 || adjacentTaint < 2) {
             return false;
         }

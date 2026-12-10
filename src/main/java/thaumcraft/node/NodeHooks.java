@@ -53,6 +53,9 @@ public final class NodeHooks {
     }
 
     public static void spillFlux(ServerLevel level, BlockPos pos, boolean gas) {
+        if (thaumcraft.ultimate.SanctuaryObeliskBlockEntity.isProtected(level, pos)) {
+            return;
+        }
         if (!level.hasChunkAt(pos) || !level.isEmptyBlock(pos)) {
             return;
         }

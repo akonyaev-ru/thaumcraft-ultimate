@@ -215,6 +215,16 @@ public final class ModBlocks {
         thaumcraft.ultimate.MatrixStabilizerBlock::new,
         properties -> rock(properties, 4.0F, 15.0F).lightLevel(state -> 10)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.SanctuaryObeliskBlock> SANCTUARY_OBELISK = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "sanctuary_obelisk",
+        thaumcraft.ultimate.SanctuaryObeliskBlock::new,
+        properties -> rock(properties, 5.0F, 30.0F).lightLevel(state -> 12)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.HungryNodeDispenserBlock> HUNGRY_NODE_DISPENSER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "hungry_node_dispenser",
+        thaumcraft.ultimate.HungryNodeDispenserBlock::new,
+        properties -> rock(properties, 3.5F, 12.0F).lightLevel(state -> 8)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

@@ -143,5 +143,9 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:archmage_robe", tags().add(Aspect.MAGIC, 32).add(Aspect.AURA, 28).add(Aspect.CLOTH, 20).add(Aspect.ORDER, 16));
         register("thaumcraft:archmage_leggings", tags().add(Aspect.MAGIC, 28).add(Aspect.AURA, 24).add(Aspect.CLOTH, 16).add(Aspect.ORDER, 12));
         register("thaumcraft:archmage_boots", tags().add(Aspect.MAGIC, 24).add(Aspect.AURA, 20).add(Aspect.CLOTH, 12).add(Aspect.TRAVEL, 16));
+
+        // === Base Comfort & Protection ===
+        register("thaumcraft:sanctuary_obelisk", tags().add(Aspect.ARMOR, 32).add(Aspect.ORDER, 32).add(Aspect.HEAL, 24).add(Aspect.MAGIC, 24));
+        register("thaumcraft:hungry_node_dispenser", tags().add(Aspect.HUNGER, 24).add(Aspect.MECHANISM, 24).add(Aspect.EXCHANGE, 16).add(Aspect.AURA, 16));
     }
 }

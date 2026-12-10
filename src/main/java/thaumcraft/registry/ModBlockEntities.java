@@ -148,6 +148,14 @@ public final class ModBlockEntities {
         "node_stabilizer_prism",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.NodeStabilizerPrismBlockEntity::new, ModBlocks.NODE_STABILIZER_PRISM.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.SanctuaryObeliskBlockEntity>> SANCTUARY_OBELISK = BLOCK_ENTITIES.register(
+        "sanctuary_obelisk",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.SanctuaryObeliskBlockEntity::new, ModBlocks.SANCTUARY_OBELISK.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.HungryNodeDispenserBlockEntity>> HUNGRY_NODE_DISPENSER = BLOCK_ENTITIES.register(
+        "hungry_node_dispenser",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.HungryNodeDispenserBlockEntity::new, ModBlocks.HUNGRY_NODE_DISPENSER.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)
