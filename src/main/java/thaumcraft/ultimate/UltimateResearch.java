@@ -598,5 +598,23 @@ public final class UltimateResearch {
             .setParents("AM_INVENTARIUM")
             .setSpecial()
             .registerResearchItem();
+
+        // === QoL: Nodes & Infusion Altar ===
+        new ResearchItem(
+            "ULTIMATE_QOL",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 14).add(Aspect.ORDER, 14).add(Aspect.TRAP, 12).add(Aspect.MAGIC, 12),
+            0, -6, 3,
+            TcStack.of("thaumcraft:matrix_stabilizer")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ULTIMATE_QOL.1"),
+                ResearchPage.infusion("QolFocusNodeJar"),
+                ResearchPage.infusion("QolMatrixStabilizer"),
+                ResearchPage.infusion("QolPrimordialPearl")
+            )
+            .setParents("NODE_EMPIRE")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

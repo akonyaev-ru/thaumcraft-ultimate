@@ -592,6 +592,21 @@ public class InfusionMatrixBlockEntity extends TcBlockEntity implements WandInte
         return block instanceof AbstractSkullBlock || block instanceof InfusionStabiliser stabiliser && stabiliser.canStabiliseInfusion(level, pos);
     }
 
+    private boolean hasMatrixStabilizer() {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int xx = -12; xx <= 12; xx++) {
+            for (int zz = -12; zz <= 12; zz++) {
+                for (int yy = -5; yy <= 10; yy++) {
+                    cursor.set(worldPosition.getX() + xx, worldPosition.getY() - yy, worldPosition.getZ() + zz);
+                    if (level.hasChunkAt(cursor) && level.getBlockState(cursor).is(ModBlocks.MATRIX_STABILIZER.get())) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     private void getSurroundings() {
         List<BlockPos> stabilisers = new ArrayList<>();
         pedestals.clear();
@@ -650,6 +665,9 @@ public class InfusionMatrixBlockEntity extends TcBlockEntity implements WandInte
                     stabiliserSymmetry -= 0.2F;
                 }
             }
+        }
+        if (hasMatrixStabilizer()) {
+            stabiliserSymmetry -= 25.0F;
         }
         symmetry = (int) (symmetry + stabiliserSymmetry);
     }

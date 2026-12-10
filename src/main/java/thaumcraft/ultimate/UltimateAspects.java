@@ -123,5 +123,9 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:node_essentia_condenser", tags().add(Aspect.AURA, 24).add(Aspect.MAGIC, 20).add(Aspect.EXCHANGE, 16).add(Aspect.CRAFT, 12));
         register("thaumcraft:node_stabilizer_prism", tags().add(Aspect.ORDER, 28).add(Aspect.AURA, 24).add(Aspect.TRAP, 20).add(Aspect.CRYSTAL, 16));
         register("thaumcraft:node_resonator", tags().add(Aspect.AURA, 16).add(Aspect.SENSES, 16).add(Aspect.ORDER, 12).add(Aspect.CRYSTAL, 10));
+
+        // === QoL: Nodes & Infusion Altar ===
+        register("thaumcraft:matrix_stabilizer", tags().add(Aspect.ORDER, 32).add(Aspect.MAGIC, 24).add(Aspect.CRYSTAL, 16).add(Aspect.AURA, 16));
+        register("thaumcraft:focus_node_jar", tags().add(Aspect.AURA, 24).add(Aspect.TRAP, 20).add(Aspect.ORDER, 16).add(Aspect.CRYSTAL, 12));
     }
 }

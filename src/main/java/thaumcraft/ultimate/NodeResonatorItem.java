@@ -68,14 +68,14 @@ public class NodeResonatorItem extends Item {
                     NodeType primary = node.getNodeType();
                     NodeType secondary = node.getSecondaryNodeType();
                     NodeModifier mod = node.getNodeModifier();
-                    MutableComponent header = Component.translatable("nodetype." + primary.name()).withStyle(ChatFormatting.GOLD);
+                    MutableComponent header = Component.translatable("nodetype." + primary.name() + ".name").withStyle(ChatFormatting.GOLD);
                     if (secondary != null) {
                         header.append(Component.literal(" + ").withStyle(ChatFormatting.GRAY))
-                            .append(Component.translatable("nodetype." + secondary.name()).withStyle(ChatFormatting.LIGHT_PURPLE));
+                            .append(Component.translatable("nodetype." + secondary.name() + ".name").withStyle(ChatFormatting.LIGHT_PURPLE));
                     }
                     if (mod != null) {
                         header.append(Component.literal(" (").withStyle(ChatFormatting.GRAY))
-                            .append(Component.translatable("nodemod." + mod.name()).withStyle(ChatFormatting.AQUA))
+                            .append(Component.translatable("nodemod." + mod.name() + ".name").withStyle(ChatFormatting.AQUA))
                             .append(Component.literal(")").withStyle(ChatFormatting.GRAY));
                     }
                     MutableComponent aspectsLine = Component.empty();

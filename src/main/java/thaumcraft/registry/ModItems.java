@@ -299,6 +299,8 @@ public final class ModItems {
     public static final DeferredItem<Item> ENDER_DISJUNCTION_RING = RegistryHelper.registerItem(ITEMS, "ender_disjunction_ring", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
     // === Vis Empire (Hybrid Node Mastery) ===
     public static final DeferredItem<thaumcraft.ultimate.NodeResonatorItem> NODE_RESONATOR = RegistryHelper.registerItem(ITEMS, "node_resonator", thaumcraft.ultimate.NodeResonatorItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    // === QoL: Nodes & Infusion ===
+    public static final DeferredItem<thaumcraft.ultimate.NodeJarFocusItem> FOCUS_NODE_JAR = RegistryHelper.registerItem(ITEMS, "focus_node_jar", thaumcraft.ultimate.NodeJarFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

@@ -214,6 +214,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:matrix_stabilizer",
+      "required": false
+    },
+    {
       "id": "thaumcraft:mending_font",
       "required": false
     },

@@ -1467,5 +1467,67 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:thaumium_ingot"), TcIngredient.EMPTY, TcIngredient.EMPTY
             )
         ));
+
+        // === QoL: Nodes & Infusion Altar ===
+        TcRecipes.register(new InfusionRecipe(
+            "QolFocusNodeJar",
+            "ULTIMATE_QOL",
+            TcStack.of("thaumcraft:focus_node_jar"),
+            6,
+            new AspectList().add(Aspect.AURA, 64).add(Aspect.TRAP, 48).add(Aspect.ORDER, 48).add(Aspect.CRYSTAL, 32),
+            TcIngredient.item("thaumcraft:warded_jar"),
+            List.of(
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:diamond"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "QolMatrixStabilizer",
+            "ULTIMATE_QOL",
+            TcStack.of("thaumcraft:matrix_stabilizer"),
+            5,
+            new AspectList().add(Aspect.ORDER, 64).add(Aspect.MAGIC, 48).add(Aspect.CRYSTAL, 32).add(Aspect.AURA, 32),
+            TcIngredient.item("thaumcraft:arcane_stone_bricks"),
+            List.of(
+                TcIngredient.item("thaumcraft:mixed_crystal_cluster"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:amethyst_block"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:mixed_crystal_cluster"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "QolPrimordialPearl",
+            "ULTIMATE_QOL",
+            TcStack.of("thaumcraft:primordial_pearl"),
+            9,
+            new AspectList()
+                .add(Aspect.AURA, 64)
+                .add(Aspect.MAGIC, 64)
+                .add(Aspect.ORDER, 48)
+                .add(Aspect.ENTROPY, 48)
+                .add(Aspect.AIR, 32)
+                .add(Aspect.FIRE, 32)
+                .add(Aspect.WATER, 32)
+                .add(Aspect.EARTH, 32),
+            TcIngredient.item("minecraft:nether_star"),
+            List.of(
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
     }
 }

@@ -33,6 +33,7 @@ FOCI = {
     "focus_dark_matter": "focus_dark_matter",
     "focus_shockwave": "focus_shockwave",
     "focus_taint_swarm": "focus_taint_swarm",
+    "focus_node_jar": "focus_node_jar",
 }
 ORNAMENT_FOCI = {
     "focus_nine_hells": ("focus_hellbat_orn", "focus_hellbat"),
