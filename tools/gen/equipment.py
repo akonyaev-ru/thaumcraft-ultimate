@@ -27,6 +27,9 @@ FOCI = {
     "focus_smelt": "focus_smelt",
     "focus_deflect": "focus_deflect",
     "focus_heal": "focus_heal",
+    "focus_containment": "focus_containment",
+    "focus_disintegration": "focus_disintegration",
+    "focus_illumination": "focus_illumination",
 }
 ORNAMENT_FOCI = {
     "focus_nine_hells": ("focus_hellbat_orn", "focus_hellbat"),

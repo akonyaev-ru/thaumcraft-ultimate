@@ -264,6 +264,17 @@ public final class ModItems {
     public static final DeferredItem<Item> INERT_ULTIMATE_CREATION_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "inert_ultimate_creation_wand_cap");
     public static final DeferredItem<Item> ULTIMATE_CREATION_ROD = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_creation_rod");
     public static final DeferredItem<Item> ULTIMATE_CREATION_STAFF_CORE = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_creation_staff_core");
+    // === Thaumic Horizons ===
+    public static final DeferredItem<Item> QUICKSILVER_LIMBS = RegistryHelper.registerItem(ITEMS, "quicksilver_limbs", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> DIAMOND_SKIN = RegistryHelper.registerItem(ITEMS, "diamond_skin", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> CHAMELEON_SKIN = RegistryHelper.registerItem(ITEMS, "chameleon_skin", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> ENDER_HEART = RegistryHelper.registerItem(ITEMS, "ender_heart", Item::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<thaumcraft.ultimate.BloodSyringeItem> BLOOD_SYRINGE = RegistryHelper.registerItem(ITEMS, "blood_syringe", thaumcraft.ultimate.BloodSyringeItem::new, properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> AWAKENED_BLOOD = RegistryHelper.registerItem(ITEMS, "awakened_blood", Item::new, properties -> properties.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<thaumcraft.ultimate.VoidPuttyItem> VOID_PUTTY = RegistryHelper.registerItem(ITEMS, "void_putty", thaumcraft.ultimate.VoidPuttyItem::new, properties -> properties.rarity(Rarity.RARE));
+    public static final DeferredItem<thaumcraft.ultimate.ContainmentFocusItem> FOCUS_CONTAINMENT = RegistryHelper.registerItem(ITEMS, "focus_containment", thaumcraft.ultimate.ContainmentFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.DisintegrationFocusItem> FOCUS_DISINTEGRATION = RegistryHelper.registerItem(ITEMS, "focus_disintegration", thaumcraft.ultimate.DisintegrationFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.IlluminationFocusItem> FOCUS_ILLUMINATION = RegistryHelper.registerItem(ITEMS, "focus_illumination", thaumcraft.ultimate.IlluminationFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

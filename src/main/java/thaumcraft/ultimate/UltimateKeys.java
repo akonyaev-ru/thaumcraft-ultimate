@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.platform.StackKey;
@@ -41,6 +42,18 @@ public final class UltimateKeys {
         "transvector_binder_source",
         BlockPos.CODEC,
         BlockPos.STREAM_CODEC
+    );
+
+    public static final StackKey<String> SYRINGE_ENTITY = StackKey.register(
+        "th_syringe_entity",
+        Codec.STRING,
+        ByteBufCodecs.STRING_UTF8
+    );
+
+    public static final StackKey<CompoundTag> CONTAINED_MOB = StackKey.register(
+        "th_contained_mob",
+        CompoundTag.CODEC,
+        ByteBufCodecs.COMPOUND_TAG
     );
 
     private UltimateKeys() {

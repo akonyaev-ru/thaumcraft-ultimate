@@ -687,5 +687,177 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:ultimate_creation_rod"), TcIngredient.EMPTY, TcIngredient.EMPTY
             )
         ));
+
+        // === Thaumic Horizons ===
+        TcRecipes.register(new InfusionRecipe(
+            "ThCurativeVat",
+            "TH_CURATIVE_VAT",
+            TcStack.of("thaumcraft:curative_vat"),
+            6,
+            new AspectList().add(Aspect.HEAL, 48).add(Aspect.LIFE, 48).add(Aspect.WATER, 32).add(Aspect.MAGIC, 32),
+            TcIngredient.item("minecraft:cauldron"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:warded_glass"),
+                TcIngredient.item("minecraft:golden_apple"),
+                TcIngredient.item("thaumcraft:warded_glass"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "ThBloodSyringe",
+            "TH_CURATIVE_VAT",
+            TcStack.of("thaumcraft:blood_syringe"),
+            new AspectList().add(Aspect.ORDER, 15).add(Aspect.WATER, 15),
+            3, 3,
+            List.of(
+                TcIngredient.EMPTY, TcIngredient.EMPTY, TcIngredient.item("minecraft:iron_nugget"),
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:glass_phial"), TcIngredient.EMPTY,
+                TcIngredient.item("thaumcraft:thaumium_nugget"), TcIngredient.EMPTY, TcIngredient.EMPTY
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThAwakenedBlood",
+            "TH_CURATIVE_VAT",
+            TcStack.of("thaumcraft:awakened_blood", 4),
+            4,
+            new AspectList().add(Aspect.LIFE, 32).add(Aspect.HEAL, 24).add(Aspect.MAGIC, 16),
+            TcIngredient.item("minecraft:glistering_melon_slice"),
+            List.of(
+                TcIngredient.item("minecraft:redstone"),
+                TcIngredient.item("minecraft:ghast_tear"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:redstone")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThVoidPutty",
+            "TH_CURATIVE_VAT",
+            TcStack.of("thaumcraft:void_putty", 2),
+            5,
+            new AspectList().add(Aspect.VOID, 32).add(Aspect.TOOL, 24).add(Aspect.EXCHANGE, 24),
+            TcIngredient.item("minecraft:slime_ball"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:void_seed")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThQuicksilverLimbs",
+            "TH_SELF_INFUSION",
+            TcStack.of("thaumcraft:quicksilver_limbs"),
+            6,
+            new AspectList().add(Aspect.MOTION, 48).add(Aspect.AIR, 32).add(Aspect.FLESH, 32),
+            TcIngredient.item("thaumcraft:awakened_blood"),
+            List.of(
+                TcIngredient.item("thaumcraft:quicksilver"),
+                TcIngredient.item("minecraft:sugar"),
+                TcIngredient.item("minecraft:rabbit_foot"),
+                TcIngredient.item("thaumcraft:quicksilver"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:feather")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThDiamondSkin",
+            "TH_SELF_INFUSION",
+            TcStack.of("thaumcraft:diamond_skin"),
+            6,
+            new AspectList().add(Aspect.ARMOR, 48).add(Aspect.CRYSTAL, 32).add(Aspect.EARTH, 32),
+            TcIngredient.item("thaumcraft:awakened_blood"),
+            List.of(
+                TcIngredient.item("minecraft:diamond"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("minecraft:obsidian"),
+                TcIngredient.item("minecraft:diamond"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:obsidian")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThChameleonSkin",
+            "TH_SELF_INFUSION",
+            TcStack.of("thaumcraft:chameleon_skin"),
+            6,
+            new AspectList().add(Aspect.SENSES, 48).add(Aspect.DARKNESS, 32).add(Aspect.AIR, 32),
+            TcIngredient.item("thaumcraft:awakened_blood"),
+            List.of(
+                TcIngredient.item("minecraft:golden_carrot"),
+                TcIngredient.item("minecraft:fermented_spider_eye"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("minecraft:golden_carrot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThEnderHeart",
+            "TH_SELF_INFUSION",
+            TcStack.of("thaumcraft:ender_heart"),
+            8,
+            new AspectList().add(Aspect.TRAVEL, 64).add(Aspect.ELDRITCH, 48).add(Aspect.LIFE, 48),
+            TcIngredient.item("thaumcraft:awakened_blood"),
+            List.of(
+                TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("minecraft:chorus_fruit"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("minecraft:golden_apple"),
+                TcIngredient.item("thaumcraft:void_seed")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThFocusContainment",
+            "TH_FOCI",
+            TcStack.of("thaumcraft:focus_containment"),
+            6,
+            new AspectList().add(Aspect.TRAP, 48).add(Aspect.SOUL, 32).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:warded_jar"),
+            List.of(
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThFocusDisintegration",
+            "TH_FOCI",
+            TcStack.of("thaumcraft:focus_disintegration"),
+            6,
+            new AspectList().add(Aspect.ENTROPY, 48).add(Aspect.MINE, 40).add(Aspect.WEAPON, 32),
+            TcIngredient.item("thaumcraft:focus_excavation"),
+            List.of(
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:tnt"),
+                TcIngredient.item("thaumcraft:fire_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "ThFocusIllumination",
+            "TH_FOCI",
+            TcStack.of("thaumcraft:focus_illumination"),
+            4,
+            new AspectList().add(Aspect.LIGHT, 40).add(Aspect.FIRE, 24).add(Aspect.AIR, 24),
+            TcIngredient.item("thaumcraft:nitor"),
+            List.of(
+                TcIngredient.item("minecraft:glowstone_dust"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:glowstone_dust")
+            )
+        ));
     }
 }

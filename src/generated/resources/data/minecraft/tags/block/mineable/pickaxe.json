@@ -122,6 +122,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:curative_vat",
+      "required": false
+    },
+    {
       "id": "thaumcraft:directional_essentia_tube",
       "required": false
     },

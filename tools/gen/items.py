@@ -50,6 +50,13 @@ ITEMS = {
     "transvector_binder": "transvector_binder",
     "primal_aura_heart": "primal_aura_heart",
     "aura_awakener": "aura_awakener",
+    "quicksilver_limbs": "quicksilver_limbs",
+    "diamond_skin": "diamond_skin",
+    "chameleon_skin": "chameleon_skin",
+    "ender_heart": "ender_heart",
+    "blood_syringe": "blood_syringe",
+    "awakened_blood": "awakened_blood",
+    "void_putty": "void_putty",
 }
 
 

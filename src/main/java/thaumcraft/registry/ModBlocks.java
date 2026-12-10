@@ -165,6 +165,11 @@ public final class ModBlocks {
         thaumcraft.ultimate.TransvectorDislocatorBlock::new,
         properties -> rock(properties, 3.5F, 10.0F)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.CurativeVatBlock> CURATIVE_VAT = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "curative_vat",
+        thaumcraft.ultimate.CurativeVatBlock::new,
+        properties -> rock(properties, 4.0F, 12.0F).lightLevel(state -> 10)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

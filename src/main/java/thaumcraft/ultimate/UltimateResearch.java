@@ -365,5 +365,59 @@ public final class UltimateResearch {
             .setParents("AURA_AVATAR")
             .setSpecial()
             .registerResearchItem();
+
+        // === Thaumic Horizons Branch ===
+        new ResearchItem(
+            "TH_CURATIVE_VAT",
+            CATEGORY,
+            new AspectList().add(Aspect.HEAL, 12).add(Aspect.LIFE, 12).add(Aspect.VOID, 8).add(Aspect.MAGIC, 10),
+            6, 0, 2,
+            TcStack.of("thaumcraft:curative_vat")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TH_CURATIVE_VAT.1"),
+                ResearchPage.infusion("ThCurativeVat"),
+                ResearchPage.arcane("ThBloodSyringe"),
+                ResearchPage.infusion("ThAwakenedBlood"),
+                ResearchPage.infusion("ThVoidPutty")
+            )
+            .setParents("ULTIMATE_NODES")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TH_SELF_INFUSION",
+            CATEGORY,
+            new AspectList().add(Aspect.FLESH, 12).add(Aspect.MOTION, 10).add(Aspect.ARMOR, 10).add(Aspect.TRAVEL, 12),
+            6, 2, 3,
+            TcStack.of("thaumcraft:ender_heart")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TH_SELF_INFUSION.1"),
+                ResearchPage.infusion("ThQuicksilverLimbs"),
+                ResearchPage.infusion("ThDiamondSkin"),
+                ResearchPage.infusion("ThChameleonSkin"),
+                ResearchPage.infusion("ThEnderHeart")
+            )
+            .setParents("TH_CURATIVE_VAT")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TH_FOCI",
+            CATEGORY,
+            new AspectList().add(Aspect.TRAP, 10).add(Aspect.ENTROPY, 10).add(Aspect.LIGHT, 10).add(Aspect.MAGIC, 10),
+            6, -2, 2,
+            TcStack.of("thaumcraft:focus_containment")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TH_FOCI.1"),
+                ResearchPage.infusion("ThFocusContainment"),
+                ResearchPage.infusion("ThFocusDisintegration"),
+                ResearchPage.infusion("ThFocusIllumination")
+            )
+            .setParents("TH_CURATIVE_VAT")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

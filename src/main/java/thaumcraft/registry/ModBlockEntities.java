@@ -112,6 +112,10 @@ public final class ModBlockEntities {
         "transvector_dislocator",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.TransvectorDislocatorBlockEntity::new, ModBlocks.TRANSVECTOR_DISLOCATOR.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.CurativeVatBlockEntity>> CURATIVE_VAT = BLOCK_ENTITIES.register(
+        "curative_vat",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.CurativeVatBlockEntity::new, ModBlocks.CURATIVE_VAT.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)
