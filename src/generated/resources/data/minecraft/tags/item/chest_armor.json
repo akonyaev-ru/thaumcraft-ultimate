@@ -2,11 +2,19 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:archmage_robe",
+      "required": false
+    },
+    {
       "id": "thaumcraft:crimson_cult_chestplate",
       "required": false
     },
     {
       "id": "thaumcraft:crimson_cult_robe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_paladin_chestplate",
       "required": false
     },
     {
@@ -27,6 +35,10 @@
     },
     {
       "id": "thaumcraft:robe_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runic_guardian_chestplate",
       "required": false
     },
     {

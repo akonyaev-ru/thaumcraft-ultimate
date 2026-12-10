@@ -2,11 +2,19 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:archmage_hood",
+      "required": false
+    },
+    {
       "id": "thaumcraft:crimson_cult_helm",
       "required": false
     },
     {
       "id": "thaumcraft:crimson_cult_hood",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_paladin_helmet",
       "required": false
     },
     {
@@ -23,6 +31,10 @@
     },
     {
       "id": "thaumcraft:ichor_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runic_guardian_helmet",
       "required": false
     },
     {

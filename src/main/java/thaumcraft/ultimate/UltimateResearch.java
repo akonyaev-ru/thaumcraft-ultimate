@@ -616,5 +616,60 @@ public final class UltimateResearch {
             .setParents("NODE_EMPIRE")
             .setSpecial()
             .registerResearchItem();
+
+        // === Thaumic Dyes / Ancient Runic Armor Sets ===
+        new ResearchItem(
+            "TD_RUNIC_GUARDIAN",
+            CATEGORY,
+            new AspectList().add(Aspect.ARMOR, 16).add(Aspect.ORDER, 14).add(Aspect.AURA, 12).add(Aspect.MAGIC, 12),
+            -2, -7, 3,
+            TcStack.of("thaumcraft:runic_guardian_helmet")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TD_RUNIC_GUARDIAN.1"),
+                ResearchPage.infusion("TdRunicGuardianHelmet"),
+                ResearchPage.infusion("TdRunicGuardianChestplate"),
+                ResearchPage.infusion("TdRunicGuardianLeggings"),
+                ResearchPage.infusion("TdRunicGuardianBoots")
+            )
+            .setParents("ULTIMATE_QOL")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TD_CRIMSON_PALADIN",
+            CATEGORY,
+            new AspectList().add(Aspect.ARMOR, 16).add(Aspect.WEAPON, 14).add(Aspect.FIRE, 14).add(Aspect.LIFE, 12),
+            0, -8, 3,
+            TcStack.of("thaumcraft:crimson_paladin_chestplate")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TD_CRIMSON_PALADIN.1"),
+                ResearchPage.infusion("TdCrimsonPaladinHelmet"),
+                ResearchPage.infusion("TdCrimsonPaladinChestplate"),
+                ResearchPage.infusion("TdCrimsonPaladinLeggings"),
+                ResearchPage.infusion("TdCrimsonPaladinBoots")
+            )
+            .setParents("ULTIMATE_QOL")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TD_ARCHMAGE_ROBES",
+            CATEGORY,
+            new AspectList().add(Aspect.MAGIC, 16).add(Aspect.AURA, 16).add(Aspect.CLOTH, 12).add(Aspect.SENSES, 12),
+            2, -7, 3,
+            TcStack.of("thaumcraft:archmage_hood")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TD_ARCHMAGE_ROBES.1"),
+                ResearchPage.infusion("TdArchmageHood"),
+                ResearchPage.infusion("TdArchmageRobe"),
+                ResearchPage.infusion("TdArchmageLeggings"),
+                ResearchPage.infusion("TdArchmageBoots")
+            )
+            .setParents("ULTIMATE_QOL")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

@@ -75,6 +75,21 @@ public final class RunicShield {
         return state == null ? 0 : state.charge;
     }
 
+    public static void rechargeBonus(ServerPlayer player, int amount) {
+        if (amount <= 0) {
+            return;
+        }
+        State state = state(player);
+        if (!state.active || state.charge >= state.max) {
+            return;
+        }
+        state.charge = Math.min(state.max, state.charge + amount);
+        if (state.lastCharge != state.charge) {
+            send(player, state.charge, state.max);
+            state.lastCharge = state.charge;
+        }
+    }
+
     private static void send(ServerPlayer player, int charge, int max) {
         ModNetwork.sendToPlayer(player, new RunicChargePayload(charge, max));
     }
@@ -86,12 +101,18 @@ public final class RunicShield {
         int healing = 0;
         int emergency = 0;
         state.dirty = false;
+        int guardianPieces = 0;
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             ItemStack stack = player.getItemBySlot(slot);
             if (stack.getItem() instanceof RunicArmor) {
                 max += InfusionHooks.getFinalCharge(stack);
+                if (stack.getItem() instanceof thaumcraft.ultimate.RunicArmorSetItem piece
+                    && piece.setKind() == thaumcraft.ultimate.RunicArmorSetItem.SetKind.RUNIC_GUARDIAN) {
+                    guardianPieces++;
+                }
             }
         }
+        charged += guardianPieces / 2;
         for (ItemStack stack : Baubles.stacks(player)) {
             if (!(stack.getItem() instanceof RunicArmor)) {
                 continue;

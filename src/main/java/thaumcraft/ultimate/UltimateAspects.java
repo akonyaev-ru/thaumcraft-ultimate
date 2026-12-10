@@ -127,5 +127,21 @@ public final class UltimateAspects extends AspectRegistrar {
         // === QoL: Nodes & Infusion Altar ===
         register("thaumcraft:matrix_stabilizer", tags().add(Aspect.ORDER, 32).add(Aspect.MAGIC, 24).add(Aspect.CRYSTAL, 16).add(Aspect.AURA, 16));
         register("thaumcraft:focus_node_jar", tags().add(Aspect.AURA, 24).add(Aspect.TRAP, 20).add(Aspect.ORDER, 16).add(Aspect.CRYSTAL, 12));
+
+        // === Thaumic Dyes / Ancient Runic Armor Sets ===
+        register("thaumcraft:runic_guardian_helmet", tags().add(Aspect.ARMOR, 24).add(Aspect.ORDER, 20).add(Aspect.AURA, 16).add(Aspect.MAGIC, 16));
+        register("thaumcraft:runic_guardian_chestplate", tags().add(Aspect.ARMOR, 32).add(Aspect.ORDER, 24).add(Aspect.AURA, 16).add(Aspect.MAGIC, 20));
+        register("thaumcraft:runic_guardian_leggings", tags().add(Aspect.ARMOR, 28).add(Aspect.ORDER, 20).add(Aspect.AURA, 16).add(Aspect.MAGIC, 16));
+        register("thaumcraft:runic_guardian_boots", tags().add(Aspect.ARMOR, 20).add(Aspect.ORDER, 16).add(Aspect.AURA, 16).add(Aspect.TRAVEL, 12));
+
+        register("thaumcraft:crimson_paladin_helmet", tags().add(Aspect.ARMOR, 24).add(Aspect.WEAPON, 20).add(Aspect.FIRE, 16).add(Aspect.LIFE, 12));
+        register("thaumcraft:crimson_paladin_chestplate", tags().add(Aspect.ARMOR, 32).add(Aspect.WEAPON, 24).add(Aspect.FIRE, 20).add(Aspect.LIFE, 16));
+        register("thaumcraft:crimson_paladin_leggings", tags().add(Aspect.ARMOR, 28).add(Aspect.WEAPON, 20).add(Aspect.FIRE, 16).add(Aspect.LIFE, 12));
+        register("thaumcraft:crimson_paladin_boots", tags().add(Aspect.ARMOR, 20).add(Aspect.WEAPON, 16).add(Aspect.FIRE, 16).add(Aspect.TRAVEL, 12));
+
+        register("thaumcraft:archmage_hood", tags().add(Aspect.MAGIC, 28).add(Aspect.AURA, 24).add(Aspect.SENSES, 16).add(Aspect.CLOTH, 12));
+        register("thaumcraft:archmage_robe", tags().add(Aspect.MAGIC, 32).add(Aspect.AURA, 28).add(Aspect.CLOTH, 20).add(Aspect.ORDER, 16));
+        register("thaumcraft:archmage_leggings", tags().add(Aspect.MAGIC, 28).add(Aspect.AURA, 24).add(Aspect.CLOTH, 16).add(Aspect.ORDER, 12));
+        register("thaumcraft:archmage_boots", tags().add(Aspect.MAGIC, 24).add(Aspect.AURA, 20).add(Aspect.CLOTH, 12).add(Aspect.TRAVEL, 16));
     }
 }

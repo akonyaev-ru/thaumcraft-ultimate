@@ -106,6 +106,18 @@ ARMOR_ICONS = {
     "shadow_fortress_chestplate": "shadow_fortress_chestplate",
     "shadow_fortress_leggings": "shadow_fortress_leggings",
     "voidwalker_boots": "voidwalker_boots",
+    "runic_guardian_helmet": "runic_guardian_helmet",
+    "runic_guardian_chestplate": "runic_guardian_chestplate",
+    "runic_guardian_leggings": "runic_guardian_leggings",
+    "runic_guardian_boots": "runic_guardian_boots",
+    "crimson_paladin_helmet": "crimson_paladin_helmet",
+    "crimson_paladin_chestplate": "crimson_paladin_chestplate",
+    "crimson_paladin_leggings": "crimson_paladin_leggings",
+    "crimson_paladin_boots": "crimson_paladin_boots",
+    "archmage_hood": "archmage_hood",
+    "archmage_robe": "archmage_robe",
+    "archmage_leggings": "archmage_leggings",
+    "archmage_boots": "archmage_boots",
 }
 
 DYED_ARMOR_ICONS = {
@@ -151,25 +163,31 @@ EQUIPMENT = {
     "cultist_leader": {"humanoid": "cultist_leader_armor", "humanoid_leggings": "cultist_leader_armor"},
     "ichor": {"humanoid": "ichor_1", "humanoid_leggings": "ichor_2"},
     "shadow_fortress": {"humanoid": "shadow_fortress_1", "humanoid_leggings": "shadow_fortress_2"},
+    "runic_guardian": {"humanoid": "runic_guardian_1", "humanoid_leggings": "runic_guardian_2"},
+    "crimson_paladin": {"humanoid": "crimson_paladin_1", "humanoid_leggings": "crimson_paladin_2"},
+    "archmage": {"humanoid": "archmage_1", "humanoid_leggings": "archmage_2"},
 }
 DYED_EQUIPMENT = {"robe", "void_robe"}
 
 HEAD = [
     "thaumium_helmet", "fortress_helmet", "void_helmet", "void_robe_helmet", "crimson_cult_hood",
     "crimson_cult_helm", "crimson_praetor_helm", "goggles_of_revealing", "ichor_helmet",
-    "shadow_fortress_helmet",
+    "shadow_fortress_helmet", "runic_guardian_helmet", "crimson_paladin_helmet", "archmage_hood",
 ]
 CHEST = [
     "thaumium_chestplate", "robe_chestplate", "hover_harness", "fortress_chestplate", "void_chestplate",
     "void_robe_chestplate", "crimson_cult_robe", "crimson_cult_chestplate", "crimson_praetor_chestplate",
-    "ichor_chestplate", "shadow_fortress_chestplate",
+    "ichor_chestplate", "shadow_fortress_chestplate", "runic_guardian_chestplate", "crimson_paladin_chestplate", "archmage_robe",
 ]
 LEGS = [
     "thaumium_leggings", "robe_leggings", "fortress_leggings", "void_leggings", "void_robe_leggings",
     "crimson_cult_leggings", "crimson_cult_greaves", "crimson_praetor_greaves", "ichor_leggings",
-    "shadow_fortress_leggings",
+    "shadow_fortress_leggings", "runic_guardian_leggings", "crimson_paladin_leggings", "archmage_leggings",
 ]
-FEET = ["thaumium_boots", "robe_boots", "boots_traveller", "void_boots", "crimson_cult_boots", "ichor_boots", "voidwalker_boots"]
+FEET = [
+    "thaumium_boots", "robe_boots", "boots_traveller", "void_boots", "crimson_cult_boots", "ichor_boots",
+    "voidwalker_boots", "runic_guardian_boots", "crimson_paladin_boots", "archmage_boots",
+]
 ARMOR = HEAD + CHEST + LEGS + FEET
 
 SWORDS = ["thaumium_sword", "void_sword", "elemental_sword", "crimson_blade", "awakened_ichor_sword", "primordial_sword", "primal_blade"]

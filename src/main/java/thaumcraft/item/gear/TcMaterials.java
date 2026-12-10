@@ -37,6 +37,9 @@ public final class TcMaterials {
     public static final TcArmorMaterial CULTIST_LEADER_ARMOR = armor(40, 3, 7, 6, 3, 25, net.neoforged.neoforge.common.Tags.Items.INGOTS_IRON, "cultist_leader");
     public static final TcArmorMaterial ICHOR_ARMOR = new TcArmorMaterial(80, 4, 9, 7, 4, 30, SoundEvents.ARMOR_EQUIP_GENERIC, 3.0F, 0.1F, REPAIRS_ICHOR, "ichor");
     public static final TcArmorMaterial SHADOW_FORTRESS_ARMOR = new TcArmorMaterial(65, 4, 8, 7, 4, 28, SoundEvents.ARMOR_EQUIP_GENERIC, 2.5F, 0.1F, REPAIRS_VOID_METAL, "shadow_fortress");
+    public static final TcArmorMaterial RUNIC_GUARDIAN_ARMOR = new TcArmorMaterial(62, 4, 8, 7, 4, 28, SoundEvents.ARMOR_EQUIP_GENERIC, 2.5F, 0.15F, REPAIRS_THAUMIUM, "runic_guardian");
+    public static final TcArmorMaterial CRIMSON_PALADIN_ARMOR = new TcArmorMaterial(60, 4, 9, 7, 4, 26, SoundEvents.ARMOR_EQUIP_GENERIC, 3.0F, 0.1F, REPAIRS_VOID_METAL, "crimson_paladin");
+    public static final TcArmorMaterial ARCHMAGE_ARMOR = new TcArmorMaterial(54, 3, 6, 5, 3, 32, SoundEvents.ARMOR_EQUIP_GENERIC, 1.5F, 0.0F, REPAIRS_ENCHANTED_FABRIC, "archmage");
 
     private TcMaterials() {
     }

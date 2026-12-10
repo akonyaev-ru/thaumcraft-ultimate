@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     {
+      "id": "thaumcraft:archmage_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:archmage_hood",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:archmage_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:archmage_robe",
+      "required": false
+    },
+    {
       "id": "thaumcraft:awakened_ichor_axe",
       "required": false
     },
@@ -55,6 +71,22 @@
     },
     {
       "id": "thaumcraft:crimson_cult_robe",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_paladin_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_paladin_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_paladin_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_paladin_leggings",
       "required": false
     },
     {
@@ -155,6 +187,22 @@
     },
     {
       "id": "thaumcraft:robe_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runic_guardian_boots",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runic_guardian_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runic_guardian_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:runic_guardian_leggings",
       "required": false
     },
     {

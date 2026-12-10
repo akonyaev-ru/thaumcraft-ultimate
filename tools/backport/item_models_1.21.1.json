@@ -993,6 +993,57 @@
           "dyeable": false
         }
       ]
+    },
+    "runic_guardian": {
+      "layer_id": "thaumcraft:runic_guardian",
+      "layers": [
+        {
+          "layer": 1,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/runic_guardian_layer_1.png",
+          "dyeable": false
+        },
+        {
+          "layer": 2,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/runic_guardian_layer_2.png",
+          "dyeable": false
+        }
+      ]
+    },
+    "crimson_paladin": {
+      "layer_id": "thaumcraft:crimson_paladin",
+      "layers": [
+        {
+          "layer": 1,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/crimson_paladin_layer_1.png",
+          "dyeable": false
+        },
+        {
+          "layer": 2,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/crimson_paladin_layer_2.png",
+          "dyeable": false
+        }
+      ]
+    },
+    "archmage": {
+      "layer_id": "thaumcraft:archmage",
+      "layers": [
+        {
+          "layer": 1,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/archmage_layer_1.png",
+          "dyeable": false
+        },
+        {
+          "layer": 2,
+          "suffix": "",
+          "texture": "thaumcraft:textures/models/armor/archmage_layer_2.png",
+          "dyeable": false
+        }
+      ]
     }
   },
   "model_loaders": {

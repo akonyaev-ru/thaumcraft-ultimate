@@ -1529,5 +1529,204 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:void_metal_ingot")
             )
         ));
+
+        // === Thaumic Dyes / Ancient Runic Armor Sets ===
+        // 1. Runic Guardian Armor (+24 Runic Shield, 2x recharge)
+        TcRecipes.register(new InfusionRecipe(
+            "TdRunicGuardianHelmet",
+            "TD_RUNIC_GUARDIAN",
+            TcStack.of("thaumcraft:runic_guardian_helmet"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.MAGIC, 48).add(Aspect.ORDER, 48).add(Aspect.AURA, 32),
+            TcIngredient.item("thaumcraft:fortress_helmet"),
+            List.of(
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:diamond")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdRunicGuardianChestplate",
+            "TD_RUNIC_GUARDIAN",
+            TcStack.of("thaumcraft:runic_guardian_chestplate"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 72).add(Aspect.MAGIC, 56).add(Aspect.ORDER, 48).add(Aspect.AURA, 32),
+            TcIngredient.item("thaumcraft:fortress_chestplate"),
+            List.of(
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:diamond")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdRunicGuardianLeggings",
+            "TD_RUNIC_GUARDIAN",
+            TcStack.of("thaumcraft:runic_guardian_leggings"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.MAGIC, 48).add(Aspect.ORDER, 48).add(Aspect.AURA, 32),
+            TcIngredient.item("thaumcraft:fortress_leggings"),
+            List.of(
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:diamond")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdRunicGuardianBoots",
+            "TD_RUNIC_GUARDIAN",
+            TcStack.of("thaumcraft:runic_guardian_boots"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 56).add(Aspect.MAGIC, 48).add(Aspect.ORDER, 40).add(Aspect.TRAVEL, 24),
+            TcIngredient.item("thaumcraft:thaumium_boots"),
+            List.of(
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:diamond")
+            )
+        ));
+
+        // 2. Crimson Paladin Armor (Lifesteal + Fire Resistance + Strength I)
+        TcRecipes.register(new InfusionRecipe(
+            "TdCrimsonPaladinHelmet",
+            "TD_CRIMSON_PALADIN",
+            TcStack.of("thaumcraft:crimson_paladin_helmet"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.WEAPON, 48).add(Aspect.FIRE, 48).add(Aspect.LIFE, 32),
+            TcIngredient.item("thaumcraft:crimson_cult_helm"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:blaze_powder"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("minecraft:redstone_block"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdCrimsonPaladinChestplate",
+            "TD_CRIMSON_PALADIN",
+            TcStack.of("thaumcraft:crimson_paladin_chestplate"),
+            8,
+            new AspectList().add(Aspect.ARMOR, 72).add(Aspect.WEAPON, 56).add(Aspect.FIRE, 48).add(Aspect.LIFE, 40),
+            TcIngredient.item("thaumcraft:crimson_cult_chestplate"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:blaze_rod"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("minecraft:redstone_block"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdCrimsonPaladinLeggings",
+            "TD_CRIMSON_PALADIN",
+            TcStack.of("thaumcraft:crimson_paladin_leggings"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.WEAPON, 48).add(Aspect.FIRE, 48).add(Aspect.LIFE, 32),
+            TcIngredient.item("thaumcraft:crimson_cult_greaves"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:blaze_powder"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("minecraft:redstone_block"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdCrimsonPaladinBoots",
+            "TD_CRIMSON_PALADIN",
+            TcStack.of("thaumcraft:crimson_paladin_boots"),
+            7,
+            new AspectList().add(Aspect.ARMOR, 56).add(Aspect.WEAPON, 40).add(Aspect.FIRE, 40).add(Aspect.TRAVEL, 24),
+            TcIngredient.item("thaumcraft:crimson_cult_boots"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("minecraft:blaze_powder"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("minecraft:redstone_block"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
+
+        // 3. Archmage Robes (-35% Vis Discount + Built-in Goggles + Wand Regen)
+        TcRecipes.register(new InfusionRecipe(
+            "TdArchmageHood",
+            "TD_ARCHMAGE_ROBES",
+            TcStack.of("thaumcraft:archmage_hood"),
+            7,
+            new AspectList().add(Aspect.MAGIC, 64).add(Aspect.AURA, 56).add(Aspect.SENSES, 40).add(Aspect.CLOTH, 32),
+            TcIngredient.item("thaumcraft:goggles_of_revealing"),
+            List.of(
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdArchmageRobe",
+            "TD_ARCHMAGE_ROBES",
+            TcStack.of("thaumcraft:archmage_robe"),
+            7,
+            new AspectList().add(Aspect.MAGIC, 72).add(Aspect.AURA, 64).add(Aspect.CLOTH, 48).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:robe_chestplate"),
+            List.of(
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdArchmageLeggings",
+            "TD_ARCHMAGE_ROBES",
+            TcStack.of("thaumcraft:archmage_leggings"),
+            7,
+            new AspectList().add(Aspect.MAGIC, 64).add(Aspect.AURA, 56).add(Aspect.CLOTH, 40).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:robe_leggings"),
+            List.of(
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+        TcRecipes.register(new InfusionRecipe(
+            "TdArchmageBoots",
+            "TD_ARCHMAGE_ROBES",
+            TcStack.of("thaumcraft:archmage_boots"),
+            7,
+            new AspectList().add(Aspect.MAGIC, 56).add(Aspect.AURA, 48).add(Aspect.CLOTH, 32).add(Aspect.TRAVEL, 32),
+            TcIngredient.item("thaumcraft:robe_boots"),
+            List.of(
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
     }
 }
