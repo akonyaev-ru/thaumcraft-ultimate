@@ -306,6 +306,11 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.NodeJarFocusItem> FOCUS_NODE_JAR = RegistryHelper.registerItem(ITEMS, "focus_node_jar", thaumcraft.ultimate.NodeJarFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     // === Essentia Crystallarium & Alchemy ===
     public static final DeferredItem<thaumcraft.ultimate.EssentiaLedgerItem> ESSENTIA_LEDGER = RegistryHelper.registerItem(ITEMS, "essentia_ledger", thaumcraft.ultimate.EssentiaLedgerItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    // === Endgame Wand Foci (Stage 2) ===
+    public static final DeferredItem<thaumcraft.ultimate.NodeSeekerFocusItem> FOCUS_NODE_SEEKER = RegistryHelper.registerItem(ITEMS, "focus_node_seeker", thaumcraft.ultimate.NodeSeekerFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.ChronoDomeFocusItem> FOCUS_CHRONO_DOME = RegistryHelper.registerItem(ITEMS, "focus_chrono_dome", thaumcraft.ultimate.ChronoDomeFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.RiftBlinkFocusItem> FOCUS_RIFT_BLINK = RegistryHelper.registerItem(ITEMS, "focus_rift_blink", thaumcraft.ultimate.RiftBlinkFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.ArchitectFocusItem> FOCUS_ARCHITECT = RegistryHelper.registerItem(ITEMS, "focus_architect", thaumcraft.ultimate.ArchitectFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

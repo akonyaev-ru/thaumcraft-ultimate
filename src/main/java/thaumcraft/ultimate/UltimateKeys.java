@@ -74,6 +74,36 @@ public final class UltimateKeys {
         ByteBufCodecs.STRING_UTF8
     );
 
+    public static final StackKey<Integer> SEEKER_MODE = StackKey.register(
+        "ult_seeker_mode",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
+    public static final StackKey<List<GlobalPos>> RIFT_WAYPOINTS = StackKey.register(
+        "ult_rift_waypoints",
+        GlobalPos.CODEC.listOf(),
+        GlobalPos.STREAM_CODEC.apply(ByteBufCodecs.list())
+    );
+
+    public static final StackKey<Integer> RIFT_INDEX = StackKey.register(
+        "ult_rift_index",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
+    public static final StackKey<String> ARCHITECT_BLOCK = StackKey.register(
+        "ult_architect_block",
+        Codec.STRING,
+        ByteBufCodecs.STRING_UTF8
+    );
+
+    public static final StackKey<Integer> ARCHITECT_SIZE = StackKey.register(
+        "ult_architect_size",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
     private UltimateKeys() {
     }
 

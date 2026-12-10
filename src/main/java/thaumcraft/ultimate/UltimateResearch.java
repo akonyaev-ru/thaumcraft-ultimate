@@ -725,5 +725,24 @@ public final class UltimateResearch {
             .setParents("SANCTUARY_BASE")
             .setSpecial()
             .registerResearchItem();
+
+        // === Endgame Wand Foci (Stage 2) ===
+        new ResearchItem(
+            "ULTIMATE_FOCI",
+            CATEGORY,
+            new AspectList().add(Aspect.MAGIC, 16).add(Aspect.TRAVEL, 14).add(Aspect.SENSES, 14).add(Aspect.EXCHANGE, 14),
+            6, -9, 3,
+            TcStack.of("thaumcraft:focus_rift_blink")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ULTIMATE_FOCI.1"),
+                ResearchPage.infusion("UltimateFocusNodeSeeker"),
+                ResearchPage.infusion("UltimateFocusChronoDome"),
+                ResearchPage.infusion("UltimateFocusRiftBlink"),
+                ResearchPage.infusion("UltimateFocusArchitect")
+            )
+            .setParents("ESSENTIA_VAULT")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

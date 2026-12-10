@@ -158,5 +158,11 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:essentia_crystallarium", tags().add(Aspect.VOID, 32).add(Aspect.CRYSTAL, 32).add(Aspect.EXCHANGE, 24).add(Aspect.MAGIC, 24));
         register("thaumcraft:ichor_bellows", tags().add(Aspect.FIRE, 32).add(Aspect.AIR, 32).add(Aspect.ORDER, 24).add(Aspect.MAGIC, 24));
         register("thaumcraft:essentia_ledger", tags().add(Aspect.MIND, 20).add(Aspect.EXCHANGE, 20).add(Aspect.CRYSTAL, 16).add(Aspect.MAGIC, 16));
+
+        // === Endgame Wand Foci (Stage 2) ===
+        register("thaumcraft:focus_node_seeker", tags().add(Aspect.SENSES, 24).add(Aspect.AURA, 20).add(Aspect.ORDER, 16));
+        register("thaumcraft:focus_chrono_dome", tags().add(Aspect.ORDER, 28).add(Aspect.MOTION, 24).add(Aspect.MAGIC, 20));
+        register("thaumcraft:focus_rift_blink", tags().add(Aspect.TRAVEL, 28).add(Aspect.ELDRITCH, 24).add(Aspect.VOID, 20));
+        register("thaumcraft:focus_architect", tags().add(Aspect.EXCHANGE, 28).add(Aspect.CRAFT, 24).add(Aspect.EARTH, 20));
     }
 }

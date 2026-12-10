@@ -1882,5 +1882,74 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:salis_mundus")
             )
         ));
+
+        // === Endgame Wand Foci (Stage 2) ===
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateFocusNodeSeeker",
+            "ULTIMATE_FOCI",
+            TcStack.of("thaumcraft:focus_node_seeker"),
+            4,
+            new AspectList().add(Aspect.SENSES, 48).add(Aspect.AURA, 40).add(Aspect.ORDER, 32).add(Aspect.LIGHT, 24),
+            TcIngredient.item("thaumcraft:thaumometer"),
+            List.of(
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:compass"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateFocusChronoDome",
+            "ULTIMATE_FOCI",
+            TcStack.of("thaumcraft:focus_chrono_dome"),
+            6,
+            new AspectList().add(Aspect.ORDER, 56).add(Aspect.MOTION, 48).add(Aspect.MAGIC, 48).add(Aspect.AURA, 32),
+            TcIngredient.item("minecraft:clock"),
+            List.of(
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:diamond"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateFocusRiftBlink",
+            "ULTIMATE_FOCI",
+            TcStack.of("thaumcraft:focus_rift_blink"),
+            6,
+            new AspectList().add(Aspect.TRAVEL, 64).add(Aspect.ELDRITCH, 48).add(Aspect.VOID, 40).add(Aspect.AIR, 32),
+            TcIngredient.item("thaumcraft:focus_portable_hole"),
+            List.of(
+                TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:chorus_fruit"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateFocusArchitect",
+            "ULTIMATE_FOCI",
+            TcStack.of("thaumcraft:focus_architect"),
+            5,
+            new AspectList().add(Aspect.EXCHANGE, 64).add(Aspect.CRAFT, 48).add(Aspect.EARTH, 40).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:focus_equal_trade"),
+            List.of(
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
     }
 }

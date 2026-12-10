@@ -68,6 +68,27 @@ public class InventariumCoreBlockEntity extends TcBlockEntity {
         return depositIntoContainers(containers, stack);
     }
 
+    /**
+     * Extracts 1 item matching the given Item from any container linked to this Inventarium Core.
+     */
+    public static boolean extractOne(ServerLevel level, BlockPos center, net.minecraft.world.item.Item item) {
+        List<Container> containers = findNearbyContainers(level, center);
+        for (Container container : containers) {
+            for (int i = 0; i < container.getContainerSize(); i++) {
+                ItemStack slot = container.getItem(i);
+                if (!slot.isEmpty() && slot.is(item)) {
+                    slot.shrink(1);
+                    if (slot.isEmpty()) {
+                        container.setItem(i, ItemStack.EMPTY);
+                    }
+                    container.setChanged();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public static ItemStack depositIntoContainers(List<Container> containers, ItemStack stack) {
         if (stack.isEmpty() || containers.isEmpty()) {
             return stack;
