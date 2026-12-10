@@ -604,5 +604,88 @@ public final class UltimateRecipes {
                 TcIngredient.item("minecraft:ghast_tear")
             )
         ));
+
+        // === Endgame Boss: Avatar of the Aura & Staff of Creation ===
+        TcRecipes.register(new InfusionRecipe(
+            "AuraAwakener",
+            "AURA_AVATAR",
+            TcStack.of("thaumcraft:aura_awakener"),
+            8,
+            new AspectList().add(Aspect.AURA, 80).add(Aspect.ELDRITCH, 64).add(Aspect.MAGIC, 64).add(Aspect.ENERGY, 48),
+            TcIngredient.item("minecraft:nether_star"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:entropy_shard")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "WandCapUltimateCreationInert",
+            "CAP_ultimate_creation",
+            TcStack.of("thaumcraft:inert_ultimate_creation_wand_cap"),
+            new AspectList().add(Aspect.ORDER, 80).add(Aspect.AIR, 80).add(Aspect.FIRE, 80).add(Aspect.WATER, 80).add(Aspect.EARTH, 80).add(Aspect.ENTROPY, 80),
+            3, 2,
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:primal_aura_heart"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.EMPTY,
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WandCapUltimateCreation",
+            "CAP_ultimate_creation",
+            TcStack.of("thaumcraft:ultimate_creation_wand_cap"),
+            10,
+            new AspectList().add(Aspect.AURA, 96).add(Aspect.MAGIC, 96).add(Aspect.ORDER, 64).add(Aspect.ENERGY, 64),
+            TcIngredient.item("thaumcraft:inert_ultimate_creation_wand_cap"),
+            List.of(
+                TcIngredient.item("thaumcraft:primal_aura_heart"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "WandRodUltimateCreation",
+            "ROD_ultimate_creation",
+            TcStack.of("thaumcraft:ultimate_creation_rod"),
+            10,
+            new AspectList().add(Aspect.AURA, 128).add(Aspect.MAGIC, 128).add(Aspect.LIGHT, 64).add(Aspect.ENERGY, 64),
+            TcIngredient.item("thaumcraft:ultimate_ichor_rod"),
+            List.of(
+                TcIngredient.item("thaumcraft:primal_aura_heart"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("minecraft:nether_star"),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:primal_aura_heart"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new ShapedArcaneRecipe(
+            "WandRodUltimateCreationStaff",
+            "ROD_ultimate_creation",
+            TcStack.of("thaumcraft:ultimate_creation_staff_core"),
+            new AspectList().add(Aspect.AIR, 100).add(Aspect.EARTH, 100).add(Aspect.FIRE, 100).add(Aspect.WATER, 100).add(Aspect.ORDER, 100).add(Aspect.ENTROPY, 100),
+            3, 3,
+            List.of(
+                TcIngredient.EMPTY, TcIngredient.EMPTY, TcIngredient.item("thaumcraft:primal_aura_heart"),
+                TcIngredient.EMPTY, TcIngredient.item("thaumcraft:ultimate_creation_rod"), TcIngredient.EMPTY,
+                TcIngredient.item("thaumcraft:ultimate_creation_rod"), TcIngredient.EMPTY, TcIngredient.EMPTY
+            )
+        ));
     }
 }

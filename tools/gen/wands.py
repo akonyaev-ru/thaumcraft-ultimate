@@ -16,6 +16,8 @@ CAPS = {
     "inert_ultimate_astral": "wand_cap_ultimate_astral_inert",
     "ultimate_ichor": "wand_cap_ultimate_ichor",
     "inert_ultimate_ichor": "wand_cap_ultimate_ichor_inert",
+    "ultimate_creation": "wand_cap_ultimate_creation",
+    "inert_ultimate_creation": "wand_cap_ultimate_creation_inert",
 }
 
 RODS = {
@@ -29,6 +31,7 @@ RODS = {
     "bone": "bone",
     "ultimate_astral": "ultimate_astral",
     "ultimate_ichor": "ultimate_ichor",
+    "ultimate_creation": "ultimate_creation",
 }
 
 

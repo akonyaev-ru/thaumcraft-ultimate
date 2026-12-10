@@ -48,6 +48,8 @@ ITEMS = {
     "rare_loot_bag": "lootbagrare",
     "balanced_shard": "shard_balanced",
     "transvector_binder": "transvector_binder",
+    "primal_aura_heart": "primal_aura_heart",
+    "aura_awakener": "aura_awakener",
 }
 
 

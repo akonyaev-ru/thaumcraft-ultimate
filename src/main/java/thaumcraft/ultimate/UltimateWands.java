@@ -22,6 +22,10 @@ public final class UltimateWands {
     public static WandRod ROD_ICHOR;
     public static WandRod STAFF_ICHOR;
 
+    public static WandCap CAP_CREATION;
+    public static WandRod ROD_CREATION;
+    public static WandRod STAFF_CREATION;
+
     private static boolean initialized;
 
     private UltimateWands() {
@@ -102,6 +106,41 @@ public final class UltimateWands {
             true,
             Thaumcraft.id("textures/model/wand_rod_ultimate_ichor.png")
         );
+
+        CAP_CREATION = WandRegistry.registerCap(
+            "ultimate_creation",
+            0.60F,
+            List.of(),
+            0.0F,
+            Thaumcraft.id("ultimate_creation_wand_cap"),
+            24,
+            null,
+            Thaumcraft.id("textures/model/wand_cap_ultimate_creation.png")
+        );
+
+        ROD_CREATION = WandRegistry.registerRod(
+            "ultimate_creation",
+            1800,
+            Thaumcraft.id("ultimate_creation_rod"),
+            40,
+            creationUpdate(),
+            true,
+            false,
+            true,
+            Thaumcraft.id("textures/model/wand_rod_ultimate_creation.png")
+        );
+
+        STAFF_CREATION = WandRegistry.registerRod(
+            "ultimate_creation",
+            3000,
+            Thaumcraft.id("ultimate_creation_staff_core"),
+            64,
+            creationUpdate(),
+            true,
+            true,
+            true,
+            Thaumcraft.id("textures/model/wand_rod_ultimate_creation.png")
+        );
     }
 
     private static RodUpdate astralUpdate() {
@@ -121,6 +160,19 @@ public final class UltimateWands {
         return (stack, player) -> {
             if (player.tickCount % 25 == 0) {
                 rechargeRandomPrimal(stack, player, Wands.getMaxVis(stack) / 4);
+            }
+        };
+    }
+
+    private static RodUpdate creationUpdate() {
+        return (stack, player) -> {
+            if (player.tickCount % 10 == 0) {
+                int max = Wands.getMaxVis(stack);
+                for (Aspect aspect : Aspect.getPrimalAspects()) {
+                    if (Wands.getVis(stack, aspect) < max) {
+                        Wands.addVis(stack, aspect, 100, true);
+                    }
+                }
             }
         };
     }

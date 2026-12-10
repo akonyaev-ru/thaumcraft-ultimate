@@ -317,5 +317,53 @@ public final class UltimateResearch {
             .setParents("ULTIMATE_NODES")
             .setSpecial()
             .registerResearchItem();
+
+        new ResearchItem(
+            "AURA_AVATAR",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 16).add(Aspect.ELDRITCH, 14).add(Aspect.ENERGY, 14).add(Aspect.MAGIC, 14),
+            0, -4, 3,
+            TcStack.of("thaumcraft:aura_awakener")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.AURA_AVATAR.1"),
+                ResearchPage.text("tc.research_page.AURA_AVATAR.2"),
+                ResearchPage.infusion("AuraAwakener")
+            )
+            .setParents("NODE_BREEDING", "NODE_FEEDER")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "CAP_ultimate_creation",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 18).add(Aspect.ORDER, 16).add(Aspect.MAGIC, 16).add(Aspect.ENERGY, 16),
+            -2, -5, 3,
+            TcStack.of("thaumcraft:ultimate_creation_wand_cap")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.CAP_ultimate_creation.1"),
+                ResearchPage.arcane("WandCapUltimateCreationInert"),
+                ResearchPage.infusion("WandCapUltimateCreation")
+            )
+            .setParents("AURA_AVATAR")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "ROD_ultimate_creation",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 20).add(Aspect.LIGHT, 16).add(Aspect.MAGIC, 16).add(Aspect.ENERGY, 16),
+            2, -5, 3,
+            TcStack.of("thaumcraft:ultimate_creation_staff_core")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ROD_ultimate_creation.1"),
+                ResearchPage.infusion("WandRodUltimateCreation"),
+                ResearchPage.arcane("WandRodUltimateCreationStaff")
+            )
+            .setParents("AURA_AVATAR")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

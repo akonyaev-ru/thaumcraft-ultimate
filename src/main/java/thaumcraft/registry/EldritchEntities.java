@@ -24,6 +24,7 @@ public final class EldritchEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<CultistLeader>> CULTIST_LEADER = register("cultist_leader", CultistLeader::new, 0.75F, 2.25F, false);
     public static final DeferredHolder<EntityType<?>, EntityType<TaintacleGiant>> TAINTACLE_GIANT = register("taintacle_giant", TaintacleGiant::new, 1.1F, 6.0F, false);
     public static final DeferredHolder<EntityType<?>, EntityType<CultistPortal>> CULTIST_PORTAL = register("cultist_portal", CultistPortal::new, 1.5F, 3.0F, true);
+    public static final DeferredHolder<EntityType<?>, EntityType<thaumcraft.ultimate.AuraAvatarEntity>> AURA_AVATAR = register("aura_avatar", thaumcraft.ultimate.AuraAvatarEntity::new, 1.8F, 3.0F, true);
 
     private EldritchEntities() {
     }
@@ -47,6 +48,7 @@ public final class EldritchEntities {
         event.put(CULTIST_LEADER.get(), CultistLeader.createAttributes().build());
         event.put(TAINTACLE_GIANT.get(), TaintacleGiant.createAttributes().build());
         event.put(CULTIST_PORTAL.get(), CultistPortal.createAttributes().build());
+        event.put(AURA_AVATAR.get(), thaumcraft.ultimate.AuraAvatarEntity.createAttributes().build());
     }
 
     public static boolean spawnBoss(ServerLevel level, BlockPos pos, BossKind kind) {

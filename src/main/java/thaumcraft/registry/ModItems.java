@@ -258,6 +258,12 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.DeflectFocusItem> FOCUS_DEFLECT = RegistryHelper.registerItem(ITEMS, "focus_deflect", thaumcraft.ultimate.DeflectFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.HealFocusItem> FOCUS_HEAL = RegistryHelper.registerItem(ITEMS, "focus_heal", thaumcraft.ultimate.HealFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.TransvectorBinderItem> TRANSVECTOR_BINDER = RegistryHelper.registerItem(ITEMS, "transvector_binder", thaumcraft.ultimate.TransvectorBinderItem::new, properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> PRIMAL_AURA_HEART = RegistryHelper.registerItem(ITEMS, "primal_aura_heart", Item::new, properties -> properties.rarity(Rarity.EPIC));
+    public static final DeferredItem<thaumcraft.ultimate.AuraAwakenerItem> AURA_AWAKENER = RegistryHelper.registerItem(ITEMS, "aura_awakener", thaumcraft.ultimate.AuraAwakenerItem::new, properties -> properties.stacksTo(16).rarity(Rarity.EPIC));
+    public static final DeferredItem<Item> ULTIMATE_CREATION_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_creation_wand_cap");
+    public static final DeferredItem<Item> INERT_ULTIMATE_CREATION_WAND_CAP = RegistryHelper.registerSimpleItem(ITEMS, "inert_ultimate_creation_wand_cap");
+    public static final DeferredItem<Item> ULTIMATE_CREATION_ROD = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_creation_rod");
+    public static final DeferredItem<Item> ULTIMATE_CREATION_STAFF_CORE = RegistryHelper.registerSimpleItem(ITEMS, "ultimate_creation_staff_core");
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");
