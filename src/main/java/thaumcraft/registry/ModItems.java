@@ -104,9 +104,13 @@ public final class ModItems {
         Registration.armorMaterial(TcMaterials.CULTIST_LEADER_ARMOR);
         Registration.armorMaterial(TcMaterials.ICHOR_ARMOR);
         Registration.armorMaterial(TcMaterials.SHADOW_FORTRESS_ARMOR);
+        Registration.armorMaterial(TcMaterials.SHADOW_FORTRESS_BOOTS_ARMOR);
         Registration.armorMaterial(TcMaterials.RUNIC_GUARDIAN_ARMOR);
+        Registration.armorMaterial(TcMaterials.RUNIC_GUARDIAN_BOOTS_ARMOR);
         Registration.armorMaterial(TcMaterials.CRIMSON_PALADIN_ARMOR);
+        Registration.armorMaterial(TcMaterials.CRIMSON_PALADIN_BOOTS_ARMOR);
         Registration.armorMaterial(TcMaterials.ARCHMAGE_ARMOR);
+        Registration.armorMaterial(TcMaterials.ARCHMAGE_BOOTS_ARMOR);
     }
 
     public static final DeferredItem<Item> ALUMENTUM = RegistryHelper.registerItem(ITEMS, "alumentum", properties -> new AlumentumItem(Registration.fuel(properties, 6400)));
