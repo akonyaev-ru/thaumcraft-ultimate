@@ -198,7 +198,7 @@ public final class ModBlocks {
     public static final DeferredBlock<thaumcraft.ultimate.AuraBeaconBlock> AURA_BEACON = withItem(RegistryHelper.registerBlock(BLOCKS,
         "aura_beacon",
         thaumcraft.ultimate.AuraBeaconBlock::new,
-        properties -> rock(properties, 4.0F, 15.0F).lightLevel(state -> 14)
+        properties -> rock(properties, 4.0F, 15.0F).noOcclusion().lightLevel(state -> 14)
     ));
     public static final DeferredBlock<thaumcraft.ultimate.NodeEssentiaCondenserBlock> NODE_ESSENTIA_CONDENSER = withItem(RegistryHelper.registerBlock(BLOCKS,
         "node_essentia_condenser",
@@ -213,17 +213,17 @@ public final class ModBlocks {
     public static final DeferredBlock<thaumcraft.ultimate.MatrixStabilizerBlock> MATRIX_STABILIZER = withItem(RegistryHelper.registerBlock(BLOCKS,
         "matrix_stabilizer",
         thaumcraft.ultimate.MatrixStabilizerBlock::new,
-        properties -> rock(properties, 4.0F, 15.0F).lightLevel(state -> 10)
+        properties -> rock(properties, 4.0F, 15.0F).noOcclusion().lightLevel(state -> 10)
     ));
     public static final DeferredBlock<thaumcraft.ultimate.SanctuaryObeliskBlock> SANCTUARY_OBELISK = withItem(RegistryHelper.registerBlock(BLOCKS,
         "sanctuary_obelisk",
         thaumcraft.ultimate.SanctuaryObeliskBlock::new,
-        properties -> rock(properties, 5.0F, 30.0F).lightLevel(state -> 12)
+        properties -> rock(properties, 5.0F, 30.0F).noOcclusion().lightLevel(state -> 12)
     ));
     public static final DeferredBlock<thaumcraft.ultimate.HungryNodeDispenserBlock> HUNGRY_NODE_DISPENSER = withItem(RegistryHelper.registerBlock(BLOCKS,
         "hungry_node_dispenser",
         thaumcraft.ultimate.HungryNodeDispenserBlock::new,
-        properties -> rock(properties, 3.5F, 12.0F).lightLevel(state -> 8)
+        properties -> rock(properties, 3.5F, 12.0F).noOcclusion().lightLevel(state -> 8)
     ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(

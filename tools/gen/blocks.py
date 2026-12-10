@@ -56,7 +56,7 @@ def world_blocks(ctx):
     ctx.simple_state("node_breeder")
     ctx.block_item("node_breeder")
     ctx.self_drop("node_breeder")
-    for bname in ("node_transmuter", "node_feeder", "curative_vat", "sauna_stove", "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font", "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer", "sanctuary_obelisk", "hungry_node_dispenser"):
+    for bname in ("node_transmuter", "node_feeder", "curative_vat", "sauna_stove", "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font", "node_essentia_condenser", "node_stabilizer_prism"):
         ctx.block_model(bname, {
             "parent": "minecraft:block/cube_bottom_top",
             "textures": {
@@ -64,6 +64,61 @@ def world_blocks(ctx):
                 "side": ctx.ref(f"{bname}_side", "block"),
                 "bottom": ctx.ref(f"{bname}_bottom", "block"),
             },
+        })
+        ctx.simple_state(bname)
+        ctx.block_item(bname)
+        ctx.self_drop(bname)
+
+    def sculpted_box(frm, to, top="#top", side="#side", bottom="#bottom"):
+        return {
+            "from": frm,
+            "to": to,
+            "faces": {
+                "up": {"texture": top, "uv": [0, 0, 16, 16]},
+                "down": {"texture": bottom, "uv": [0, 0, 16, 16]},
+                "north": {"texture": side, "uv": [0, 0, 16, 16]},
+                "south": {"texture": side, "uv": [0, 0, 16, 16]},
+                "west": {"texture": side, "uv": [0, 0, 16, 16]},
+                "east": {"texture": side, "uv": [0, 0, 16, 16]},
+            },
+        }
+
+    SCULPTED_TOTEMS = {
+        "sanctuary_obelisk": [
+            sculpted_box([1, 0, 1], [15, 3, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([3, 3, 3], [13, 5, 13], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([4, 5, 4], [12, 13, 12], top="#top", side="#side", bottom="#bottom"),
+            sculpted_box([3, 12, 3], [13, 14, 13], top="#top", side="#bottom", bottom="#bottom"),
+            sculpted_box([5.5, 14, 5.5], [10.5, 16, 10.5], top="#top", side="#top", bottom="#top"),
+        ],
+        "matrix_stabilizer": [
+            sculpted_box([1, 0, 1], [15, 3, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([3, 3, 3], [13, 11, 13], top="#top", side="#side", bottom="#bottom"),
+            sculpted_box([1, 11, 1], [15, 14, 15], top="#top", side="#side", bottom="#bottom"),
+            sculpted_box([5, 14, 5], [11, 16, 11], top="#top", side="#top", bottom="#top"),
+        ],
+        "aura_beacon": [
+            sculpted_box([1, 0, 1], [15, 3, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([3, 3, 3], [13, 10, 13], top="#top", side="#side", bottom="#bottom"),
+            sculpted_box([2, 10, 2], [14, 12, 14], top="#top", side="#bottom", bottom="#bottom"),
+            sculpted_box([5, 12.5, 5], [11, 16, 11], top="#top", side="#top", bottom="#top"),
+        ],
+        "hungry_node_dispenser": [
+            sculpted_box([2, 0, 2], [14, 4, 14], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([1, 4, 1], [15, 12, 15], top="#top", side="#side", bottom="#bottom"),
+            sculpted_box([3, 12, 3], [13, 16, 13], top="#top", side="#side", bottom="#bottom"),
+        ],
+    }
+    for bname, elements in SCULPTED_TOTEMS.items():
+        ctx.block_model(bname, {
+            "parent": "minecraft:block/block",
+            "textures": {
+                "particle": ctx.ref(f"{bname}_side", "block"),
+                "top": ctx.ref(f"{bname}_top", "block"),
+                "side": ctx.ref(f"{bname}_side", "block"),
+                "bottom": ctx.ref(f"{bname}_bottom", "block"),
+            },
+            "elements": elements,
         })
         ctx.simple_state(bname)
         ctx.block_item(bname)
