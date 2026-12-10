@@ -235,6 +235,16 @@ public final class ModBlocks {
         thaumcraft.ultimate.IchorBellowsBlock::new,
         properties -> rock(properties, 4.0F, 20.0F).noOcclusion().lightLevel(state -> 9)
     ));
+    public static final DeferredBlock<thaumcraft.ultimate.AstralWaystoneBlock> ASTRAL_WAYSTONE = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "astral_waystone",
+        thaumcraft.ultimate.AstralWaystoneBlock::new,
+        properties -> rock(properties, 5.0F, 30.0F).noOcclusion().lightLevel(state -> 13)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.ArcaneLiftPadBlock> ARCANE_LIFT_PAD = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "arcane_lift_pad",
+        thaumcraft.ultimate.ArcaneLiftPadBlock::new,
+        properties -> rock(properties, 3.0F, 12.0F).noOcclusion().lightLevel(state -> 10)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

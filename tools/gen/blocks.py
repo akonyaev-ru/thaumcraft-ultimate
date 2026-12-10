@@ -123,6 +123,30 @@ def world_blocks(ctx):
             sculpted_box([2.5, 11.5, 2.5], [13.5, 13, 13.5], top="#top", side="#bottom", bottom="#bottom"),
             sculpted_box([5.2, 13.2, 5.2], [10.8, 16, 10.8], top="#top", side="#top", bottom="#top"),
         ],
+        "astral_waystone": [
+            # Wide stepped astral plinth
+            sculpted_box([1, 0, 1], [15, 2.5, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([2.2, 2.5, 3.5], [13.8, 3.8, 12.5], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Twin sculpted archway pillars
+            sculpted_box([2, 3.8, 5.5], [4.8, 13.5, 10.5], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([11.2, 3.8, 5.5], [14, 13.5, 10.5], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Glowing portal energy curtain suspended inside the arch
+            sculpted_box([4.8, 3.8, 6.8], [11.2, 13.2, 9.2], top="#side", side="#side", bottom="#side"),
+            # Ornate archway lintel & radiant keystone
+            sculpted_box([1.5, 13.5, 5], [14.5, 15.2, 11], top="#bottom", side="#bottom", bottom="#bottom"),
+            sculpted_box([6, 14.8, 6], [10, 16, 10], top="#top", side="#top", bottom="#top"),
+        ],
+        "arcane_lift_pad": [
+            # Low-profile arcane stone platform
+            sculpted_box([1, 0, 1], [15, 2.4, 15], top="#bottom", side="#bottom", bottom="#bottom"),
+            # Glowing recessed levitation crystal pad
+            sculpted_box([3.2, 2.4, 3.2], [12.8, 3.5, 12.8], top="#top", side="#top", bottom="#bottom"),
+            # 4 corner levitation gold anchor posts
+            sculpted_box([1.2, 2.4, 1.2], [3.6, 4.0, 3.6], top="#side", side="#side", bottom="#bottom"),
+            sculpted_box([12.4, 2.4, 1.2], [14.8, 4.0, 3.6], top="#side", side="#side", bottom="#bottom"),
+            sculpted_box([1.2, 2.4, 12.4], [3.6, 4.0, 14.8], top="#side", side="#side", bottom="#bottom"),
+            sculpted_box([12.4, 2.4, 12.4], [14.8, 4.0, 14.8], top="#side", side="#side", bottom="#bottom"),
+        ],
     }
     for bname, elements in SCULPTED_TOTEMS.items():
         ctx.block_model(bname, {
@@ -198,6 +222,7 @@ def world_blocks(ctx):
         "inventarium_core", "alchemical_boiler", "thirsty_tank", "mending_font",
         "aura_beacon", "node_essentia_condenser", "node_stabilizer_prism", "matrix_stabilizer",
         "sanctuary_obelisk", "hungry_node_dispenser", "essentia_crystallarium", "ichor_bellows",
+        "astral_waystone", "arcane_lift_pad",
     )
     ctx.block_tags["minecraft:needs_iron_tool"].update({f"{NS}:cinnabar_ore", f"{NS}:amber_ore"})
     ctx.tag_both("c:ores", "cinnabar_ore", "amber_ore")

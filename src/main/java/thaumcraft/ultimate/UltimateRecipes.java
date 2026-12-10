@@ -1951,5 +1951,55 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:salis_mundus")
             )
         ));
+
+        // === Astral Travel & Portals (Stage 3) ===
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateAstralWaystone",
+            "ASTRAL_TRAVEL",
+            TcStack.of("thaumcraft:astral_waystone", 2),
+            5,
+            new AspectList().add(Aspect.TRAVEL, 64).add(Aspect.ELDRITCH, 48).add(Aspect.MAGIC, 40).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:arcane_stone"),
+            List.of(
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:amethyst_block"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimatePortalGrimoire",
+            "ASTRAL_TRAVEL",
+            TcStack.of("thaumcraft:portal_grimoire"),
+            6,
+            new AspectList().add(Aspect.TRAVEL, 64).add(Aspect.MIND, 48).add(Aspect.ELDRITCH, 40).add(Aspect.AURA, 32),
+            TcIngredient.item("minecraft:book"),
+            List.of(
+                TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("minecraft:ender_eye")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateArcaneLiftPad",
+            "ASTRAL_TRAVEL",
+            TcStack.of("thaumcraft:arcane_lift_pad", 4),
+            3,
+            new AspectList().add(Aspect.FLIGHT, 32).add(Aspect.MOTION, 32).add(Aspect.AIR, 24).add(Aspect.ORDER, 24),
+            TcIngredient.item("thaumcraft:arcane_stone"),
+            List.of(
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
     }
 }

@@ -104,6 +104,12 @@ public final class UltimateKeys {
         ByteBufCodecs.VAR_INT
     );
 
+    public static final StackKey<Integer> GRIMOIRE_INDEX = StackKey.register(
+        "ult_grimoire_index",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
     private UltimateKeys() {
     }
 

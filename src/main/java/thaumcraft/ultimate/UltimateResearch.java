@@ -744,5 +744,23 @@ public final class UltimateResearch {
             .setParents("ESSENTIA_VAULT")
             .setSpecial()
             .registerResearchItem();
+
+        // === Astral Travel & Portals (Stage 3) ===
+        new ResearchItem(
+            "ASTRAL_TRAVEL",
+            CATEGORY,
+            new AspectList().add(Aspect.TRAVEL, 16).add(Aspect.FLIGHT, 14).add(Aspect.ELDRITCH, 14).add(Aspect.ORDER, 12),
+            8, -9, 3,
+            TcStack.of("thaumcraft:astral_waystone")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ASTRAL_TRAVEL.1"),
+                ResearchPage.infusion("UltimateAstralWaystone"),
+                ResearchPage.infusion("UltimatePortalGrimoire"),
+                ResearchPage.infusion("UltimateArcaneLiftPad")
+            )
+            .setParents("ULTIMATE_FOCI")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

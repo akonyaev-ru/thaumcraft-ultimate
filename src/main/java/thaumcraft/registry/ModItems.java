@@ -311,6 +311,8 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.ChronoDomeFocusItem> FOCUS_CHRONO_DOME = RegistryHelper.registerItem(ITEMS, "focus_chrono_dome", thaumcraft.ultimate.ChronoDomeFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.RiftBlinkFocusItem> FOCUS_RIFT_BLINK = RegistryHelper.registerItem(ITEMS, "focus_rift_blink", thaumcraft.ultimate.RiftBlinkFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.ArchitectFocusItem> FOCUS_ARCHITECT = RegistryHelper.registerItem(ITEMS, "focus_architect", thaumcraft.ultimate.ArchitectFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    // === Astral Travel & Portals (Stage 3) ===
+    public static final DeferredItem<thaumcraft.ultimate.PortalGrimoireItem> PORTAL_GRIMOIRE = RegistryHelper.registerItem(ITEMS, "portal_grimoire", thaumcraft.ultimate.PortalGrimoireItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

@@ -164,5 +164,10 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:focus_chrono_dome", tags().add(Aspect.ORDER, 28).add(Aspect.MOTION, 24).add(Aspect.MAGIC, 20));
         register("thaumcraft:focus_rift_blink", tags().add(Aspect.TRAVEL, 28).add(Aspect.ELDRITCH, 24).add(Aspect.VOID, 20));
         register("thaumcraft:focus_architect", tags().add(Aspect.EXCHANGE, 28).add(Aspect.CRAFT, 24).add(Aspect.EARTH, 20));
+
+        // === Astral Travel & Portals (Stage 3) ===
+        register("thaumcraft:astral_waystone", tags().add(Aspect.TRAVEL, 32).add(Aspect.ELDRITCH, 24).add(Aspect.ORDER, 24).add(Aspect.MAGIC, 20));
+        register("thaumcraft:portal_grimoire", tags().add(Aspect.TRAVEL, 28).add(Aspect.MIND, 24).add(Aspect.ELDRITCH, 20).add(Aspect.AURA, 16));
+        register("thaumcraft:arcane_lift_pad", tags().add(Aspect.FLIGHT, 20).add(Aspect.MOTION, 20).add(Aspect.AIR, 16).add(Aspect.ORDER, 12));
     }
 }

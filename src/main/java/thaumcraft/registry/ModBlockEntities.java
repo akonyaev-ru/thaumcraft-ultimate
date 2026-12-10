@@ -164,6 +164,10 @@ public final class ModBlockEntities {
         "ichor_bellows",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.IchorBellowsBlockEntity::new, ModBlocks.ICHOR_BELLOWS.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.AstralWaystoneBlockEntity>> ASTRAL_WAYSTONE = BLOCK_ENTITIES.register(
+        "astral_waystone",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.AstralWaystoneBlockEntity::new, ModBlocks.ASTRAL_WAYSTONE.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

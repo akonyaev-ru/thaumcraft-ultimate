@@ -78,6 +78,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:arcane_lift_pad",
+      "required": false
+    },
+    {
       "id": "thaumcraft:arcane_pedestal",
       "required": false
     },
@@ -99,6 +103,10 @@
     },
     {
       "id": "thaumcraft:arcane_stone_stairs",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:astral_waystone",
       "required": false
     },
     {
