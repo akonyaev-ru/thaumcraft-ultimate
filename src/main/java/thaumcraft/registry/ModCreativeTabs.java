@@ -75,6 +75,15 @@ public final class ModCreativeTabs {
         output.accept(filled(WandRegistry.CAP_GOLD, WandRegistry.ROD_GREATWOOD, false));
         output.accept(filled(WandRegistry.CAP_THAUMIUM, WandRegistry.ROD_SILVERWOOD, false));
         output.accept(filled(WandRegistry.CAP_THAUMIUM, WandRegistry.ROD_SILVERWOOD, true));
+        if (thaumcraft.ultimate.UltimateWands.CAP_ASTRAL != null && thaumcraft.ultimate.UltimateWands.ROD_ASTRAL != null) {
+            output.accept(filled(thaumcraft.ultimate.UltimateWands.CAP_ASTRAL, thaumcraft.ultimate.UltimateWands.ROD_ASTRAL, false));
+        }
+        if (thaumcraft.ultimate.UltimateWands.CAP_ICHOR != null && thaumcraft.ultimate.UltimateWands.ROD_ICHOR != null) {
+            output.accept(filled(thaumcraft.ultimate.UltimateWands.CAP_ICHOR, thaumcraft.ultimate.UltimateWands.ROD_ICHOR, false));
+        }
+        if (thaumcraft.ultimate.UltimateWands.CAP_CREATION != null && thaumcraft.ultimate.UltimateWands.ROD_CREATION != null) {
+            output.accept(filled(thaumcraft.ultimate.UltimateWands.CAP_CREATION, thaumcraft.ultimate.UltimateWands.ROD_CREATION, false));
+        }
     }
 
     private static ItemStack filled(WandCap cap, WandRod rod, boolean sceptre) {

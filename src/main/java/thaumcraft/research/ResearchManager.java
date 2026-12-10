@@ -80,6 +80,7 @@ public final class ResearchManager {
         Knowledge.sync(player);
         if (notify) {
             ModNetwork.sendToPlayer(player, new ResearchCompletePayload(key));
+            ResearchStageRegistry.unlockEligible(player);
         }
         return true;
     }

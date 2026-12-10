@@ -111,19 +111,26 @@ public class CurativeVatBlockEntity extends TcBlockEntity {
         player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         player.removeEffect(MobEffects.CONFUSION);
 
-        List<String> active = new ArrayList<>();
-        if (data.getBoolean(HorizonsEvents.KEY_QUICKSILVER)) active.add("Quicksilver");
-        if (data.getBoolean(HorizonsEvents.KEY_DIAMOND)) active.add("Diamond");
-        if (data.getBoolean(HorizonsEvents.KEY_CHAMELEON)) active.add("Chameleon");
-        if (data.getBoolean(HorizonsEvents.KEY_ENDER)) active.add("Ender");
+        List<Component> active = new ArrayList<>();
+        if (data.getBoolean(HorizonsEvents.KEY_QUICKSILVER)) active.add(Component.translatable("item.thaumcraft.quicksilver_limbs"));
+        if (data.getBoolean(HorizonsEvents.KEY_DIAMOND)) active.add(Component.translatable("item.thaumcraft.diamond_skin"));
+        if (data.getBoolean(HorizonsEvents.KEY_CHAMELEON)) active.add(Component.translatable("item.thaumcraft.chameleon_skin"));
+        if (data.getBoolean(HorizonsEvents.KEY_ENDER)) active.add(Component.translatable("item.thaumcraft.ender_heart"));
 
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 14, 0.5, 0.5, 0.5, 0.04);
         level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.9F, 1.2F);
         if (active.isEmpty()) {
             player.displayClientMessage(Component.translatable("tc.curative_vat.healed").withStyle(ChatFormatting.GREEN), true);
         } else {
+            net.minecraft.network.chat.MutableComponent joined = Component.empty();
+            for (int i = 0; i < active.size(); i++) {
+                if (i > 0) {
+                    joined.append(", ");
+                }
+                joined.append(active.get(i));
+            }
             player.displayClientMessage(
-                Component.translatable("tc.curative_vat.healed_status", String.join(", ", active)).withStyle(ChatFormatting.GREEN),
+                Component.translatable("tc.curative_vat.healed_status", joined).withStyle(ChatFormatting.GREEN),
                 true
             );
         }

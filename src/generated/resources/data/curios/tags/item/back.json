@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumcraft:cloak_raven",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cloak_storage",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:cloak_wolf",
+      "required": false
+    }
+  ]
+}

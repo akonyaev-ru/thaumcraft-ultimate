@@ -1,0 +1,12 @@
+{
+  "curios.identifier.back": "Спина",
+  "curios.identifier.belt": "Пояс",
+  "curios.identifier.necklace": "Амулет",
+  "curios.identifier.ring": "Кольцо",
+  "curios.name": "Украшения",
+  "curios.networking.failed": "Ошибка синхронизации украшений",
+  "curios.tooltip.inactive": "Неактивный слот",
+  "gui.curios.page": "Страница %d / %d",
+  "gui.curios.toggle.cosmetics": "Показать/скрыть косметику",
+  "key.curios.category": "Украшения"
+}

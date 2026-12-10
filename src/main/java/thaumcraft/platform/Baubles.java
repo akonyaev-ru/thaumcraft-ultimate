@@ -82,4 +82,14 @@ public final class Baubles {
     public static boolean isEquipped(Player player, Item item) {
         return !find(player, stack -> stack.is(item)).isEmpty();
     }
+
+    public static boolean hasAnyCurio(Player player, Predicate<ItemStack> predicate) {
+        return CuriosApi.getCuriosInventory(player)
+            .map(inventory -> inventory.findFirstCurio(predicate).isPresent())
+            .orElse(false);
+    }
+
+    public static boolean hasAnyEquipped(Player player, Item item) {
+        return hasAnyCurio(player, stack -> stack.is(item));
+    }
 }

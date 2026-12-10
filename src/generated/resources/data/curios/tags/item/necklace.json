@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "thaumcraft:flyte_charm",
+      "required": false
+    },
+    {
       "id": "thaumcraft:mundane_amulet",
       "required": false
     },

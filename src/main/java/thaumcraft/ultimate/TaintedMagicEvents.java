@@ -12,6 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import thaumcraft.Thaumcraft;
+import thaumcraft.platform.Baubles;
 import thaumcraft.registry.ModItems;
 
 @EventBusSubscriber(modid = Thaumcraft.MODID)
@@ -27,6 +28,9 @@ public final class TaintedMagicEvents {
     }
 
     public static boolean hasFlyteCharm(Player player) {
+        if (Baubles.hasAnyEquipped(player, ModItems.FLYTE_CHARM.get())) {
+            return true;
+        }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             if (player.getInventory().getItem(i).is(ModItems.FLYTE_CHARM.get())) {
                 return true;

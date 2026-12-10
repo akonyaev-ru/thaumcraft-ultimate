@@ -14,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import thaumcraft.Thaumcraft;
+import thaumcraft.platform.Baubles;
 import thaumcraft.registry.ModItems;
 
 @EventBusSubscriber(modid = Thaumcraft.MODID)
@@ -27,10 +28,10 @@ public final class WitchingGadgetsEvents {
         if (player.level().isClientSide()) {
             return;
         }
-        boolean hasRaven = false;
-        boolean hasLuck = false;
-        boolean hasHaste = false;
-        boolean hasMagnet = false;
+        boolean hasRaven = Baubles.hasAnyEquipped(player, ModItems.CLOAK_RAVEN.get());
+        boolean hasLuck = Baubles.hasAnyEquipped(player, ModItems.WG_RING_LUCK.get());
+        boolean hasHaste = Baubles.hasAnyEquipped(player, ModItems.WG_VAMBRACE_HASTE.get());
+        boolean hasMagnet = Baubles.hasAnyCurio(player, s -> s.is(ModItems.WG_HUNGRY_BAG.get()) && HungryBagItem.isMagnetActive(s));
 
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack s = player.getInventory().getItem(i);
@@ -87,14 +88,20 @@ public final class WitchingGadgetsEvents {
         if (event.getAmount() <= 0.5F) {
             return;
         }
-        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            if (player.getInventory().getItem(i).is(ModItems.CLOAK_WOLF.get())) {
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 120, 1, true, false));
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 1, true, false));
-                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0, true, false));
-                player.level().playSound(null, player.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.PLAYERS, 0.55F, 0.9F);
-                return;
+        boolean hasWolf = Baubles.hasAnyEquipped(player, ModItems.CLOAK_WOLF.get());
+        if (!hasWolf) {
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                if (player.getInventory().getItem(i).is(ModItems.CLOAK_WOLF.get())) {
+                    hasWolf = true;
+                    break;
+                }
             }
+        }
+        if (hasWolf) {
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 120, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0, true, false));
+            player.level().playSound(null, player.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.PLAYERS, 0.55F, 0.9F);
         }
     }
 }

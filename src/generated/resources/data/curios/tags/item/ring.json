@@ -44,6 +44,10 @@
     {
       "id": "thaumcraft:runic_shielding_ring",
       "required": false
+    },
+    {
+      "id": "thaumcraft:wg_ring_luck",
+      "required": false
     }
   ]
 }

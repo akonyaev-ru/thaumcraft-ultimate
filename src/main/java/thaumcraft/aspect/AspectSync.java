@@ -44,6 +44,7 @@ public final class AspectSync {
         ModernAspects modern = new ModernAspects(registry);
         modern.registerBase();
         new ConfigAspects(registry).registerAll();
+        new thaumcraft.ultimate.UltimateAspects(registry).registerAll();
         REGISTRARS.forEach(registrar -> registrar.accept(registry));
         modern.registerDerived();
         int items = registry.buildAll().size();

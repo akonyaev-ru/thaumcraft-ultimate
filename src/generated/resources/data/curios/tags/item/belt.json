@@ -20,6 +20,14 @@
     {
       "id": "thaumcraft:thaumostatic_girdle",
       "required": false
+    },
+    {
+      "id": "thaumcraft:wg_hungry_bag",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:wg_vambrace_haste",
+      "required": false
     }
   ]
 }

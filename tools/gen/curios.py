@@ -1,13 +1,17 @@
 from .common import NS
 
 SLOTS = {
-    "necklace": ["mundane_amulet", "runic_shielding_amulet", "emergency_shielding_amulet", "vis_stone", "vis_amulet"],
+    "necklace": ["mundane_amulet", "runic_shielding_amulet", "emergency_shielding_amulet", "vis_stone", "vis_amulet", "flyte_charm"],
     "ring": [
         "mundane_ring", "protection_ring", "runic_shielding_ring", "charged_shielding_ring", "revitalizing_shielding_ring",
         "apprentice_ring_air", "apprentice_ring_earth", "apprentice_ring_fire", "apprentice_ring_water",
-        "apprentice_ring_order", "apprentice_ring_entropy",
+        "apprentice_ring_order", "apprentice_ring_entropy", "wg_ring_luck",
     ],
-    "belt": ["mundane_belt", "runic_shielding_girdle", "kinetic_shielding_girdle", "thaumostatic_girdle", "focus_pouch"],
+    "belt": [
+        "mundane_belt", "runic_shielding_girdle", "kinetic_shielding_girdle", "thaumostatic_girdle",
+        "focus_pouch", "wg_vambrace_haste", "wg_hungry_bag",
+    ],
+    "back": ["cloak_raven", "cloak_wolf", "cloak_storage"],
 }
 EXTRA_RING_SLOTS = 1
 
