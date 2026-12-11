@@ -1,0 +1,49 @@
+{
+  "comment": "Thaumcraft Ultimate: balanced EMC values for basic raw/harvestable resources of companion TC4 addons (Forbidden Magic, Thaumic Bases, Thaumic Exploration, Thaumic Additions). Missing optional addons are skipped cleanly by ProjectE.",
+  "values": {
+    "before": [
+      { "type": "projecte:item", "id": "forbiddenmagic:wrath_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:envy_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:taint_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:pride_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:lust_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:sloth_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:greed_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:gluttony_shard", "emc_value": 512 },
+      { "type": "projecte:item", "id": "forbiddenmagic:taint_log", "emc_value": 64 },
+      { "type": "projecte:item", "id": "forbiddenmagic:taint_sapling", "emc_value": 64 },
+      { "type": "projecte:item", "id": "forbiddenmagic:taint_leaves", "emc_value": 1 },
+      { "type": "projecte:item", "id": "forbiddenmagic:taint_fruit", "emc_value": 64 },
+      { "type": "projecte:item", "id": "forbiddenmagic:taint_stone_smooth", "emc_value": 16 },
+      { "type": "projecte:item", "id": "forbiddenmagic:umbral_rose", "emc_value": 64 },
+      { "type": "projecte:item", "id": "forbiddenmagic:umbral_rose_bush", "emc_value": 128 },
+
+      { "type": "projecte:item", "id": "thaumicbases:ender_log", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:ender_sapling", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:ender_leaves", "emc_value": 1 },
+      { "type": "projecte:item", "id": "thaumicbases:nether_log", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:nether_sapling", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:nether_leaves", "emc_value": 1 },
+      { "type": "projecte:item", "id": "thaumicbases:peaceful_log", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:peaceful_sapling", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:peaceful_leaves", "emc_value": 1 },
+      { "type": "projecte:item", "id": "thaumicbases:golden_oak_sapling", "emc_value": 128 },
+      { "type": "projecte:item", "id": "thaumicbases:golden_oak_leaves", "emc_value": 1 },
+      { "type": "projecte:item", "id": "thaumicbases:aurelia_petal", "emc_value": 128 },
+      { "type": "projecte:item", "id": "thaumicbases:ashroom", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:flaxium", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:briar", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicbases:rainbow_cactus", "emc_value": 128 },
+      { "type": "projecte:item", "id": "thaumicbases:tobacco_leaves", "emc_value": 32 },
+      { "type": "projecte:item", "id": "thaumicbases:tobacco_seeds", "emc_value": 32 },
+
+      { "type": "projecte:item", "id": "thaumicexploration:taint_berry", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicexploration:pure_zombie_brain", "emc_value": 512 },
+
+      { "type": "projecte:item", "id": "thaumicadditions:depleted_shard", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicadditions:tainted_roots", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumicadditions:arcane_stone", "emc_value": 32 },
+      { "type": "projecte:item", "id": "thaumicadditions:eldritch_stone", "emc_value": 32 }
+    ]
+  }
+}

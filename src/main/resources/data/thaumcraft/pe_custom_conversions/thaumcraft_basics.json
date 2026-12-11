@@ -1,0 +1,48 @@
+{
+  "comment": "Thaumcraft Ultimate: balanced EMC values for basic raw/harvestable Thaumcraft resources (Golden Middle preset). Crucible/Infusion endgame metals, ichor, primordial relics, armor, wands, and golems intentionally remain without EMC.",
+  "values": {
+    "before": [
+      { "type": "projecte:item", "id": "thaumcraft:air_shard", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:fire_shard", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:water_shard", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:earth_shard", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:order_shard", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:entropy_shard", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:balanced_shard", "emc_value": 768 },
+      { "type": "projecte:item", "id": "thaumcraft:salis_mundus", "emc_value": 768 },
+
+      { "type": "projecte:item", "id": "thaumcraft:air_infused_stone", "emc_value": 512 },
+      { "type": "projecte:item", "id": "thaumcraft:fire_infused_stone", "emc_value": 512 },
+      { "type": "projecte:item", "id": "thaumcraft:water_infused_stone", "emc_value": 512 },
+      { "type": "projecte:item", "id": "thaumcraft:earth_infused_stone", "emc_value": 512 },
+      { "type": "projecte:item", "id": "thaumcraft:order_infused_stone", "emc_value": 512 },
+      { "type": "projecte:item", "id": "thaumcraft:entropy_infused_stone", "emc_value": 512 },
+
+      { "type": "projecte:item", "id": "thaumcraft:amber", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:amber_ore", "emc_value": 512 },
+      { "type": "projecte:item", "id": "thaumcraft:quicksilver", "emc_value": 576 },
+      { "type": "projecte:item", "id": "thaumcraft:cinnabar_ore", "emc_value": 576 },
+
+      { "type": "projecte:item", "id": "thaumcraft:cinderpearl", "emc_value": 768 },
+      { "type": "projecte:item", "id": "thaumcraft:shimmerleaf", "emc_value": 576 },
+      { "type": "projecte:item", "id": "thaumcraft:vishroom", "emc_value": 128 },
+      { "type": "projecte:item", "id": "thaumcraft:mana_bean", "emc_value": 128 },
+
+      { "type": "projecte:item", "id": "thaumcraft:zombie_brain", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:tainted_goo", "emc_value": 128 },
+      { "type": "projecte:item", "id": "thaumcraft:taint_tendril", "emc_value": 256 },
+      { "type": "projecte:item", "id": "thaumcraft:tainted_soil", "emc_value": 16 },
+      { "type": "projecte:item", "id": "thaumcraft:crusted_taint", "emc_value": 32 },
+
+      { "type": "projecte:item", "id": "thaumcraft:magic_tallow", "emc_value": 64 },
+      { "type": "projecte:item", "id": "thaumcraft:enchanted_fabric", "emc_value": 192 },
+      { "type": "projecte:item", "id": "thaumcraft:arcane_stone", "emc_value": 32 },
+      { "type": "projecte:item", "id": "thaumcraft:nitor", "emc_value": 512 },
+      { "type": "projecte:item", "id": "thaumcraft:alumentum", "emc_value": 384 },
+      { "type": "projecte:item", "id": "thaumcraft:warded_glass", "emc_value": 64 }
+    ],
+    "after": [
+      { "type": "projecte:item", "id": "thaumcraft:silverwood_knot", "emc_value": "free" }
+    ]
+  }
+}
