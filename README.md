@@ -210,7 +210,7 @@
 <details>
 <summary><b>Технические детали сборки и благодарности</b></summary>
 
-- **Состав сборки (25 модов):** `Thaumcraft Ultimate`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender`, `Forbidden Magic`, `Gadomancy`, `Thaumic Additions`, `Thaumic Bases`, `Thaumic Exploration`, `TC Inventory Scan`, `TC4 Reforged Tweaks`; **QoL и оптимизация:** `JourneyMap`, `Jade`, `Neat`, `Polymorph`, `Mouse Tweaks`, `Client Sort`, `Enchantment Descriptions` (`Bookshelf`, `Prickle`), `AppleSkin`, `FallingTree`, `Sodium`, `Lithium`, `FerriteCore`.
+- **Состав сборки (27 модов):** `Thaumcraft Ultimate`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender`, `Forbidden Magic`, `Gadomancy`, `Thaumic Additions`, `Thaumic Bases`, `Thaumic Exploration`, `TC Inventory Scan`, `TC4 Reforged Tweaks`; **QoL, геймпад и оптимизация:** `JourneyMap`, `Jade`, `Neat`, `Polymorph`, `Mouse Tweaks`, `Client Sort`, `Enchantment Descriptions` (`Bookshelf`, `Prickle`), `AppleSkin`, `FallingTree`, `Controlify` (`YACL`), `Sodium`, `Lithium`, `FerriteCore`.
 - **Совместимость:** в `neoforge.mods.toml` сохранён идентификатор `version="1.1.3"` для полной совместимости с внешними аддонами 1.21.1; покрытие русской локализации — 100% (`0` пропущенных ключей).
 - **Права:** сборка создана исключительно для личного использования. Оригинальный Thaumcraft и его художественное наследие принадлежат **Azanor**.
 
