@@ -414,7 +414,7 @@
   "item.Wand.copper.cap": "Обёрнутый медью",
   "item.Wand.gold.cap": "Окаймленный золотом",
   "item.Wand.greatwood.rod": "великодревесный",
-  "item.Wand.ice.rod": "костяной",
+  "item.Wand.ice.rod": "ледяной",
   "item.Wand.iron.cap": "Обитый железом",
   "item.Wand.obsidian.rod": "обсидиановый",
   "item.Wand.primal.rod": "сингулярный",
@@ -2253,5 +2253,14 @@
   "gui.thaumcraft.golem.use.sneaking": "Присев",
   "gui.thaumcraft.golem.filter.oredict": "По тегам руд",
   "gui.thaumcraft.golem.filter.ignore_damage": "Без учёта прочности",
-  "gui.thaumcraft.golem.filter.ignore_nbt": "Без учёта NBT"
+  "gui.thaumcraft.golem.filter.ignore_nbt": "Без учёта NBT",
+  "item.Wand.ultimate_creation.cap": "Окаймлённый Творением",
+  "item.Wand.ultimate_creation.rod": "созидательный",
+  "item.Wand.manasteel.cap": "Обитый манасталью",
+  "item.Wand.elementium.cap": "Обитый элементием",
+  "item.Wand.terrasteel.cap": "Обитый террасталью",
+  "item.Wand.vinteum.cap": "Обитый винтеумом",
+  "item.Wand.witchwood.rod": "ведьмодревесный",
+  "item.Wand.witchwood_staff.rod": "ведьмодревесный",
+  "item.Wand.equivalent.rod": "§kАлхимический§r"
 }

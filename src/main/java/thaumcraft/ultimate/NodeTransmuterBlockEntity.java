@@ -133,7 +133,7 @@ public class NodeTransmuterBlockEntity extends TcBlockEntity {
             sync();
             sendEffect(level, node.getBlockPos());
             Component modLabel = next == null
-                ? Component.translatable("nodetype.NORMAL")
+                ? Component.translatable("nodetype.NORMAL.name")
                 : Component.translatable(next.getTranslationKey());
             player.displayClientMessage(Component.translatable("tc.node_transmuter.upgraded", modLabel).withStyle(ChatFormatting.GOLD), true);
             return true;

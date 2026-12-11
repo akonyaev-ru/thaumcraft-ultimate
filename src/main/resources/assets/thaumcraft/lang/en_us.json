@@ -2251,5 +2251,13 @@
   "gui.thaumcraft.golem.use.sneaking": "Sneaking",
   "gui.thaumcraft.golem.filter.oredict": "Use Ore dictionary",
   "gui.thaumcraft.golem.filter.ignore_damage": "Ignore item damage",
-  "gui.thaumcraft.golem.filter.ignore_nbt": "Ignore NBT values"
+  "gui.thaumcraft.golem.filter.ignore_nbt": "Ignore NBT values",
+  "item.Wand.ultimate_creation.cap": "Creation Capped",
+  "item.Wand.ultimate_creation.rod": "Creation",
+  "item.Wand.manasteel.cap": "Manasteel Capped",
+  "item.Wand.elementium.cap": "Elementium Capped",
+  "item.Wand.terrasteel.cap": "Terrasteel Capped",
+  "item.Wand.vinteum.cap": "Vinteum Capped",
+  "item.Wand.witchwood.rod": "Witchwood",
+  "item.Wand.witchwood_staff.rod": "Witchwood"
 }
