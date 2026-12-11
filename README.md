@@ -210,7 +210,7 @@
 <details>
 <summary><b>Технические детали сборки и благодарности</b></summary>
 
-- **Состав сборки (11 модов):** `Thaumcraft Ultimate`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender`, `Forbidden Magic`, `Gadomancy`, `Thaumic Additions`, `Thaumic Bases`, `Thaumic Exploration`, `TC Inventory Scan`, `TC4 Reforged Tweaks`.
+- **Состав сборки (14 модов):** `Thaumcraft Ultimate`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender`, `JourneyMap 6.0.11`, `Jade 15.10.6`, `Neat`, `Forbidden Magic`, `Gadomancy`, `Thaumic Additions`, `Thaumic Bases`, `Thaumic Exploration`, `TC Inventory Scan`, `TC4 Reforged Tweaks`.
 - **Совместимость:** в `neoforge.mods.toml` сохранён идентификатор `version="1.1.3"` для полной совместимости с внешними аддонами 1.21.1; покрытие русской локализации — 100% (`0` пропущенных ключей).
 - **Права:** сборка создана исключительно для личного использования. Оригинальный Thaumcraft и его художественное наследие принадлежат **Azanor**.
 
