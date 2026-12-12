@@ -431,6 +431,88 @@ public final class UltimateRecipes {
             )
         ));
 
+        // === Crimson Ultimate Ichor Arsenal (Fusion: Awakened Ichor Tools + ProjectE Red Matter Tools) ===
+        String rmSword = hasProjectE ? "projecte:rm_sword" : "thaumcraft:crimson_blade";
+        String rmPick = hasProjectE ? "projecte:rm_pick" : "thaumcraft:primal_crusher";
+        String rmAxe = hasProjectE ? "projecte:rm_axe" : "thaumcraft:elemental_axe";
+        String rmShovel = hasProjectE ? "projecte:rm_shovel" : "thaumcraft:elemental_shovel";
+
+        TcRecipes.register(new InfusionRecipe(
+            "CrimsonIchorSword",
+            "ULTIMATE_ICHOR_TOOLS",
+            TcStack.of("thaumcraft:crimson_ichor_sword"),
+            10,
+            new AspectList().add(Aspect.WEAPON, 64).add(Aspect.MAGIC, 64).add(Aspect.FIRE, 48).add(Aspect.AURA, 48).add(Aspect.VOID, 32),
+            TcIngredient.item("thaumcraft:awakened_ichor_sword"),
+            List.of(
+                TcIngredient.item(rmSword),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "CrimsonIchorPickaxe",
+            "ULTIMATE_ICHOR_TOOLS",
+            TcStack.of("thaumcraft:crimson_ichor_pickaxe"),
+            10,
+            new AspectList().add(Aspect.MINE, 64).add(Aspect.TOOL, 64).add(Aspect.MAGIC, 64).add(Aspect.AURA, 48).add(Aspect.EARTH, 48),
+            TcIngredient.item("thaumcraft:awakened_ichor_pickaxe"),
+            List.of(
+                TcIngredient.item(rmPick),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "CrimsonIchorAxe",
+            "ULTIMATE_ICHOR_TOOLS",
+            TcStack.of("thaumcraft:crimson_ichor_axe"),
+            10,
+            new AspectList().add(Aspect.TREE, 64).add(Aspect.TOOL, 64).add(Aspect.WEAPON, 48).add(Aspect.MAGIC, 64).add(Aspect.AURA, 48),
+            TcIngredient.item("thaumcraft:awakened_ichor_axe"),
+            List.of(
+                TcIngredient.item(rmAxe),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "CrimsonIchorShovel",
+            "ULTIMATE_ICHOR_TOOLS",
+            TcStack.of("thaumcraft:crimson_ichor_shovel"),
+            10,
+            new AspectList().add(Aspect.EARTH, 64).add(Aspect.TOOL, 64).add(Aspect.MOTION, 48).add(Aspect.MAGIC, 64).add(Aspect.AURA, 48),
+            TcIngredient.item("thaumcraft:awakened_ichor_shovel"),
+            List.of(
+                TcIngredient.item(rmShovel),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
         // === Remaining KAMI Relics & Foci ===
         TcRecipes.register(new InfusionRecipe(
             "KamiIchorPouch",

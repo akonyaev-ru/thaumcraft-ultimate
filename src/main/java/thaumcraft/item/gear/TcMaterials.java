@@ -23,6 +23,7 @@ public final class TcMaterials {
     public static final TcToolMaterial CRIMSON_VOID_TOOL = new TcToolMaterial(200, 8.0F, 3.5F, 20, REPAIRS_PRIMAL_CHARM, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
     public static final TcToolMaterial PRIMAL_VOID_TOOL = new TcToolMaterial(500, 8.0F, 4.0F, 20, REPAIRS_PRIMAL_CHARM, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
     public static final TcToolMaterial ICHOR_TOOL = new TcToolMaterial(4000, 18.0F, 7.0F, 30, REPAIRS_ICHOR, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
+    public static final TcToolMaterial CRIMSON_ICHOR_TOOL = new TcToolMaterial(8000, 32.0F, 12.0F, 35, REPAIRS_ICHOR, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
 
     public static final TcArmorMaterial THAUMIUM_ARMOR = armor(25, 2, 6, 5, 2, 25, REPAIRS_THAUMIUM, "thaumium");
     public static final TcArmorMaterial ROBE_ARMOR = armor(25, 1, 3, 2, 1, 25, REPAIRS_ENCHANTED_FABRIC, "robe");

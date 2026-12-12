@@ -271,6 +271,25 @@ public final class UltimateResearch {
             .registerResearchItem();
 
         new ResearchItem(
+            "ULTIMATE_ICHOR_TOOLS",
+            CATEGORY,
+            new AspectList().add(Aspect.WEAPON, 18).add(Aspect.TOOL, 18).add(Aspect.MINE, 16).add(Aspect.MAGIC, 18).add(Aspect.AURA, 16),
+            -2, 6, 3,
+            TcStack.of("thaumcraft:crimson_ichor_sword")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ULTIMATE_ICHOR_TOOLS.1"),
+                ResearchPage.text("tc.research_page.ULTIMATE_ICHOR_TOOLS.2"),
+                ResearchPage.infusion("CrimsonIchorSword"),
+                ResearchPage.infusion("CrimsonIchorPickaxe"),
+                ResearchPage.infusion("CrimsonIchorAxe"),
+                ResearchPage.infusion("CrimsonIchorShovel")
+            )
+            .setParents("KAMI_TOOLS")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
             "KAMI_UTILITIES",
             CATEGORY,
             new AspectList().add(Aspect.VOID, 14).add(Aspect.CLOTH, 10).add(Aspect.GREED, 10).add(Aspect.MAGIC, 12),

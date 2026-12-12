@@ -24,6 +24,10 @@
     {
       "id": "thaumcraft:void_pickaxe",
       "required": false
+    },
+    {
+      "id": "thaumcraft:crimson_ichor_pickaxe",
+      "required": false
     }
   ]
 }

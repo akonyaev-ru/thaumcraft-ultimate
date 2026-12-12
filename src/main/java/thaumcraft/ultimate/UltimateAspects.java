@@ -41,6 +41,10 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:awakened_ichor_pickaxe", tags().add(Aspect.MINE, 20).add(Aspect.EARTH, 12).add(Aspect.MAGIC, 16).add(Aspect.AURA, 12));
         register("thaumcraft:awakened_ichor_axe", tags().add(Aspect.TREE, 16).add(Aspect.TOOL, 16).add(Aspect.MAGIC, 16).add(Aspect.AURA, 12));
         register("thaumcraft:awakened_ichor_shovel", tags().add(Aspect.EARTH, 16).add(Aspect.TOOL, 16).add(Aspect.MAGIC, 16).add(Aspect.AURA, 12));
+        register("thaumcraft:crimson_ichor_sword", tags().add(Aspect.WEAPON, 36).add(Aspect.FIRE, 20).add(Aspect.MAGIC, 28).add(Aspect.AURA, 24).add(Aspect.VOID, 16));
+        register("thaumcraft:crimson_ichor_pickaxe", tags().add(Aspect.MINE, 36).add(Aspect.EARTH, 20).add(Aspect.MAGIC, 28).add(Aspect.AURA, 24));
+        register("thaumcraft:crimson_ichor_axe", tags().add(Aspect.TREE, 32).add(Aspect.WEAPON, 24).add(Aspect.MAGIC, 28).add(Aspect.AURA, 24));
+        register("thaumcraft:crimson_ichor_shovel", tags().add(Aspect.EARTH, 32).add(Aspect.TOOL, 24).add(Aspect.MAGIC, 28).add(Aspect.AURA, 24));
         register("thaumcraft:ichor_helmet", tags().add(Aspect.ARMOR, 16).add(Aspect.SENSES, 12).add(Aspect.MAGIC, 16).add(Aspect.AURA, 12));
         register("thaumcraft:ichor_chestplate", tags().add(Aspect.ARMOR, 24).add(Aspect.FLIGHT, 16).add(Aspect.MAGIC, 16).add(Aspect.AURA, 16));
         register("thaumcraft:ichor_leggings", tags().add(Aspect.ARMOR, 20).add(Aspect.FIRE, 12).add(Aspect.MAGIC, 16).add(Aspect.AURA, 12));
