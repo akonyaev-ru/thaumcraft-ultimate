@@ -252,6 +252,25 @@ public final class UltimateResearch {
             .registerResearchItem();
 
         new ResearchItem(
+            "ULTIMATE_ICHOR_ARMOR",
+            CATEGORY,
+            new AspectList().add(Aspect.ARMOR, 18).add(Aspect.MAGIC, 18).add(Aspect.AURA, 16).add(Aspect.VOID, 14).add(Aspect.LIGHT, 14),
+            2, 6, 3,
+            TcStack.of("thaumcraft:ultimate_ichor_helmet")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.ULTIMATE_ICHOR_ARMOR.1"),
+                ResearchPage.text("tc.research_page.ULTIMATE_ICHOR_ARMOR.2"),
+                ResearchPage.infusion("UltimateIchorHelmet"),
+                ResearchPage.infusion("UltimateIchorChestplate"),
+                ResearchPage.infusion("UltimateIchorLeggings"),
+                ResearchPage.infusion("UltimateIchorBoots")
+            )
+            .setParents("KAMI_ARMOR")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
             "KAMI_UTILITIES",
             CATEGORY,
             new AspectList().add(Aspect.VOID, 14).add(Aspect.CLOTH, 10).add(Aspect.GREED, 10).add(Aspect.MAGIC, 12),

@@ -40,6 +40,10 @@
     {
       "id": "thaumcraft:voidwalker_boots",
       "required": false
+    },
+    {
+      "id": "thaumcraft:ultimate_ichor_boots",
+      "required": false
     }
   ]
 }

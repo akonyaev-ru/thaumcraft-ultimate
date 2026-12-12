@@ -52,6 +52,10 @@
     {
       "id": "thaumcraft:void_robe_helmet",
       "required": false
+    },
+    {
+      "id": "thaumcraft:ultimate_ichor_helmet",
+      "required": false
     }
   ]
 }

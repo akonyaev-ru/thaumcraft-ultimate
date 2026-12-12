@@ -52,6 +52,9 @@ public final class ArmorModels {
             bySlot.put(EquipmentSlot.HEAD, new TcArmorModel(models.bakeLayer(kind.inner()), kind, EquipmentSlot.HEAD));
             bySlot.put(EquipmentSlot.CHEST, new TcArmorModel(models.bakeLayer(kind.outer()), kind, EquipmentSlot.CHEST));
             bySlot.put(EquipmentSlot.LEGS, new TcArmorModel(models.bakeLayer(kind.inner()), kind, EquipmentSlot.LEGS));
+            if (kind == ArmorKind.ULTIMATE_ICHOR) {
+                bySlot.put(EquipmentSlot.FEET, new TcArmorModel(models.bakeLayer(kind.outer()), kind, EquipmentSlot.FEET));
+            }
             MODELS.put(kind, bySlot);
         }
     }
@@ -130,6 +133,14 @@ public final class ArmorModels {
             ModItems.CRIMSON_PALADIN_HELMET.get(),
             ModItems.CRIMSON_PALADIN_CHESTPLATE.get(),
             ModItems.CRIMSON_PALADIN_LEGGINGS.get()
+        );
+        register(
+            event,
+            ArmorKind.ULTIMATE_ICHOR,
+            ModItems.ULTIMATE_ICHOR_HELMET.get(),
+            ModItems.ULTIMATE_ICHOR_CHESTPLATE.get(),
+            ModItems.ULTIMATE_ICHOR_LEGGINGS.get(),
+            ModItems.ULTIMATE_ICHOR_BOOTS.get()
         );
     }
 

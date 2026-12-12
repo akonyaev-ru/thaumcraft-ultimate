@@ -45,6 +45,10 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:ichor_chestplate", tags().add(Aspect.ARMOR, 24).add(Aspect.FLIGHT, 16).add(Aspect.MAGIC, 16).add(Aspect.AURA, 16));
         register("thaumcraft:ichor_leggings", tags().add(Aspect.ARMOR, 20).add(Aspect.FIRE, 12).add(Aspect.MAGIC, 16).add(Aspect.AURA, 12));
         register("thaumcraft:ichor_boots", tags().add(Aspect.ARMOR, 16).add(Aspect.TRAVEL, 16).add(Aspect.MAGIC, 16).add(Aspect.AURA, 12));
+        register("thaumcraft:ultimate_ichor_helmet", tags().add(Aspect.ARMOR, 28).add(Aspect.SENSES, 20).add(Aspect.MAGIC, 28).add(Aspect.AURA, 24).add(Aspect.VOID, 16));
+        register("thaumcraft:ultimate_ichor_chestplate", tags().add(Aspect.ARMOR, 36).add(Aspect.FLIGHT, 24).add(Aspect.MAGIC, 28).add(Aspect.AURA, 28).add(Aspect.VOID, 16));
+        register("thaumcraft:ultimate_ichor_leggings", tags().add(Aspect.ARMOR, 32).add(Aspect.FIRE, 20).add(Aspect.HEAL, 20).add(Aspect.MAGIC, 28).add(Aspect.AURA, 24));
+        register("thaumcraft:ultimate_ichor_boots", tags().add(Aspect.ARMOR, 28).add(Aspect.TRAVEL, 24).add(Aspect.MOTION, 20).add(Aspect.MAGIC, 28).add(Aspect.AURA, 24));
         register("thaumcraft:ichor_pouch", tags().add(Aspect.VOID, 16).add(Aspect.CLOTH, 12).add(Aspect.GREED, 10).add(Aspect.MAGIC, 12));
         register("thaumcraft:black_hole_talisman", tags().add(Aspect.VOID, 28).add(Aspect.DARKNESS, 16).add(Aspect.GREED, 12).add(Aspect.MAGIC, 16));
         register("thaumcraft:sky_pearl", tags().add(Aspect.TRAVEL, 16).add(Aspect.AIR, 12).add(Aspect.ORDER, 8));

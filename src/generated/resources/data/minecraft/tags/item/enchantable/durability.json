@@ -308,6 +308,22 @@
     {
       "id": "thaumcraft:voidwalker_boots",
       "required": false
+    },
+    {
+      "id": "thaumcraft:ultimate_ichor_helmet",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ultimate_ichor_chestplate",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ultimate_ichor_leggings",
+      "required": false
+    },
+    {
+      "id": "thaumcraft:ultimate_ichor_boots",
+      "required": false
     }
   ]
 }

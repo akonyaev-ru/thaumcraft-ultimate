@@ -347,6 +347,90 @@ public final class UltimateRecipes {
             )
         ));
 
+        // === Astral Sovereign Ultimate Ichor Armor (3D Fusion: KAMI Ichor + ProjectE Gem Armor) ===
+        boolean hasProjectE = net.neoforged.fml.ModList.get().isLoaded("projecte");
+        String gemHelm = hasProjectE ? "projecte:gem_helmet" : "thaumcraft:runic_guardian_helmet";
+        String gemChest = hasProjectE ? "projecte:gem_chestplate" : "thaumcraft:runic_guardian_chestplate";
+        String gemLegs = hasProjectE ? "projecte:gem_leggings" : "thaumcraft:runic_guardian_leggings";
+        String gemBoots = hasProjectE ? "projecte:gem_boots" : "thaumcraft:runic_guardian_boots";
+        String redMatter = hasProjectE ? "projecte:red_matter" : "minecraft:nether_star";
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateIchorHelmet",
+            "ULTIMATE_ICHOR_ARMOR",
+            TcStack.of("thaumcraft:ultimate_ichor_helmet"),
+            10,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.MAGIC, 64).add(Aspect.SENSES, 64).add(Aspect.AURA, 48).add(Aspect.LIGHT, 48).add(Aspect.VOID, 32),
+            TcIngredient.item("thaumcraft:ichor_helmet"),
+            List.of(
+                TcIngredient.item(gemHelm),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateIchorChestplate",
+            "ULTIMATE_ICHOR_ARMOR",
+            TcStack.of("thaumcraft:ultimate_ichor_chestplate"),
+            10,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.FLIGHT, 64).add(Aspect.MAGIC, 64).add(Aspect.AURA, 64).add(Aspect.ENERGY, 48).add(Aspect.VOID, 32),
+            TcIngredient.item("thaumcraft:ichor_chestplate"),
+            List.of(
+                TcIngredient.item(gemChest),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateIchorLeggings",
+            "ULTIMATE_ICHOR_ARMOR",
+            TcStack.of("thaumcraft:ultimate_ichor_leggings"),
+            10,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.FIRE, 64).add(Aspect.HEAL, 64).add(Aspect.MAGIC, 64).add(Aspect.AURA, 48).add(Aspect.VOID, 32),
+            TcIngredient.item("thaumcraft:ichor_leggings"),
+            List.of(
+                TcIngredient.item(gemLegs),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "UltimateIchorBoots",
+            "ULTIMATE_ICHOR_ARMOR",
+            TcStack.of("thaumcraft:ultimate_ichor_boots"),
+            10,
+            new AspectList().add(Aspect.ARMOR, 64).add(Aspect.TRAVEL, 64).add(Aspect.MOTION, 64).add(Aspect.MAGIC, 64).add(Aspect.AURA, 48).add(Aspect.VOID, 32),
+            TcIngredient.item("thaumcraft:ichor_boots"),
+            List.of(
+                TcIngredient.item(gemBoots),
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item("thaumcraft:primordial_pearl"),
+                TcIngredient.item("thaumcraft:ichor_cloth"),
+                TcIngredient.item(redMatter),
+                TcIngredient.item("thaumcraft:ichor_ingot")
+            )
+        ));
+
         // === Remaining KAMI Relics & Foci ===
         TcRecipes.register(new InfusionRecipe(
             "KamiIchorPouch",

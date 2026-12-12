@@ -56,6 +56,10 @@
     {
       "id": "thaumcraft:void_robe_chestplate",
       "required": false
+    },
+    {
+      "id": "thaumcraft:ultimate_ichor_chestplate",
+      "required": false
     }
   ]
 }
