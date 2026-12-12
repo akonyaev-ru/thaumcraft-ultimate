@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -926,96 +925,6 @@ public final class ArmorLayers {
         }
         if (root.getChild("left_leg").hasChild("backpanel_l4")) {
             parts.put("backpanel_l4", root.getChild("left_leg").getChild("backpanel_l4"));
-        }
-        return parts;
-    }
-
-    public static LayerDefinition ultimateIchor(float f) {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
-        root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
-        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
-        PartDefinition rightArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0F, 2.0F, 0.0F));
-        PartDefinition leftArm = root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0F, 2.0F, 0.0F));
-        PartDefinition rightLeg = root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9F, 12.0F, 0.0F));
-        PartDefinition leftLeg = root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9F, 12.0F, 0.0F));
-
-        if (f < 1.0F) {
-            // === HELMET (3D Crowned Astral Sovereign Helm with Visor & Temple Wings) ===
-            head.addOrReplaceChild("helm_base", CubeListBuilder.create().texOffs(0, 0).addBox(-4.5F, -8.8F, -4.5F, 9.0F, 9.0F, 9.0F), PartPose.ZERO);
-            head.addOrReplaceChild("helm_visor", CubeListBuilder.create().texOffs(36, 0).addBox(-4.5F, -6.4F, -4.9F, 9.0F, 3.0F, 2.0F, new CubeDeformation(0.15F)), PartPose.ZERO);
-            head.addOrReplaceChild("crown_front", CubeListBuilder.create().texOffs(36, 6).addBox(-4.5F, -10.8F, -5.0F, 9.0F, 3.0F, 1.0F), PartPose.ZERO);
-            head.addOrReplaceChild("crown_peak", CubeListBuilder.create().texOffs(58, 0).addBox(-1.5F, -12.6F, -5.2F, 3.0F, 3.0F, 1.0F), PartPose.ZERO);
-            head.addOrReplaceChild("crown_r", CubeListBuilder.create().texOffs(58, 5).addBox(-5.2F, -11.5F, -3.5F, 1.0F, 4.0F, 2.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.25F, 0.0F, 0.32F));
-            head.addOrReplaceChild("crown_l", CubeListBuilder.create().texOffs(58, 5).mirror().addBox(4.2F, -11.5F, -3.5F, 1.0F, 4.0F, 2.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.25F, 0.0F, -0.32F));
-            head.addOrReplaceChild("wing_helm_r", CubeListBuilder.create().texOffs(66, 0).addBox(-1.0F, -2.0F, 0.0F, 1.0F, 4.0F, 6.0F), PartPose.offsetAndRotation(-4.6F, -5.8F, -1.0F, 0.25F, -0.22F, 0.0F));
-            head.addOrReplaceChild("wing_helm_l", CubeListBuilder.create().texOffs(66, 0).mirror().addBox(0.0F, -2.0F, 0.0F, 1.0F, 4.0F, 6.0F), PartPose.offsetAndRotation(4.6F, -5.8F, -1.0F, 0.25F, 0.22F, 0.0F));
-            head.addOrReplaceChild("helm_crest", CubeListBuilder.create().texOffs(80, 0).addBox(-1.0F, -10.6F, -3.5F, 2.0F, 2.0F, 8.0F), PartPose.ZERO);
-
-            // === LEGGINGS (3D Belt, Front Tasset, Side Plates, Knee Guards) ===
-            body.addOrReplaceChild("belt", CubeListBuilder.create().texOffs(0, 36).addBox(-4.5F, 8.8F, -2.5F, 9.0F, 3.0F, 5.0F, new CubeDeformation(0.2F)), PartPose.ZERO);
-            body.addOrReplaceChild("tasset_front", CubeListBuilder.create().texOffs(28, 36).addBox(-2.5F, 0.0F, -0.3F, 5.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 11.2F, -2.8F, -0.10F, 0.0F, 0.0F));
-            rightLeg.addOrReplaceChild("leg_r_base", CubeListBuilder.create().texOffs(40, 36).addBox(-2.5F, -0.2F, -2.5F, 5.0F, 8.0F, 5.0F), PartPose.ZERO);
-            leftLeg.addOrReplaceChild("leg_l_base", CubeListBuilder.create().texOffs(40, 36).mirror().addBox(-2.5F, -0.2F, -2.5F, 5.0F, 8.0F, 5.0F), PartPose.ZERO);
-            rightLeg.addOrReplaceChild("tasset_r", CubeListBuilder.create().texOffs(60, 38).addBox(-3.2F, 0.4F, -2.5F, 1.0F, 6.0F, 5.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.22F));
-            leftLeg.addOrReplaceChild("tasset_l", CubeListBuilder.create().texOffs(60, 38).mirror().addBox(2.2F, 0.4F, -2.5F, 1.0F, 6.0F, 5.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.22F));
-            rightLeg.addOrReplaceChild("knee_r", CubeListBuilder.create().texOffs(72, 38).addBox(-2.0F, 4.8F, -3.1F, 4.0F, 3.0F, 1.0F), PartPose.ZERO);
-            leftLeg.addOrReplaceChild("knee_l", CubeListBuilder.create().texOffs(72, 38).mirror().addBox(-2.0F, 4.8F, -3.1F, 4.0F, 3.0F, 1.0F), PartPose.ZERO);
-        }
-
-        if (f >= 1.0F) {
-            // === CHESTPLATE (3D Cuirass, Astral Core Gem, High Collar, Layered Pauldrons, Flowing Cloak) ===
-            body.addOrReplaceChild("chest_base", CubeListBuilder.create().texOffs(0, 18).addBox(-4.5F, -0.3F, -2.5F, 9.0F, 12.0F, 5.0F), PartPose.ZERO);
-            body.addOrReplaceChild("chest_plate", CubeListBuilder.create().texOffs(28, 18).addBox(-3.5F, 0.8F, -3.4F, 7.0F, 6.0F, 1.0F), PartPose.ZERO);
-            body.addOrReplaceChild("chest_gem", CubeListBuilder.create().texOffs(44, 18).addBox(-1.5F, 2.0F, -4.0F, 3.0F, 3.0F, 1.0F), PartPose.ZERO);
-            body.addOrReplaceChild("collar_back", CubeListBuilder.create().texOffs(28, 26).addBox(-5.0F, -2.2F, 1.8F, 10.0F, 3.0F, 2.0F), PartPose.ZERO);
-            body.addOrReplaceChild("cloak1", CubeListBuilder.create().texOffs(100, 0).addBox(-4.5F, 0.0F, 0.0F, 9.0F, 7.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.8F, 2.6F, 0.14F, 0.0F, 0.0F));
-            body.addOrReplaceChild("cloak2", CubeListBuilder.create().texOffs(100, 9).addBox(-4.5F, 6.0F, 0.8F, 9.0F, 6.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.8F, 2.6F, 0.24F, 0.0F, 0.0F));
-            body.addOrReplaceChild("cloak3", CubeListBuilder.create().texOffs(100, 17).addBox(-4.0F, 11.2F, 1.8F, 8.0F, 5.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 0.8F, 2.6F, 0.34F, 0.0F, 0.0F));
-
-            rightArm.addOrReplaceChild("arm_r_base", CubeListBuilder.create().texOffs(52, 18).addBox(-3.5F, -2.3F, -2.5F, 5.0F, 12.0F, 5.0F), PartPose.ZERO);
-            leftArm.addOrReplaceChild("arm_l_base", CubeListBuilder.create().texOffs(52, 18).mirror().addBox(-1.5F, -2.3F, -2.5F, 5.0F, 12.0F, 5.0F), PartPose.ZERO);
-            rightArm.addOrReplaceChild("pauldron_r_top", CubeListBuilder.create().texOffs(72, 18).addBox(-5.2F, -3.5F, -3.5F, 6.0F, 2.0F, 7.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.25F));
-            leftArm.addOrReplaceChild("pauldron_l_top", CubeListBuilder.create().texOffs(72, 18).mirror().addBox(-0.8F, -3.5F, -3.5F, 6.0F, 2.0F, 7.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.25F));
-            rightArm.addOrReplaceChild("pauldron_r_side", CubeListBuilder.create().texOffs(72, 28).addBox(-5.0F, -1.2F, -3.0F, 2.0F, 4.0F, 6.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.35F));
-            leftArm.addOrReplaceChild("pauldron_l_side", CubeListBuilder.create().texOffs(72, 28).mirror().addBox(3.0F, -1.2F, -3.0F, 2.0F, 4.0F, 6.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, -0.35F));
-            rightArm.addOrReplaceChild("gauntlet_r", CubeListBuilder.create().texOffs(88, 28).addBox(-3.5F, 5.5F, -2.5F, 5.0F, 4.0F, 5.0F, new CubeDeformation(0.25F)), PartPose.ZERO);
-            leftArm.addOrReplaceChild("gauntlet_l", CubeListBuilder.create().texOffs(88, 28).mirror().addBox(-1.5F, 5.5F, -2.5F, 5.0F, 4.0F, 5.0F, new CubeDeformation(0.25F)), PartPose.ZERO);
-
-            // === BOOTS (3D Armored Greaves with Toe Caps & Animated Astral Ankle Wings) ===
-            rightLeg.addOrReplaceChild("boot_r_base", CubeListBuilder.create().texOffs(0, 46).addBox(-2.5F, 6.2F, -2.5F, 5.0F, 6.0F, 5.0F, new CubeDeformation(0.2F)), PartPose.ZERO);
-            leftLeg.addOrReplaceChild("boot_l_base", CubeListBuilder.create().texOffs(0, 46).mirror().addBox(-2.5F, 6.2F, -2.5F, 5.0F, 6.0F, 5.0F, new CubeDeformation(0.2F)), PartPose.ZERO);
-            rightLeg.addOrReplaceChild("boot_r_toe", CubeListBuilder.create().texOffs(20, 46).addBox(-2.0F, 9.2F, -3.5F, 4.0F, 3.0F, 2.0F), PartPose.ZERO);
-            leftLeg.addOrReplaceChild("boot_l_toe", CubeListBuilder.create().texOffs(20, 46).mirror().addBox(-2.0F, 9.2F, -3.5F, 4.0F, 3.0F, 2.0F), PartPose.ZERO);
-            rightLeg.addOrReplaceChild("boot_wing_r", CubeListBuilder.create().texOffs(20, 52).addBox(-1.0F, -1.5F, 0.0F, 1.0F, 3.0F, 5.0F), PartPose.offsetAndRotation(-2.7F, 8.5F, 0.5F, 0.35F, -0.25F, 0.0F));
-            leftLeg.addOrReplaceChild("boot_wing_l", CubeListBuilder.create().texOffs(20, 52).mirror().addBox(0.0F, -1.5F, 0.0F, 1.0F, 3.0F, 5.0F), PartPose.offsetAndRotation(2.7F, 8.5F, 0.5F, 0.35F, 0.25F, 0.0F));
-        }
-
-        return LayerDefinition.create(mesh, 128, 64);
-    }
-
-    public static Map<String, ModelPart> ultimateIchorParts(ModelPart root) {
-        Map<String, ModelPart> parts = new HashMap<>();
-        ModelPart head = root.getChild("head");
-        for (String name : new String[] {"wing_helm_r", "wing_helm_l"}) {
-            if (head.hasChild(name)) {
-                parts.put(name, head.getChild(name));
-            }
-        }
-        ModelPart body = root.getChild("body");
-        for (String name : new String[] {"cloak1", "cloak2", "cloak3", "tasset_front"}) {
-            if (body.hasChild(name)) {
-                parts.put(name, body.getChild(name));
-            }
-        }
-        ModelPart rightLeg = root.getChild("right_leg");
-        if (rightLeg.hasChild("boot_wing_r")) {
-            parts.put("boot_wing_r", rightLeg.getChild("boot_wing_r"));
-        }
-        ModelPart leftLeg = root.getChild("left_leg");
-        if (leftLeg.hasChild("boot_wing_l")) {
-            parts.put("boot_wing_l", leftLeg.getChild("boot_wing_l"));
         }
         return parts;
     }

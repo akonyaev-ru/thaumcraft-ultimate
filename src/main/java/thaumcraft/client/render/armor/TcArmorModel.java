@@ -51,8 +51,8 @@ public class TcArmorModel extends HumanoidModel<LivingEntity> {
         body.visible = slot == EquipmentSlot.CHEST || slot == EquipmentSlot.LEGS;
         rightArm.visible = slot == EquipmentSlot.CHEST;
         leftArm.visible = slot == EquipmentSlot.CHEST;
-        rightLeg.visible = slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET;
-        leftLeg.visible = slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET;
+        rightLeg.visible = slot == EquipmentSlot.LEGS;
+        leftLeg.visible = slot == EquipmentSlot.LEGS;
         if (entity instanceof Zombie) {
             zombieArms(entity, ageInTicks);
         }
@@ -92,30 +92,6 @@ public class TcArmorModel extends HumanoidModel<LivingEntity> {
                 setXRot("cloak3", -c / 2.0F + 0.4465716F);
             }
             case FORTRESS -> fortress(entity);
-            case ULTIMATE_ICHOR -> {
-                float flutter = Mth.sin(ageInTicks * 0.09F) * 0.05F;
-                float wingBreath = Mth.sin(ageInTicks * 0.12F) * 0.045F;
-                setXRot("cloak1", -c / 2.0F + 0.14F + flutter * 0.5F);
-                setXRot("cloak2", -c / 2.0F + 0.24F + flutter);
-                setXRot("cloak3", -c / 2.0F + 0.34F + flutter * 1.4F);
-                setXRot("tasset_front", c - 0.10F);
-                ModelPart wr = parts.get("wing_helm_r");
-                if (wr != null) {
-                    wr.yRot = -0.22F - wingBreath;
-                }
-                ModelPart wl = parts.get("wing_helm_l");
-                if (wl != null) {
-                    wl.yRot = 0.22F + wingBreath;
-                }
-                ModelPart br = parts.get("boot_wing_r");
-                if (br != null) {
-                    br.yRot = -0.25F - wingBreath * 1.2F;
-                }
-                ModelPart bl = parts.get("boot_wing_l");
-                if (bl != null) {
-                    bl.yRot = 0.25F + wingBreath * 1.2F;
-                }
-            }
         }
     }
 

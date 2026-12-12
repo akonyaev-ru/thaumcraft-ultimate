@@ -12,8 +12,7 @@ public enum ArmorKind {
     ROBE("robe", f -> ArmorLayers.robe((float) f), ArmorLayers::robeParts),
     FORTRESS("fortress", f -> ArmorLayers.fortress((float) f), ArmorLayers::fortressParts),
     KNIGHT("knight", f -> ArmorLayers.knight((float) f), ArmorLayers::knightParts),
-    LEADER("leader", f -> ArmorLayers.leader((float) f), ArmorLayers::leaderParts),
-    ULTIMATE_ICHOR("ultimate_ichor", f -> ArmorLayers.ultimateIchor((float) f), ArmorLayers::ultimateIchorParts);
+    LEADER("leader", f -> ArmorLayers.leader((float) f), ArmorLayers::leaderParts);
 
     private final ModelLayerLocation outer;
     private final ModelLayerLocation inner;
