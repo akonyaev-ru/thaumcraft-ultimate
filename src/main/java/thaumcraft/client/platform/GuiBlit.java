@@ -50,6 +50,11 @@ public final class GuiBlit {
         int textureHeight,
         int argb
     ) {
+        if (v >= 33 && texture != null
+            && "thaumicadditions".equals(texture.getNamespace())
+            && "textures/gui/hud.png".equals(texture.getPath())) {
+            return;
+        }
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShaderColor(
