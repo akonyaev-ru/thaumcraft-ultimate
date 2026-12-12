@@ -106,7 +106,7 @@ public final class NodeHooks {
     }
 
     public static void totem(WorldGenLevel level, Random random, int chunkX, int chunkZ, boolean auraGen) {
-        if (!WorldGenConfig.genStructure || auraGen || random.nextInt(WorldGenConfig.nodeRarity * 10) != 0) {
+        if (!WorldGenConfig.genStructure || auraGen || random.nextInt(Math.max(360, WorldGenConfig.nodeRarity * 10)) != 0) {
             return;
         }
         int x = chunkX * 16 + random.nextInt(16);
