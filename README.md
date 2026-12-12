@@ -5,7 +5,7 @@
 <h2 align="center">Arcane Horizons: Thaumcraft Ultimate</h2>
 
 <p align="center">
-  Полноценная магическая сборка для <b>Minecraft 1.21.1 (NeoForge)</b>, объединяющая живую магию <b>Thaumcraft 4</b>, приключения <b>Сумеречного леса</b>, сбалансированный <b>ProjectE</b>, 10 модов на красивое строительство, шейдеры <b>Iris</b> и полный русский перевод всех <b>60 модов</b>.
+  Полноценная магическая сборка для <b>Minecraft 1.21.1 (NeoForge)</b>, объединяющая живую магию <b>Thaumcraft 4</b>, приключения <b>Сумеречного леса</b>, сбалансированный <b>ProjectE</b>, 10 модов на красивое строительство, шейдеры <b>Iris</b> и полный русский перевод всех <b>61 мода</b>.
 </p>
 
 <table width="100%">
@@ -179,12 +179,12 @@
 3. Поместите моды в папку `mods/`, ресурспак `ThaumcraftUltimate-RU-Pack.zip` — в `resourcepacks/` (включите в *Настройки → Наборы ресурсов* и поднимите **выше `Mod Resources`**), а шейдеры — в `shaderpacks/` (включаются в игре клавишей **`O`**).
 
 <details>
-<summary><b>Полный состав сборки (60 модов + 2 шейдера + русификатор и Clean Rain) и технические детали</b></summary>
+<summary><b>Полный состав сборки (61 мод + 2 шейдера + русификатор и Clean Rain) и технические детали</b></summary>
 
 - **Магия и измерения (13):** `Thaumcraft Ultimate v2.17.12-ultimate`, `The Twilight Forest 4.8.3345`, `ProjectE 1.1.0`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
 - **Строительство и декор (13):** `Chipped 4.0.2` (`Athena 4.0.6`, `Resourceful Lib 3.0.12`), `FramedBlocks 10.6.3`, `Architect's Palette 1.4.0`, `Macaw's Roofs 2.3.2`, `Macaw's Windows 2.4.2`, `Macaw's Doors 1.1.5`, `Macaw's Bridges 3.1.2`, `Handcrafted 4.0.3`, `Supplementaries 4.1.6` (`Moonlight Lib 3.9.4`), `Beautify 2.0.2`.
 - **Графика, свет и оптимизация (7 + 2 шейдера):** `Sodium 0.8.13`, `Iris Shaders 1.8.14-beta.1`, `Sodium Dynamic Lights 2.0.0` (`Sodium Options API 2.0.0`, `TxniLib 2.0.0`), `Lithium 0.15.4`, `FerriteCore 7.0.3` + шейдеры `Complementary Reimagined r5.10.1` и `MakeUp — Ultra Fast 9.6b`.
-- **Удобство, склад, карта и геймпад (27):** `Sophisticated Backpacks 3.26.26` (`Sophisticated Core 1.5.49`), `Tom's Simple Storage 2.4.2`, `Carry On 2.2.6.13`, `Corpse 1.1.22`, `MmmMmmMmmMmm 2.1.2`, `Cosmetic Armor Reworked Forked 0.0.4`, `Trade Cycling 1.0.23`, `Controlling 19.0.7` (`Searchables 1.0.2`), `ExtraSounds Next 1.5.6`, `Better Zoom 3.1.1`, `Nature's Compass 3.4.0`, `Explorer's Compass 3.4.0`, `JourneyMap 6.0.11`, `Jade 15.10.6`, `Neat 1.21-47`, `Polymorph 1.1.0`, `Mouse Tweaks 2.26.1`, `Client Sort 3.89.2`, `Enchantment Descriptions 21.1.11` (`Bookshelf 21.1.81`, `Prickle 21.1.11`), `AppleSkin 3.0.9`, `FallingTree 1.21.1.11`, `Controlify 3.0.1+lts` (`YACL 3.8.2`).
+- **Удобство, склад, карта и геймпад (28):** `Sophisticated Backpacks 3.26.26` (`Sophisticated Core 1.5.49`), `Tom's Simple Storage 2.4.2`, `Carry On 2.2.6.13`, `Corpse 1.1.22`, `MmmMmmMmmMmm 2.1.2`, `Cosmetic Armor Reworked Forked 0.0.4` (`Architectury API 13.0.12`), `Trade Cycling 1.0.23`, `Controlling 19.0.7` (`Searchables 1.0.2`), `ExtraSounds Next 1.5.6`, `Better Zoom 3.1.1`, `Nature's Compass 3.4.0`, `Explorer's Compass 3.4.0`, `JourneyMap 6.0.11`, `Jade 15.10.6`, `Neat 1.21-47`, `Polymorph 1.1.0`, `Mouse Tweaks 2.26.1`, `Client Sort 3.89.2`, `Enchantment Descriptions 21.1.11` (`Bookshelf 21.1.81`, `Prickle 21.1.11`), `AppleSkin 3.0.9`, `FallingTree 1.21.1.11`, `Controlify 3.0.1+lts` (`YACL 3.8.2`).
 - **Совместимость:** в `neoforge.mods.toml` сохранён идентификатор `version="1.1.3"` для полной совместимости с внешними аддонами TC4; встроенный баланс ProjectE (`data/thaumcraft/pe_custom_conversions/`) активируется автоматически при наличии ProjectE; единый ресурспак `ThaumcraftUltimate-RU-Pack.zip` закрывает 8 913 строк перевода, добавляет чистый дождь и снег (Clean Rain) и скрывает верхнюю полоску использования из Thaumic Additions.
 - **Права:** сборка создана для личного использования. Оригинальный Thaumcraft и его художественное наследие принадлежат **Azanor**.
 
