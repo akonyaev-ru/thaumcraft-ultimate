@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "top": "thaumcraft:block/arcane_pattern_crafter_top",
+    "side": "thaumcraft:block/arcane_pattern_crafter_side"
+  }
+}

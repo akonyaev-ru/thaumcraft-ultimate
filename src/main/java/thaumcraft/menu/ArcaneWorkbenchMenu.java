@@ -129,9 +129,11 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
         }
         if (result.isEmpty()) {
             ItemStack wand = getWand();
-            if (wand.getItem() instanceof WandItem wandItem) {
-                ArcaneCrafting.Match match = ArcaneCrafting.find(grid, player);
-                if (match != null && wandItem.consumeAllVisCrafting(wand, player, match.aspects(), false)) {
+            ArcaneCrafting.Match match = ArcaneCrafting.find(grid, player);
+            if (match != null) {
+                if (wand.getItem() instanceof WandItem wandItem && wandItem.consumeAllVisCrafting(wand, player, match.aspects(), false)) {
+                    result = match.result();
+                } else if (thaumcraft.ultimate.WorkbenchChargerBlockEntity.consumeAuraVis(level, pos, match.aspects(), false)) {
                     result = match.result();
                 }
             }

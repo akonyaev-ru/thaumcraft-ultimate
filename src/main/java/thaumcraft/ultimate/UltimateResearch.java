@@ -835,5 +835,75 @@ public final class UltimateResearch {
             .setParents("POCKET_PLANE")
             .setSpecial()
             .registerResearchItem();
+
+        // === Echoes of Thaumcraft 6 (v2.19.0) ===
+        new ResearchItem(
+            "TC6_ARTIFACTS",
+            CATEGORY,
+            new AspectList().add(Aspect.FLIGHT, 14).add(Aspect.HEAL, 14).add(Aspect.TRAVEL, 14).add(Aspect.AIR, 12),
+            12, -5, 2,
+            TcStack.of("thaumcraft:cloudstepper_ring")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TC6_ARTIFACTS.1"),
+                ResearchPage.infusion("Tc6CloudstepperRing"),
+                ResearchPage.infusion("Tc6VerdantCharm"),
+                ResearchPage.infusion("Tc6GrappleGun")
+            )
+            .setParents("MAGE_COMFORT_II")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TC6_ESSENTIA_DEVICES",
+            CATEGORY,
+            new AspectList().add(Aspect.EXCHANGE, 16).add(Aspect.AURA, 14).add(Aspect.CRAFT, 14).add(Aspect.MECHANISM, 12),
+            12, -7, 2,
+            TcStack.of("thaumcraft:essentia_transfuser_empty")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TC6_ESSENTIA_DEVICES.1"),
+                ResearchPage.infusion("Tc6TransfuserEmpty"),
+                ResearchPage.infusion("Tc6TransfuserFill"),
+                ResearchPage.infusion("Tc6WorkbenchCharger"),
+                ResearchPage.infusion("Tc6PatternCrafter")
+            )
+            .setParents("MAGE_COMFORT_II")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TC6_FLUX_RIFTS",
+            CATEGORY,
+            new AspectList().add(Aspect.VOID, 18).add(Aspect.ELDRITCH, 18).add(Aspect.ENTROPY, 16).add(Aspect.TAINT, 14),
+            12, -9, 3,
+            TcStack.of("thaumcraft:flux_rift")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TC6_FLUX_RIFTS.1"),
+                ResearchPage.infusion("Tc6FluxRift"),
+                ResearchPage.infusion("Tc6VoidSiphon"),
+                ResearchPage.infusion("Tc6CausalityCollapser")
+            )
+            .setParents("TC6_ESSENTIA_DEVICES")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TC6_TURRETS_GAUNTLET",
+            CATEGORY,
+            new AspectList().add(Aspect.MAGIC, 20).add(Aspect.WEAPON, 18).add(Aspect.AURA, 18).add(Aspect.MECHANISM, 14),
+            14, -7, 3,
+            TcStack.of("thaumcraft:casters_gauntlet")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TC6_TURRETS_GAUNTLET.1"),
+                ResearchPage.infusion("Tc6CastersGauntlet"),
+                ResearchPage.infusion("Tc6CrossbowTurret"),
+                ResearchPage.infusion("Tc6AdvancedCrossbowTurret")
+            )
+            .setParents("TC6_ARTIFACTS", "TC6_ESSENTIA_DEVICES")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

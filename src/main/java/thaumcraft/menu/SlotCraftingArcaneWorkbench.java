@@ -83,10 +83,15 @@ public class SlotCraftingArcaneWorkbench extends Slot {
         ArcaneCrafting.Match arcane = ArcaneCrafting.find(grid, player);
         AspectList aspects = arcane == null ? new AspectList() : arcane.aspects();
         ItemStack wand = craftMatrix.getItem(ArcaneWorkbenchBlockEntity.WAND_SLOT);
-        if (aspects.size() > 0 && wand.getItem() instanceof WandItem wandItem) {
-            wandItem.consumeAllVisCrafting(wand, player, aspects, true);
-            if (craftMatrix instanceof ArcaneWorkbenchBlockEntity workbench) {
-                workbench.markWandChanged();
+        if (aspects.size() > 0) {
+            if (wand.getItem() instanceof WandItem wandItem && wandItem.consumeAllVisCrafting(wand, player, aspects, false)) {
+                wandItem.consumeAllVisCrafting(wand, player, aspects, true);
+                if (craftMatrix instanceof ArcaneWorkbenchBlockEntity workbench) {
+                    workbench.markWandChanged();
+                }
+            } else if (craftMatrix instanceof ArcaneWorkbenchBlockEntity workbench
+                && player.level() instanceof ServerLevel serverLevel) {
+                thaumcraft.ultimate.WorkbenchChargerBlockEntity.consumeAuraVis(serverLevel, workbench.getBlockPos(), aspects, true);
             }
         }
         CraftingInput.Positioned positioned = CraftingInput.ofPositioned(ArcaneCrafting.GRID_SIZE, ArcaneCrafting.GRID_SIZE, grid);

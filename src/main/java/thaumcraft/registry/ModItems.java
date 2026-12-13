@@ -322,6 +322,12 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.PocketPlaneKeyItem> POCKET_PLANE_KEY = RegistryHelper.registerItem(ITEMS, "pocket_plane_key", thaumcraft.ultimate.PocketPlaneKeyItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
     // === Mage Comfort 2.0 (Stage 5) ===
     public static final DeferredItem<thaumcraft.ultimate.InsightQuillItem> INSIGHT_QUILL = RegistryHelper.registerItem(ITEMS, "insight_quill", thaumcraft.ultimate.InsightQuillItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    // === Echoes of Thaumcraft 6 (v2.19.0) ===
+    public static final DeferredItem<thaumcraft.ultimate.CloudstepperRingItem> CLOUDSTEPPER_RING = RegistryHelper.registerItem(ITEMS, "cloudstepper_ring", thaumcraft.ultimate.CloudstepperRingItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<thaumcraft.ultimate.VerdantCharmItem> VERDANT_CHARM = RegistryHelper.registerItem(ITEMS, "verdant_charm", thaumcraft.ultimate.VerdantCharmItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<thaumcraft.ultimate.GrappleGunItem> GRAPPLE_GUN = RegistryHelper.registerItem(ITEMS, "grapple_gun", thaumcraft.ultimate.GrappleGunItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<thaumcraft.ultimate.CausalityCollapserItem> CAUSALITY_COLLAPSER = RegistryHelper.registerItem(ITEMS, "causality_collapser", thaumcraft.ultimate.CausalityCollapserItem::new, properties -> properties.stacksTo(16).rarity(Rarity.EPIC));
+    public static final DeferredItem<thaumcraft.ultimate.CastersGauntletItem> CASTERS_GAUNTLET = RegistryHelper.registerItem(ITEMS, "casters_gauntlet", thaumcraft.ultimate.CastersGauntletItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

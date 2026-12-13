@@ -260,6 +260,47 @@ public final class ModBlocks {
         thaumcraft.ultimate.CrystalGrowthTotemBlock::new,
         properties -> rock(properties, 4.0F, 18.0F).noOcclusion().lightLevel(state -> 12)
     ));
+    // === Echoes of Thaumcraft 6 (v2.19.0) ===
+    public static final DeferredBlock<thaumcraft.ultimate.EssentiaTransfuserBlock> ESSENTIA_TRANSFUSER_EMPTY = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "essentia_transfuser_empty",
+        p -> new thaumcraft.ultimate.EssentiaTransfuserBlock(false, p),
+        properties -> rock(properties, 3.0F, 12.0F).noOcclusion().lightLevel(state -> 7)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.EssentiaTransfuserBlock> ESSENTIA_TRANSFUSER_FILL = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "essentia_transfuser_fill",
+        p -> new thaumcraft.ultimate.EssentiaTransfuserBlock(true, p),
+        properties -> rock(properties, 3.0F, 12.0F).noOcclusion().lightLevel(state -> 7)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.WorkbenchChargerBlock> WORKBENCH_CHARGER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "workbench_charger",
+        thaumcraft.ultimate.WorkbenchChargerBlock::new,
+        properties -> rock(properties, 3.5F, 15.0F).noOcclusion().lightLevel(state -> 10)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.ArcanePatternCrafterBlock> ARCANE_PATTERN_CRAFTER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "arcane_pattern_crafter",
+        thaumcraft.ultimate.ArcanePatternCrafterBlock::new,
+        properties -> rock(properties, 3.0F, 10.0F)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.FluxRiftBlock> FLUX_RIFT = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "flux_rift",
+        thaumcraft.ultimate.FluxRiftBlock::new,
+        properties -> rock(properties, 5.0F, 60.0F).noOcclusion().noCollission().lightLevel(state -> 11)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.VoidSiphonBlock> VOID_SIPHON = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "void_siphon",
+        thaumcraft.ultimate.VoidSiphonBlock::new,
+        properties -> rock(properties, 4.5F, 24.0F).noOcclusion().lightLevel(state -> 9)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.CrossbowTurretBlock> ARCANE_CROSSBOW_TURRET = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "arcane_crossbow_turret",
+        p -> new thaumcraft.ultimate.CrossbowTurretBlock(false, p),
+        properties -> rock(properties, 3.5F, 14.0F).noOcclusion().lightLevel(state -> 5)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.CrossbowTurretBlock> ADVANCED_CROSSBOW_TURRET = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "advanced_crossbow_turret",
+        p -> new thaumcraft.ultimate.CrossbowTurretBlock(true, p),
+        properties -> rock(properties, 4.5F, 22.0F).noOcclusion().lightLevel(state -> 8)
+    ));
 
     public static final DeferredBlock<MagicalLogBlock> GREATWOOD_LOG = withItem(
         RegistryHelper.registerBlock(BLOCKS, "greatwood_log", MagicalLogBlock::new, ModBlocks::log),

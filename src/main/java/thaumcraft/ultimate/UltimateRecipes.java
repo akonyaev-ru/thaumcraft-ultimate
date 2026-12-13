@@ -2253,5 +2253,223 @@ public final class UltimateRecipes {
                 TcIngredient.item("minecraft:emerald_block")
             )
         ));
+
+        // === Echoes of Thaumcraft 6 (v2.19.0) ===
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6CloudstepperRing",
+            "TC6_ARTIFACTS",
+            TcStack.of("thaumcraft:cloudstepper_ring"),
+            4,
+            new AspectList().add(Aspect.FLIGHT, 48).add(Aspect.AIR, 48).add(Aspect.MOTION, 32).add(Aspect.TRAVEL, 24),
+            TcIngredient.item("thaumcraft:mundane_ring"),
+            List.of(
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:wind_charge"),
+                TcIngredient.item("thaumcraft:quicksilver"),
+                TcIngredient.item("minecraft:feather"),
+                TcIngredient.item("thaumcraft:air_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6VerdantCharm",
+            "TC6_ARTIFACTS",
+            TcStack.of("thaumcraft:verdant_charm"),
+            4,
+            new AspectList().add(Aspect.HEAL, 48).add(Aspect.LIFE, 48).add(Aspect.PLANT, 32).add(Aspect.ORDER, 24),
+            TcIngredient.item("thaumcraft:mundane_amulet"),
+            List.of(
+                TcIngredient.item("minecraft:golden_apple"),
+                TcIngredient.item("thaumcraft:shimmerleaf"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("minecraft:glistering_melon_slice"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6GrappleGun",
+            "TC6_ARTIFACTS",
+            TcStack.of("thaumcraft:grapple_gun"),
+            4,
+            new AspectList().add(Aspect.MOTION, 40).add(Aspect.TRAVEL, 40).add(Aspect.MECHANISM, 32).add(Aspect.AIR, 24),
+            TcIngredient.item("minecraft:crossbow"),
+            List.of(
+                TcIngredient.item("minecraft:chain"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:chain")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6TransfuserEmpty",
+            "TC6_ESSENTIA_DEVICES",
+            TcStack.of("thaumcraft:essentia_transfuser_empty"),
+            3,
+            new AspectList().add(Aspect.EXCHANGE, 32).add(Aspect.VOID, 24).add(Aspect.MOTION, 24).add(Aspect.AURA, 16),
+            TcIngredient.item("thaumcraft:brass_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:essentia_tube"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6TransfuserFill",
+            "TC6_ESSENTIA_DEVICES",
+            TcStack.of("thaumcraft:essentia_transfuser_fill"),
+            3,
+            new AspectList().add(Aspect.EXCHANGE, 32).add(Aspect.ORDER, 24).add(Aspect.MOTION, 24).add(Aspect.AURA, 16),
+            TcIngredient.item("thaumcraft:brass_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:essentia_tube"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6WorkbenchCharger",
+            "TC6_ESSENTIA_DEVICES",
+            TcStack.of("thaumcraft:workbench_charger"),
+            4,
+            new AspectList().add(Aspect.AURA, 40).add(Aspect.MAGIC, 32).add(Aspect.ORDER, 32).add(Aspect.ENERGY, 24),
+            TcIngredient.item("thaumcraft:vis_relay"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:brass_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6PatternCrafter",
+            "TC6_ESSENTIA_DEVICES",
+            TcStack.of("thaumcraft:arcane_pattern_crafter"),
+            3,
+            new AspectList().add(Aspect.CRAFT, 40).add(Aspect.MECHANISM, 32).add(Aspect.ORDER, 24),
+            TcIngredient.item("minecraft:crafting_table"),
+            List.of(
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("minecraft:piston"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:greatwood_planks"),
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("minecraft:hopper")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6FluxRift",
+            "TC6_FLUX_RIFTS",
+            TcStack.of("thaumcraft:flux_rift"),
+            7,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.ELDRITCH, 64).add(Aspect.TAINT, 48).add(Aspect.ENTROPY, 48),
+            TcIngredient.item("thaumcraft:void_seed"),
+            List.of(
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:tainted_goo"),
+                TcIngredient.item("minecraft:ender_eye"),
+                TcIngredient.item("thaumcraft:entropy_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6VoidSiphon",
+            "TC6_FLUX_RIFTS",
+            TcStack.of("thaumcraft:void_siphon"),
+            6,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.MECHANISM, 48).add(Aspect.ELDRITCH, 40).add(Aspect.ENERGY, 32),
+            TcIngredient.item("thaumcraft:void_metal_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("thaumcraft:thaumium_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6CausalityCollapser",
+            "TC6_FLUX_RIFTS",
+            TcStack.of("thaumcraft:causality_collapser"),
+            5,
+            new AspectList().add(Aspect.ENTROPY, 48).add(Aspect.ELDRITCH, 48).add(Aspect.VOID, 40).add(Aspect.ENERGY, 32),
+            TcIngredient.item("thaumcraft:alumentum"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:ender_pearl"),
+                TcIngredient.item("thaumcraft:salis_mundus")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6CrossbowTurret",
+            "TC6_TURRETS_GAUNTLET",
+            TcStack.of("thaumcraft:arcane_crossbow_turret"),
+            4,
+            new AspectList().add(Aspect.WEAPON, 40).add(Aspect.MECHANISM, 40).add(Aspect.MOTION, 24).add(Aspect.MIND, 24),
+            TcIngredient.item("minecraft:crossbow"),
+            List.of(
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("thaumcraft:greatwood_planks"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:dispenser"),
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("thaumcraft:order_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6AdvancedCrossbowTurret",
+            "TC6_TURRETS_GAUNTLET",
+            TcStack.of("thaumcraft:advanced_crossbow_turret"),
+            6,
+            new AspectList().add(Aspect.WEAPON, 64).add(Aspect.MIND, 48).add(Aspect.MECHANISM, 48).add(Aspect.MAGIC, 40),
+            TcIngredient.item("thaumcraft:arcane_crossbow_turret"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:crystal_brain"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6CastersGauntlet",
+            "TC6_TURRETS_GAUNTLET",
+            TcStack.of("thaumcraft:casters_gauntlet"),
+            7,
+            new AspectList().add(Aspect.MAGIC, 64).add(Aspect.AURA, 64).add(Aspect.WEAPON, 48).add(Aspect.EXCHANGE, 48).add(Aspect.ENERGY, 40),
+            TcIngredient.item("thaumcraft:thaumium_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:ichor_ingot"),
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:enchanted_fabric"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:salis_mundus"),
+                TcIngredient.item("thaumcraft:brass_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
     }
 }

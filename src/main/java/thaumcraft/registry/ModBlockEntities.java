@@ -176,6 +176,39 @@ public final class ModBlockEntities {
         "crystal_growth_totem",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.CrystalGrowthTotemBlockEntity::new, ModBlocks.CRYSTAL_GROWTH_TOTEM.get()).build(null)
     );
+    // === Echoes of Thaumcraft 6 (v2.19.0) ===
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.EssentiaTransfuserBlockEntity>> ESSENTIA_TRANSFUSER = BLOCK_ENTITIES.register(
+        "essentia_transfuser",
+        () -> BlockEntityType.Builder.of(
+            thaumcraft.ultimate.EssentiaTransfuserBlockEntity::new,
+            ModBlocks.ESSENTIA_TRANSFUSER_EMPTY.get(),
+            ModBlocks.ESSENTIA_TRANSFUSER_FILL.get()
+        ).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.WorkbenchChargerBlockEntity>> WORKBENCH_CHARGER = BLOCK_ENTITIES.register(
+        "workbench_charger",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.WorkbenchChargerBlockEntity::new, ModBlocks.WORKBENCH_CHARGER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.ArcanePatternCrafterBlockEntity>> ARCANE_PATTERN_CRAFTER = BLOCK_ENTITIES.register(
+        "arcane_pattern_crafter",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.ArcanePatternCrafterBlockEntity::new, ModBlocks.ARCANE_PATTERN_CRAFTER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.FluxRiftBlockEntity>> FLUX_RIFT = BLOCK_ENTITIES.register(
+        "flux_rift",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.FluxRiftBlockEntity::new, ModBlocks.FLUX_RIFT.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.VoidSiphonBlockEntity>> VOID_SIPHON = BLOCK_ENTITIES.register(
+        "void_siphon",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.VoidSiphonBlockEntity::new, ModBlocks.VOID_SIPHON.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.CrossbowTurretBlockEntity>> CROSSBOW_TURRET = BLOCK_ENTITIES.register(
+        "crossbow_turret",
+        () -> BlockEntityType.Builder.of(
+            thaumcraft.ultimate.CrossbowTurretBlockEntity::new,
+            ModBlocks.ARCANE_CROSSBOW_TURRET.get(),
+            ModBlocks.ADVANCED_CROSSBOW_TURRET.get()
+        ).build(null)
+    );
     public static final Supplier<BlockEntityType<NodeJarBlockEntity>> NODE_JAR = BLOCK_ENTITIES.register(
         "node_jar",
         () -> BlockEntityType.Builder.of(NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get()).build(null)

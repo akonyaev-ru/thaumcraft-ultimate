@@ -110,6 +110,27 @@ public final class UltimateKeys {
         ByteBufCodecs.VAR_INT
     );
 
+    public record GauntletSpell(int medium, int modifier, int effect) {
+        public static final GauntletSpell DEFAULT = new GauntletSpell(0, 0, 0);
+        public static final Codec<GauntletSpell> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.INT.fieldOf("medium").forGetter(GauntletSpell::medium),
+            Codec.INT.fieldOf("modifier").forGetter(GauntletSpell::modifier),
+            Codec.INT.fieldOf("effect").forGetter(GauntletSpell::effect)
+        ).apply(instance, GauntletSpell::new));
+    }
+
+    public static final StackKey<GauntletSpell> GAUNTLET_SPELL = StackKey.register(
+        "tc6_gauntlet_spell",
+        GauntletSpell.CODEC,
+        ByteBufCodecs.fromCodec(GauntletSpell.CODEC)
+    );
+
+    public static final StackKey<Integer> GRAPPLE_MODE = StackKey.register(
+        "tc6_grapple_mode",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
     private UltimateKeys() {
     }
 

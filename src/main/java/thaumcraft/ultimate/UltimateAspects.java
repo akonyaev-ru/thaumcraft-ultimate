@@ -186,5 +186,20 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:insight_quill", tags().add(Aspect.MIND, 28).add(Aspect.MAGIC, 24).add(Aspect.ORDER, 16));
         register("thaumcraft:arcane_disenchanter", tags().add(Aspect.MAGIC, 32).add(Aspect.EXCHANGE, 28).add(Aspect.MIND, 24));
         register("thaumcraft:crystal_growth_totem", tags().add(Aspect.PLANT, 32).add(Aspect.LIFE, 28).add(Aspect.CRYSTAL, 24));
+
+        // === Echoes of Thaumcraft 6 (v2.19.0) ===
+        register("thaumcraft:cloudstepper_ring", tags().add(Aspect.FLIGHT, 20).add(Aspect.AIR, 18).add(Aspect.MOTION, 14).add(Aspect.TRAVEL, 12));
+        register("thaumcraft:verdant_charm", tags().add(Aspect.HEAL, 20).add(Aspect.LIFE, 18).add(Aspect.PLANT, 16).add(Aspect.ORDER, 12));
+        register("thaumcraft:grapple_gun", tags().add(Aspect.TRAVEL, 20).add(Aspect.MOTION, 18).add(Aspect.MECHANISM, 14).add(Aspect.AIR, 12));
+        register("thaumcraft:essentia_transfuser_empty", tags().add(Aspect.EXCHANGE, 16).add(Aspect.VOID, 14).add(Aspect.MOTION, 12).add(Aspect.AURA, 10));
+        register("thaumcraft:essentia_transfuser_fill", tags().add(Aspect.EXCHANGE, 16).add(Aspect.ORDER, 14).add(Aspect.MOTION, 12).add(Aspect.AURA, 10));
+        register("thaumcraft:workbench_charger", tags().add(Aspect.AURA, 20).add(Aspect.MAGIC, 18).add(Aspect.ORDER, 16).add(Aspect.ENERGY, 14));
+        register("thaumcraft:arcane_pattern_crafter", tags().add(Aspect.CRAFT, 20).add(Aspect.MECHANISM, 18).add(Aspect.ORDER, 14));
+        register("thaumcraft:flux_rift", tags().add(Aspect.VOID, 32).add(Aspect.ELDRITCH, 32).add(Aspect.TAINT, 24).add(Aspect.ENTROPY, 24));
+        register("thaumcraft:void_siphon", tags().add(Aspect.VOID, 28).add(Aspect.MECHANISM, 22).add(Aspect.ELDRITCH, 18).add(Aspect.ENERGY, 16));
+        register("thaumcraft:causality_collapser", tags().add(Aspect.ENTROPY, 24).add(Aspect.ELDRITCH, 24).add(Aspect.VOID, 20).add(Aspect.ENERGY, 18));
+        register("thaumcraft:arcane_crossbow_turret", tags().add(Aspect.WEAPON, 20).add(Aspect.MECHANISM, 18).add(Aspect.MOTION, 14).add(Aspect.MIND, 12));
+        register("thaumcraft:advanced_crossbow_turret", tags().add(Aspect.WEAPON, 32).add(Aspect.MIND, 26).add(Aspect.MECHANISM, 24).add(Aspect.MAGIC, 20));
+        register("thaumcraft:casters_gauntlet", tags().add(Aspect.MAGIC, 36).add(Aspect.AURA, 32).add(Aspect.WEAPON, 28).add(Aspect.EXCHANGE, 24));
     }
 }
