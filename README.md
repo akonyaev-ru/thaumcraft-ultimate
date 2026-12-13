@@ -43,9 +43,9 @@
   <img src="docs/media/modpack_floating_island.gif" width="100%" alt="Мир сборки Arcane Horizons: Сумеречный лес, ProjectE и Декор" />
 </p>
 
-- **The Twilight Forest (Сумеречный лес)** — легендарное измерение-спутник Thaumcraft: Нага, Башня Лича, Гидра, Ур-Гаст, Снежная Королева, лабиринты, сушилки, ягоды и уникальные трофеи.
+- **The Twilight Forest (Сумеречный лес)** — легендарное измерение-спутник Thaumcraft: Нага, Лич, Гидра, Ур-Гаст, Снежная Королева, лабиринты и трофеи. В `v2.18.0` все боссы, 45+ мобов, трофеи, металлы и природные блоки Сумеречного леса получили **полные аспекты Thaumcraft** для Таумометра и переплавки в эссенцию.
 - **Внешние Земли Древних** — классические Обелиски Древних в Обычном мире с порталом в лабиринт Древних и Жемчужиной сингулярности.
-- **ProjectE — баланс «Золотая середина»** — встроен прямо в ядро `Thaumcraft Ultimate`: справедливый EMC выдан только базовым ресурсам Thaumcraft и аддонов (осколки, янтарь, ртуть, травы, жир, магический камень и др.), а эндгейм-магия (Таум-металл, Пустота, Ихор, броня, посохи, големы, реликвии и узлы ауры) намеренно оставлена без EMC, чтобы магия и исследования оставались смыслом игры.
+- **ProjectE — баланс «Золотая середина»** — встроен прямо в ядро `Thaumcraft Ultimate`: справедливый EMC выдан базовым ресурсам Thaumcraft и аддонов, природному дереву/камню Сумеречного леса, сырью декоративных модов и **всем 7 270 блокам Chipped** (наследуют EMC исходного ванильного блока), а эндгейм-магия и трофеи боссов намеренно оставлены без EMC. Все ключевые предметы ProjectE также имеют аспекты Thaumcraft, а **Магический Дозатор** и **Ядро Инвентариума** напрямую работают с Конденсаторами и Алхимическими сундуками ProjectE и складами Tom's Simple Storage (`IItemHandler`).
 
 ---
 
@@ -75,7 +75,7 @@
 </p>
 
 - **6 стихий и 55 гибридов** — Грозовой, Временной, Древний, Алхимический, Цветущий и Резонансный узлы свободно скрещиваются в уникальные слияния вроде *Голодного × Грозового*.
-- **Безопасный Голодный узел** — по-прежнему притягивает, ранит и жадно поглощает брошенные предметы ради роста Вис, но не разрушает блоки вашей базы в одиночной игре.
+- **Безопасный Голодный узел и аккуратный размер** — по-прежнему притягивает, ранит и жадно поглощает предметы ради роста Вис (но не разрушает блоки базы в одиночной игре), а мягкий визуальный потолок не даёт раскормленному узлу на 1 000+ Вис раздуваться на всю комнату.
 - **Бережный перенос и стабильность** — *Захват Узла* убирает любой узел в банку без потери яркости, *Сингулярная жемчужина* поднимает его до Яркого (+12 Вис), а один *Стабилизатор Матрицы* даёт −25 к нестабильности вместо сотен свечей.
 
 ---
@@ -172,20 +172,29 @@
 ---
 
 <a id="start"></a>
-## Как начать игру
+## Как начать игру (установка в 1 клик)
 
-1. Установите **Minecraft 1.21.1** с **NeoForge 21.1.256+** (требуется Java 21, рекомендуется 4–6 ГБ ОЗУ).
-2. Скачайте актуальный **`thaumcraft-ultimate-2.17.14-ultimate-1.21.1.jar`** и ресурспак **`ThaumcraftUltimate-RU-Pack.zip`** из раздела **Releases**.
-3. Поместите моды в папку `mods/`, ресурспак `ThaumcraftUltimate-RU-Pack.zip` — в `resourcepacks/` (включите в *Настройки → Наборы ресурсов* и поднимите **выше `Mod Resources`**), а шейдеры — в `shaderpacks/` (включаются в игре клавишей **`O`**).
+Требуется **Minecraft 1.21.1** с **NeoForge 21.1.256+** (Java 21, рекомендуется 4–6 ГБ ОЗУ). Всю сборку из **61 мода + 2 шейдеров + русификатора + Clean Rain + бесконфликтных клавиш** можно поставить автоматически:
+
+- **Prism Launcher / Modrinth App / ATLauncher:** скачайте **`ArcaneHorizons-2.18.0-1.21.1.mrpack`** из раздела [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) и импортируйте файл в лаунчер — всё установится и настроится само.
+- **Legacy Launcher (macOS / Linux) — 1 команда в Терминале:**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_modpack.sh | bash
+  ```
+- **Legacy Launcher (Windows) — 1 команда в PowerShell:**
+  ```powershell
+  irm https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_modpack.ps1 | iex
+  ```
+- **Ручная установка (только ядро):** скачайте `thaumcraft-ultimate-2.18.0-ultimate-1.21.1.jar` и `ThaumcraftUltimate-RU-Pack.zip` из [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) (поднимите русификатор **выше `Mod Resources`** в *Настройки → Наборы ресурсов*; шейдеры включаются клавишей **`O`**).
 
 <details>
 <summary><b>Полный состав сборки (61 мод + 2 шейдера + русификатор и Clean Rain) и технические детали</b></summary>
 
-- **Магия и измерения (13):** `Thaumcraft Ultimate v2.17.14-ultimate`, `The Twilight Forest 4.8.3345`, `ProjectE 1.1.0`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
+- **Магия и измерения (13):** `Thaumcraft Ultimate v2.18.0-ultimate`, `The Twilight Forest 4.8.3345`, `ProjectE 1.1.0`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
 - **Строительство и декор (13):** `Chipped 4.0.2` (`Athena 4.0.6`, `Resourceful Lib 3.0.12`), `FramedBlocks 10.6.3`, `Architect's Palette 1.4.0`, `Macaw's Roofs 2.3.2`, `Macaw's Windows 2.4.2`, `Macaw's Doors 1.1.5`, `Macaw's Bridges 3.1.2`, `Handcrafted 4.0.3`, `Supplementaries 4.1.6` (`Moonlight Lib 3.9.4`), `Beautify 2.0.2`.
 - **Графика, свет и оптимизация (7 + 2 шейдера):** `Sodium 0.8.13`, `Iris Shaders 1.8.14-beta.1`, `Sodium Dynamic Lights 2.0.0` (`Sodium Options API 2.0.0`, `TxniLib 2.0.0`), `Lithium 0.15.4`, `FerriteCore 7.0.3` + шейдеры `Complementary Reimagined r5.10.1` и `MakeUp — Ultra Fast 9.6b`.
 - **Удобство, склад, карта и геймпад (28):** `Sophisticated Backpacks 3.26.26` (`Sophisticated Core 1.5.49`), `Tom's Simple Storage 2.4.2`, `Carry On 2.2.6.13`, `Corpse 1.1.22`, `MmmMmmMmmMmm 2.1.2`, `Cosmetic Armor Reworked Forked 0.0.4` (`Architectury API 13.0.12`), `Trade Cycling 1.0.23`, `Controlling 19.0.7` (`Searchables 1.0.2`), `ExtraSounds Next 1.5.6`, `Better Zoom 3.1.1`, `Nature's Compass 3.4.0`, `Explorer's Compass 3.4.0`, `JourneyMap 6.0.11`, `Jade 15.10.6`, `Neat 1.21-47`, `Polymorph 1.1.0`, `Mouse Tweaks 2.26.1`, `Client Sort 3.89.2`, `Enchantment Descriptions 21.1.11` (`Bookshelf 21.1.81`, `Prickle 21.1.11`), `AppleSkin 3.0.9`, `FallingTree 1.21.1.11`, `Controlify 3.0.1+lts` (`YACL 3.8.2`).
-- **Совместимость:** в `neoforge.mods.toml` сохранён идентификатор `version="1.1.3"` для полной совместимости с внешними аддонами TC4; встроенный баланс ProjectE (`data/thaumcraft/pe_custom_conversions/`) активируется автоматически при наличии ProjectE; единый ресурспак `ThaumcraftUltimate-RU-Pack.zip` закрывает 8 913 строк перевода, добавляет чистый дождь и снег (Clean Rain) и скрывает верхнюю полоску использования из Thaumic Additions.
+- **Совместимость:** в `neoforge.mods.toml` сохранён идентификатор `version="1.1.3"` для полной совместимости с внешними аддонами TC4; `CrossModAspects` добавляет аспекты всем боссам/мобам/ресурсам Twilight Forest, ProjectE и 7 270 блокам Chipped; встроенный баланс ProjectE (`data/thaumcraft/pe_custom_conversions/`) активируется автоматически при наличии ProjectE; Магический Дозатор и Ядро Инвентариума поддерживают NeoForge `IItemHandler` (Конденсаторы ProjectE, Алхимические сундуки, Tom's Storage); верхняя красно-зелёная полоса Thaumic Additions отключена программно в `GuiBlit`; единый ресурспак `ThaumcraftUltimate-RU-Pack.zip` закрывает 8 913 строк перевода и добавляет Clean Rain.
 - **Права:** сборка создана для личного использования. Оригинальный Thaumcraft и его художественное наследие принадлежат **Azanor**.
 
 </details>
