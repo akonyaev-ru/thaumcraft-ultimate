@@ -1,0 +1,37 @@
+{
+  "parent": "thaumcraft:arcane_horizons/infusion_matrix",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:essentia_transfuser_fill",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.essentia_automation.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.essentia_automation.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_transfuser": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thaumcraft:essentia_transfuser_fill",
+              "thaumcraft:essentia_transfuser_empty"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

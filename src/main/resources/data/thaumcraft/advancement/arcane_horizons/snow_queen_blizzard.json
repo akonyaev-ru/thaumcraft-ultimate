@@ -1,0 +1,34 @@
+{
+  "parent": "thaumcraft:arcane_horizons/hydra_flame",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:focus_snow_queen",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.snow_queen_blizzard.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.snow_queen_blizzard.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_snow_queen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:focus_snow_queen"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

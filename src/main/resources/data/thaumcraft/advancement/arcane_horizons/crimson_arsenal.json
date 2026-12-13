@@ -1,0 +1,78 @@
+{
+  "parent": "thaumcraft:arcane_horizons/crimson_ichor_set",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:crimson_ichor_sword",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.crimson_arsenal.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.crimson_arsenal.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:crimson_ichor_sword"
+          }
+        ]
+      }
+    },
+    "pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:crimson_ichor_pickaxe"
+          }
+        ]
+      }
+    },
+    "axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:crimson_ichor_axe"
+          }
+        ]
+      }
+    },
+    "shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:crimson_ichor_shovel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sword"
+    ],
+    [
+      "pickaxe"
+    ],
+    [
+      "axe"
+    ],
+    [
+      "shovel"
+    ]
+  ],
+  "rewards": {
+    "experience": 600
+  }
+}

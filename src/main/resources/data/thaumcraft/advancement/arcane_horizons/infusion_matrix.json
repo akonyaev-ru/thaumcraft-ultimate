@@ -1,0 +1,34 @@
+{
+  "parent": "thaumcraft:arcane_horizons/crucible",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:runic_matrix",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.infusion_matrix.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.infusion_matrix.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_matrix": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:runic_matrix"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

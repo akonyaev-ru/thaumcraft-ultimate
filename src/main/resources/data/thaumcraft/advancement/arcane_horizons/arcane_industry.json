@@ -1,0 +1,38 @@
+{
+  "parent": "thaumcraft:arcane_horizons/essentia_automation",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:workbench_charger",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.arcane_industry.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.arcane_industry.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_device": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thaumcraft:workbench_charger",
+              "thaumcraft:arcane_pattern_crafter",
+              "thaumcraft:inventarium_core"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

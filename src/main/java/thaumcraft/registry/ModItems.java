@@ -328,6 +328,10 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.GrappleGunItem> GRAPPLE_GUN = RegistryHelper.registerItem(ITEMS, "grapple_gun", thaumcraft.ultimate.GrappleGunItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<thaumcraft.ultimate.CausalityCollapserItem> CAUSALITY_COLLAPSER = RegistryHelper.registerItem(ITEMS, "causality_collapser", thaumcraft.ultimate.CausalityCollapserItem::new, properties -> properties.stacksTo(16).rarity(Rarity.EPIC));
     public static final DeferredItem<thaumcraft.ultimate.CastersGauntletItem> CASTERS_GAUNTLET = RegistryHelper.registerItem(ITEMS, "casters_gauntlet", thaumcraft.ultimate.CastersGauntletItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    // === Twilight Forest x Thaumcraft Relics (v2.20.0) ===
+    public static final DeferredItem<thaumcraft.ultimate.HydraFlameFocusItem> FOCUS_HYDRA_FLAME = RegistryHelper.registerItem(ITEMS, "focus_hydra_flame", thaumcraft.ultimate.HydraFlameFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.SnowQueenFocusItem> FOCUS_SNOW_QUEEN = RegistryHelper.registerItem(ITEMS, "focus_snow_queen", thaumcraft.ultimate.SnowQueenFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
+    public static final DeferredItem<thaumcraft.ultimate.TwilightScepterItem> TWILIGHT_SCEPTER = RegistryHelper.registerItem(ITEMS, "twilight_scepter", thaumcraft.ultimate.TwilightScepterItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

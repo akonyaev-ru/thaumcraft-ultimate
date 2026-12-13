@@ -2471,5 +2471,60 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:balanced_shard")
             )
         ));
+
+        // === Twilight Forest x Thaumcraft Cross-Mod Relics (v2.20.0, safe fallback if TF absent) ===
+        boolean hasTf = net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("twilightforest", "fiery_blood")
+        );
+        TcRecipes.register(new InfusionRecipe(
+            "TfFocusHydraFlame",
+            "TWILIGHT_ARCANA",
+            TcStack.of("thaumcraft:focus_hydra_flame"),
+            5,
+            new AspectList().add(Aspect.FIRE, 64).add(Aspect.BEAST, 32).add(Aspect.MAGIC, 40).add(Aspect.ENTROPY, 32),
+            TcIngredient.item("thaumcraft:focus_fire"),
+            List.of(
+                TcIngredient.item(hasTf ? "twilightforest:fiery_blood" : "minecraft:blaze_rod"),
+                TcIngredient.item(hasTf ? "twilightforest:fiery_ingot" : "thaumcraft:alumentum"),
+                TcIngredient.item("thaumcraft:fire_shard"),
+                TcIngredient.item(hasTf ? "twilightforest:fiery_tears" : "minecraft:ghast_tear"),
+                TcIngredient.item("thaumcraft:nitor"),
+                TcIngredient.item("thaumcraft:fire_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TfFocusSnowQueen",
+            "TWILIGHT_ARCANA",
+            TcStack.of("thaumcraft:focus_snow_queen"),
+            5,
+            new AspectList().add(Aspect.COLD, 64).add(Aspect.WATER, 48).add(Aspect.AIR, 32).add(Aspect.MAGIC, 40),
+            TcIngredient.item("thaumcraft:focus_frost"),
+            List.of(
+                TcIngredient.item(hasTf ? "twilightforest:alpha_yeti_fur" : "minecraft:blue_ice"),
+                TcIngredient.item(hasTf ? "twilightforest:ice_bomb" : "minecraft:packed_ice"),
+                TcIngredient.item("thaumcraft:water_shard"),
+                TcIngredient.item(hasTf ? "twilightforest:arctic_fur" : "minecraft:snow_block"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:air_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "TfTwilightScepter",
+            "TWILIGHT_ARCANA",
+            TcStack.of("thaumcraft:twilight_scepter"),
+            6,
+            new AspectList().add(Aspect.AURA, 64).add(Aspect.MAGIC, 64).add(Aspect.PLANT, 48).add(Aspect.FIRE, 40),
+            TcIngredient.item("thaumcraft:silverwood_rod"),
+            List.of(
+                TcIngredient.item(hasTf ? "twilightforest:carminite" : "minecraft:redstone_block"),
+                TcIngredient.item(hasTf ? "twilightforest:ironwood_ingot" : "thaumcraft:thaumium_ingot"),
+                TcIngredient.item(hasTf ? "twilightforest:knightmetal_ingot" : "thaumcraft:void_metal_ingot"),
+                TcIngredient.item(hasTf ? "twilightforest:naga_scale" : "minecraft:emerald"),
+                TcIngredient.item(hasTf ? "twilightforest:fiery_blood" : "minecraft:blaze_powder"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
     }
 }

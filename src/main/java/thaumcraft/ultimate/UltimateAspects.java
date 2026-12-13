@@ -201,5 +201,10 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:arcane_crossbow_turret", tags().add(Aspect.WEAPON, 20).add(Aspect.MECHANISM, 18).add(Aspect.MOTION, 14).add(Aspect.MIND, 12));
         register("thaumcraft:advanced_crossbow_turret", tags().add(Aspect.WEAPON, 32).add(Aspect.MIND, 26).add(Aspect.MECHANISM, 24).add(Aspect.MAGIC, 20));
         register("thaumcraft:casters_gauntlet", tags().add(Aspect.MAGIC, 36).add(Aspect.AURA, 32).add(Aspect.WEAPON, 28).add(Aspect.EXCHANGE, 24));
+
+        // === Twilight Forest x Thaumcraft Relics (v2.20.0) ===
+        register("thaumcraft:focus_hydra_flame", tags().add(Aspect.FIRE, 32).add(Aspect.BEAST, 20).add(Aspect.WEAPON, 20).add(Aspect.MAGIC, 16));
+        register("thaumcraft:focus_snow_queen", tags().add(Aspect.COLD, 32).add(Aspect.WATER, 20).add(Aspect.ARMOR, 18).add(Aspect.MAGIC, 16));
+        register("thaumcraft:twilight_scepter", tags().add(Aspect.AURA, 32).add(Aspect.MAGIC, 28).add(Aspect.PLANT, 20).add(Aspect.HEAL, 16));
     }
 }

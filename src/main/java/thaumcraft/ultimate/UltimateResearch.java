@@ -905,5 +905,23 @@ public final class UltimateResearch {
             .setParents("TC6_ARTIFACTS", "TC6_ESSENTIA_DEVICES")
             .setSpecial()
             .registerResearchItem();
+
+        // === Twilight Forest x Thaumcraft Cross-Mod Arcana (v2.20.0) ===
+        new ResearchItem(
+            "TWILIGHT_ARCANA",
+            CATEGORY,
+            new AspectList().add(Aspect.FIRE, 16).add(Aspect.COLD, 16).add(Aspect.AURA, 16).add(Aspect.PLANT, 14),
+            14, -5, 3,
+            TcStack.of("thaumcraft:twilight_scepter")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TWILIGHT_ARCANA.1"),
+                ResearchPage.infusion("TfFocusHydraFlame"),
+                ResearchPage.infusion("TfFocusSnowQueen"),
+                ResearchPage.infusion("TfTwilightScepter")
+            )
+            .setParents("TC6_ARTIFACTS")
+            .setSpecial()
+            .registerResearchItem();
     }
 }

@@ -1,0 +1,38 @@
+{
+  "parent": "thaumcraft:arcane_horizons/ichor_awakening",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:node_breeder",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.node_mastery.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.node_mastery.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_node_tech": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thaumcraft:node_breeder",
+              "thaumcraft:hungry_node_dispenser",
+              "thaumcraft:essentia_crystallarium"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

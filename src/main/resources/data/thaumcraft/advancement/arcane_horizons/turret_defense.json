@@ -1,0 +1,37 @@
+{
+  "parent": "thaumcraft:arcane_horizons/arcane_industry",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:arcane_crossbow_turret",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.turret_defense.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.turret_defense.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_turret": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thaumcraft:arcane_crossbow_turret",
+              "thaumcraft:advanced_crossbow_turret"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

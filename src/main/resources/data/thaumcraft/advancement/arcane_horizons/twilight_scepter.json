@@ -1,0 +1,34 @@
+{
+  "parent": "thaumcraft:arcane_horizons/snow_queen_blizzard",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:twilight_scepter",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.twilight_scepter.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.twilight_scepter.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_scepter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:twilight_scepter"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 350
+  }
+}

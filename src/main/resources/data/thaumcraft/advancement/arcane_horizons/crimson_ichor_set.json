@@ -1,0 +1,78 @@
+{
+  "parent": "thaumcraft:arcane_horizons/ichor_awakening",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:ultimate_ichor_chestplate",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.crimson_ichor_set.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.crimson_ichor_set.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:ultimate_ichor_helmet"
+          }
+        ]
+      }
+    },
+    "chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:ultimate_ichor_chestplate"
+          }
+        ]
+      }
+    },
+    "leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:ultimate_ichor_leggings"
+          }
+        ]
+      }
+    },
+    "boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:ultimate_ichor_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "helmet"
+    ],
+    [
+      "chestplate"
+    ],
+    [
+      "leggings"
+    ],
+    [
+      "boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

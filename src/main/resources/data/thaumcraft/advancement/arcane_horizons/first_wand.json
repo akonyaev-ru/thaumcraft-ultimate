@@ -1,0 +1,34 @@
+{
+  "parent": "thaumcraft:arcane_horizons/root",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:wand",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.first_wand.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.first_wand.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_wand": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:wand"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 25
+  }
+}

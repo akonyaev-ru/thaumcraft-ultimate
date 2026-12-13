@@ -1,0 +1,37 @@
+{
+  "parent": "thaumcraft:arcane_horizons/void_metal",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:void_siphon",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.tame_the_rift.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.tame_the_rift.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_rift_tech": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "thaumcraft:void_siphon",
+              "thaumcraft:causality_collapser"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 350
+  }
+}

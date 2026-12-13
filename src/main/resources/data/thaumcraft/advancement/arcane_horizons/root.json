@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "thaumcraft:thaumonomicon",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.root.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.root.desc"
+    },
+    "background": "thaumcraft:textures/block/arcane_stone.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "welcome": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "thaumcraft:arcane_horizons/infusion_matrix",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:casters_gauntlet",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.casters_gauntlet.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.casters_gauntlet.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_gauntlet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "thaumcraft:casters_gauntlet"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}
