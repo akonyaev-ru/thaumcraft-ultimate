@@ -2360,5 +2360,125 @@ public final class UltimateRecipes {
                 TcIngredient.item("thaumcraft:balanced_shard")
             )
         ));
+
+        // === TC6 & Thaumic Augmentation Devices & Relics (v2.23.0) ===
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6ArcaneBore",
+            "TC6_CELESTIAL",
+            TcStack.of("thaumcraft:tc6_arcane_bore"),
+            5,
+            new AspectList().add(Aspect.MINE, 64).add(Aspect.MECHANISM, 48).add(Aspect.EARTH, 48).add(Aspect.MAGIC, 32),
+            TcIngredient.item("thaumcraft:elemental_pickaxe"),
+            List.of(
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:focus_excavation"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("minecraft:diamond_pickaxe"),
+                TcIngredient.item("thaumcraft:earth_shard"),
+                TcIngredient.item("thaumcraft:greatwood_planks")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6LampOfInterdiction",
+            "TC6_CELESTIAL",
+            TcStack.of("thaumcraft:lamp_of_interdiction"),
+            4,
+            new AspectList().add(Aspect.LIGHT, 48).add(Aspect.ARMOR, 48).add(Aspect.AIR, 32).add(Aspect.ORDER, 32),
+            TcIngredient.item("thaumcraft:arcane_lamp"),
+            List.of(
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:shield"),
+                TcIngredient.item("thaumcraft:nitor"),
+                TcIngredient.item("minecraft:gold_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6CelestialSextant",
+            "TC6_CELESTIAL",
+            TcStack.of("thaumcraft:celestial_sextant"),
+            3,
+            new AspectList().add(Aspect.SENSES, 40).add(Aspect.LIGHT, 40).add(Aspect.ORDER, 32).add(Aspect.MIND, 32),
+            TcIngredient.item("thaumcraft:thaumometer"),
+            List.of(
+                TcIngredient.item("minecraft:spyglass"),
+                TcIngredient.item("minecraft:gold_ingot"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("minecraft:amethyst_shard"),
+                TcIngredient.item("thaumcraft:air_shard"),
+                TcIngredient.item("minecraft:gold_ingot")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6FluxCondenser",
+            "TC6_AUGMENTATION",
+            TcStack.of("thaumcraft:flux_condenser"),
+            6,
+            new AspectList().add(Aspect.TAINT, 48).add(Aspect.ORDER, 64).add(Aspect.CRYSTAL, 48).add(Aspect.MECHANISM, 48),
+            TcIngredient.item("thaumcraft:alchemical_construct"),
+            List.of(
+                TcIngredient.item("thaumcraft:vis_filter"),
+                TcIngredient.item("thaumcraft:silverwood_log"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:thaumium_ingot"),
+                TcIngredient.item("thaumcraft:vis_filter"),
+                TcIngredient.item("thaumcraft:order_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6RiftStabilizer",
+            "TC6_AUGMENTATION",
+            TcStack.of("thaumcraft:rift_stabilizer"),
+            7,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.ORDER, 64).add(Aspect.ELDRITCH, 48).add(Aspect.MECHANISM, 48),
+            TcIngredient.item("thaumcraft:void_metal_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:matrix_stabilizer"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:order_shard"),
+                TcIngredient.item("thaumcraft:arcane_stone"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:balanced_shard")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6RiftMover",
+            "TC6_AUGMENTATION",
+            TcStack.of("thaumcraft:rift_mover"),
+            7,
+            new AspectList().add(Aspect.VOID, 64).add(Aspect.TRAVEL, 64).add(Aspect.ELDRITCH, 48).add(Aspect.MAGIC, 48),
+            TcIngredient.item("minecraft:ender_eye"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:void_seed"),
+                TcIngredient.item("thaumcraft:focus_node_jar"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("minecraft:ender_pearl")
+            )
+        ));
+
+        TcRecipes.register(new InfusionRecipe(
+            "Tc6ImpulseCannon",
+            "TC6_AUGMENTATION",
+            TcStack.of("thaumcraft:impulse_cannon"),
+            7,
+            new AspectList().add(Aspect.WEAPON, 64).add(Aspect.ENERGY, 64).add(Aspect.AIR, 48).add(Aspect.MECHANISM, 48),
+            TcIngredient.item("thaumcraft:thaumium_ingot"),
+            List.of(
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:focus_shock"),
+                TcIngredient.item("thaumcraft:balanced_shard"),
+                TcIngredient.item("thaumcraft:void_metal_ingot"),
+                TcIngredient.item("thaumcraft:essentia_resonator"),
+                TcIngredient.item("minecraft:diamond")
+            )
+        ));
     }
 }

@@ -131,6 +131,24 @@ public final class UltimateKeys {
         ByteBufCodecs.VAR_INT
     );
 
+    public static final StackKey<Integer> RIFT_CAPTURED = StackKey.register(
+        "tc6_rift_captured",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
+    public static final StackKey<Integer> IMPULSE_LENS = StackKey.register(
+        "tc6_impulse_lens",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
+    public static final StackKey<Integer> CELESTIAL_NOTE_TYPE = StackKey.register(
+        "tc6_celestial_note_type",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
     private UltimateKeys() {
     }
 

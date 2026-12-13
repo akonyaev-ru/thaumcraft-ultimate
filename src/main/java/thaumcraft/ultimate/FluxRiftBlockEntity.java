@@ -24,6 +24,7 @@ import thaumcraft.registry.ModBlockEntities;
 public class FluxRiftBlockEntity extends TcBlockEntity {
     private int ticks;
     private int stability = 100;
+    private int stabilizedTicks;
 
     public FluxRiftBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FLUX_RIFT.get(), pos, state);
@@ -33,9 +34,21 @@ public class FluxRiftBlockEntity extends TcBlockEntity {
         return stability;
     }
 
-    public void drainForSiphon() {
-        stability = Math.max(10, stability - 2);
+    public boolean isStabilized() {
+        return stabilizedTicks > 0;
+    }
+
+    public void stabilize() {
+        stability = 100;
+        stabilizedTicks = 60;
         setChanged();
+    }
+
+    public void drainForSiphon() {
+        if (!isStabilized()) {
+            stability = Math.max(10, stability - 2);
+            setChanged();
+        }
     }
 
     @Override
@@ -55,6 +68,9 @@ public class FluxRiftBlockEntity extends TcBlockEntity {
             return;
         }
         rift.ticks++;
+        if (rift.stabilizedTicks > 0) {
+            rift.stabilizedTicks--;
+        }
         double cx = pos.getX() + 0.5;
         double cy = pos.getY() + 0.6;
         double cz = pos.getZ() + 0.5;
@@ -69,12 +85,12 @@ public class FluxRiftBlockEntity extends TcBlockEntity {
             serverLevel.playSound(null, pos, SoundEvents.PORTAL_AMBIENT, SoundSource.BLOCKS, 0.35F, 0.55F);
         }
 
-        // Gentle void pull on nearby monsters (players are only lightly nudged unless right inside)
+        // Gentle void pull on nearby monsters (disabled for players when stabilized)
         if (rift.ticks % 5 == 0) {
             AABB area = new AABB(pos).inflate(5.0);
             Vec3 center = new Vec3(cx, cy, cz);
             for (LivingEntity entity : serverLevel.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
-                if (entity instanceof Player p && (p.isCreative() || p.isSpectator())) {
+                if (entity instanceof Player p && (p.isCreative() || p.isSpectator() || rift.isStabilized())) {
                     continue;
                 }
                 double dist = entity.position().distanceTo(center);

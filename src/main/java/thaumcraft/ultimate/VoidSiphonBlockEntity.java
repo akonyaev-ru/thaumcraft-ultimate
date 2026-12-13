@@ -87,7 +87,8 @@ public class VoidSiphonBlockEntity extends TcBlockEntity {
         if (riftPos == null) {
             return;
         }
-        siphon.progress += 20;
+        boolean stabilized = serverLevel.getBlockEntity(riftPos) instanceof FluxRiftBlockEntity r && r.isStabilized();
+        siphon.progress += stabilized ? 40 : 20;
         if (serverLevel.getBlockEntity(riftPos) instanceof FluxRiftBlockEntity rift) {
             rift.drainForSiphon();
         }

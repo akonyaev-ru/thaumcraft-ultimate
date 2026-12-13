@@ -198,5 +198,15 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:focus_hydra_flame", tags().add(Aspect.FIRE, 32).add(Aspect.BEAST, 20).add(Aspect.WEAPON, 20).add(Aspect.MAGIC, 16));
         register("thaumcraft:focus_snow_queen", tags().add(Aspect.COLD, 32).add(Aspect.WATER, 20).add(Aspect.ARMOR, 18).add(Aspect.MAGIC, 16));
         register("thaumcraft:twilight_scepter", tags().add(Aspect.AURA, 32).add(Aspect.MAGIC, 28).add(Aspect.PLANT, 20).add(Aspect.HEAL, 16));
+
+        // === TC6 & Thaumic Augmentation Legacy (v2.23.0) ===
+        register("thaumcraft:tc6_arcane_bore", tags().add(Aspect.MINE, 32).add(Aspect.MECHANISM, 28).add(Aspect.MAGIC, 20).add(Aspect.EARTH, 16));
+        register("thaumcraft:lamp_of_interdiction", tags().add(Aspect.LIGHT, 24).add(Aspect.ARMOR, 24).add(Aspect.AIR, 18).add(Aspect.MAGIC, 16));
+        register("thaumcraft:flux_condenser", tags().add(Aspect.TAINT, 24).add(Aspect.ORDER, 28).add(Aspect.CRYSTAL, 20).add(Aspect.MECHANISM, 20));
+        register("thaumcraft:rift_stabilizer", tags().add(Aspect.VOID, 32).add(Aspect.ORDER, 32).add(Aspect.ELDRITCH, 24).add(Aspect.MECHANISM, 20));
+        register("thaumcraft:rift_mover", tags().add(Aspect.VOID, 32).add(Aspect.TRAVEL, 28).add(Aspect.ELDRITCH, 24).add(Aspect.MAGIC, 20));
+        register("thaumcraft:impulse_cannon", tags().add(Aspect.WEAPON, 36).add(Aspect.ENERGY, 32).add(Aspect.AIR, 24).add(Aspect.MECHANISM, 24));
+        register("thaumcraft:celestial_sextant", tags().add(Aspect.SENSES, 24).add(Aspect.LIGHT, 20).add(Aspect.ORDER, 20).add(Aspect.MIND, 16));
+        register("thaumcraft:celestial_notes", tags().add(Aspect.MIND, 16).add(Aspect.LIGHT, 12).add(Aspect.AURA, 12));
     }
 }

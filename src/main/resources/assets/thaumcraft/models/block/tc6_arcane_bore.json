@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "thaumcraft:block/tc6_arcane_bore_side",
+    "front": "thaumcraft:block/tc6_arcane_bore_front",
+    "side": "thaumcraft:block/tc6_arcane_bore_side"
+  }
+}

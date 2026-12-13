@@ -331,6 +331,11 @@ public final class ModItems {
     public static final DeferredItem<thaumcraft.ultimate.HydraFlameFocusItem> FOCUS_HYDRA_FLAME = RegistryHelper.registerItem(ITEMS, "focus_hydra_flame", thaumcraft.ultimate.HydraFlameFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.SnowQueenFocusItem> FOCUS_SNOW_QUEEN = RegistryHelper.registerItem(ITEMS, "focus_snow_queen", thaumcraft.ultimate.SnowQueenFocusItem::new, thaumcraft.wand.focus.FocusItem::properties);
     public static final DeferredItem<thaumcraft.ultimate.TwilightScepterItem> TWILIGHT_SCEPTER = RegistryHelper.registerItem(ITEMS, "twilight_scepter", thaumcraft.ultimate.TwilightScepterItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    // === TC6 & Thaumic Augmentation Relics (v2.23.0) ===
+    public static final DeferredItem<thaumcraft.ultimate.RiftMoverItem> RIFT_MOVER = RegistryHelper.registerItem(ITEMS, "rift_mover", thaumcraft.ultimate.RiftMoverItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<thaumcraft.ultimate.ImpulseCannonItem> IMPULSE_CANNON = RegistryHelper.registerItem(ITEMS, "impulse_cannon", thaumcraft.ultimate.ImpulseCannonItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<thaumcraft.ultimate.CelestialSextantItem> CELESTIAL_SEXTANT = RegistryHelper.registerItem(ITEMS, "celestial_sextant", thaumcraft.ultimate.CelestialSextantItem::new, properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<thaumcraft.ultimate.CelestialNotesItem> CELESTIAL_NOTES = RegistryHelper.registerItem(ITEMS, "celestial_notes", thaumcraft.ultimate.CelestialNotesItem::new, properties -> properties.stacksTo(16).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> GREATWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "greatwood_rod");
     public static final DeferredItem<Item> OBSIDIAN_ROD = RegistryHelper.registerSimpleItem(ITEMS, "obsidian_rod");
     public static final DeferredItem<Item> SILVERWOOD_ROD = RegistryHelper.registerSimpleItem(ITEMS, "silverwood_rod");

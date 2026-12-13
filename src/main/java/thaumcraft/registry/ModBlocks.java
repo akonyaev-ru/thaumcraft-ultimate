@@ -291,6 +291,27 @@ public final class ModBlocks {
         thaumcraft.ultimate.VoidSiphonBlock::new,
         properties -> rock(properties, 4.5F, 24.0F).noOcclusion().lightLevel(state -> 9)
     ));
+    // === TC6 & Thaumic Augmentation Devices (v2.23.0) ===
+    public static final DeferredBlock<thaumcraft.ultimate.Tc6ArcaneBoreBlock> TC6_ARCANE_BORE = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "tc6_arcane_bore",
+        thaumcraft.ultimate.Tc6ArcaneBoreBlock::new,
+        properties -> rock(properties, 4.0F, 18.0F).noOcclusion().lightLevel(state -> 7)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.InterdictionLampBlock> LAMP_OF_INTERDICTION = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "lamp_of_interdiction",
+        thaumcraft.ultimate.InterdictionLampBlock::new,
+        properties -> rock(properties, 3.0F, 15.0F).noOcclusion().lightLevel(state -> 15)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.FluxCondenserBlock> FLUX_CONDENSER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "flux_condenser",
+        thaumcraft.ultimate.FluxCondenserBlock::new,
+        properties -> rock(properties, 4.5F, 22.0F).noOcclusion().lightLevel(state -> 10)
+    ));
+    public static final DeferredBlock<thaumcraft.ultimate.RiftStabilizerBlock> RIFT_STABILIZER = withItem(RegistryHelper.registerBlock(BLOCKS,
+        "rift_stabilizer",
+        thaumcraft.ultimate.RiftStabilizerBlock::new,
+        properties -> rock(properties, 5.0F, 28.0F).noOcclusion().lightLevel(state -> 11)
+    ));
     public static final DeferredBlock<thaumcraft.ultimate.CrossbowTurretBlock> ARCANE_CROSSBOW_TURRET = withItem(RegistryHelper.registerBlock(BLOCKS,
         "arcane_crossbow_turret",
         p -> new thaumcraft.ultimate.CrossbowTurretBlock(false, p),

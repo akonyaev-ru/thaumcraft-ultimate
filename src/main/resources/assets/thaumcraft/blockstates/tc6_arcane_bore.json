@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumcraft:block/tc6_arcane_bore"
+    },
+    "facing=east": {
+      "model": "thaumcraft:block/tc6_arcane_bore",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumcraft:block/tc6_arcane_bore",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumcraft:block/tc6_arcane_bore",
+      "y": 270
+    }
+  }
+}

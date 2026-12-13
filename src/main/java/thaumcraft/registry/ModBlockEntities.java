@@ -201,6 +201,22 @@ public final class ModBlockEntities {
         "void_siphon",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.VoidSiphonBlockEntity::new, ModBlocks.VOID_SIPHON.get()).build(null)
     );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.Tc6ArcaneBoreBlockEntity>> TC6_ARCANE_BORE = BLOCK_ENTITIES.register(
+        "tc6_arcane_bore",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.Tc6ArcaneBoreBlockEntity::new, ModBlocks.TC6_ARCANE_BORE.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.InterdictionLampBlockEntity>> LAMP_OF_INTERDICTION = BLOCK_ENTITIES.register(
+        "lamp_of_interdiction",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.InterdictionLampBlockEntity::new, ModBlocks.LAMP_OF_INTERDICTION.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.FluxCondenserBlockEntity>> FLUX_CONDENSER = BLOCK_ENTITIES.register(
+        "flux_condenser",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.FluxCondenserBlockEntity::new, ModBlocks.FLUX_CONDENSER.get()).build(null)
+    );
+    public static final Supplier<BlockEntityType<thaumcraft.ultimate.RiftStabilizerBlockEntity>> RIFT_STABILIZER = BLOCK_ENTITIES.register(
+        "rift_stabilizer",
+        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.RiftStabilizerBlockEntity::new, ModBlocks.RIFT_STABILIZER.get()).build(null)
+    );
     public static final Supplier<BlockEntityType<thaumcraft.ultimate.CrossbowTurretBlockEntity>> CROSSBOW_TURRET = BLOCK_ENTITIES.register(
         "crossbow_turret",
         () -> BlockEntityType.Builder.of(

@@ -886,5 +886,40 @@ public final class UltimateResearch {
             .setParents("TC6_ARTIFACTS")
             .setSpecial()
             .registerResearchItem();
+
+        // === TC6 & Thaumic Augmentation Legacy (v2.23.0) ===
+        new ResearchItem(
+            "TC6_AUGMENTATION",
+            CATEGORY,
+            new AspectList().add(Aspect.VOID, 18).add(Aspect.ORDER, 18).add(Aspect.WEAPON, 16).add(Aspect.MECHANISM, 16),
+            15, -3, 3,
+            TcStack.of("thaumcraft:impulse_cannon")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TC6_AUGMENTATION.1"),
+                ResearchPage.infusion("Tc6FluxCondenser"),
+                ResearchPage.infusion("Tc6RiftStabilizer"),
+                ResearchPage.infusion("Tc6RiftMover"),
+                ResearchPage.infusion("Tc6ImpulseCannon")
+            )
+            .setParents("TC6_FLUX_RIFTS", "TC6_CASTERS_GAUNTLET")
+            .setSpecial()
+            .registerResearchItem();
+
+        new ResearchItem(
+            "TC6_CELESTIAL",
+            CATEGORY,
+            new AspectList().add(Aspect.LIGHT, 16).add(Aspect.SENSES, 16).add(Aspect.MINE, 16).add(Aspect.ARMOR, 14),
+            15, -1, 2,
+            TcStack.of("thaumcraft:celestial_sextant")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.TC6_CELESTIAL.1"),
+                ResearchPage.infusion("Tc6ArcaneBore"),
+                ResearchPage.infusion("Tc6LampOfInterdiction"),
+                ResearchPage.infusion("Tc6CelestialSextant")
+            )
+            .setParents("TC6_ESSENTIA_DEVICES")
+            .registerResearchItem();
     }
 }
