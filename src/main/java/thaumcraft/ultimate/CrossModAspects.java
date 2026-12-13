@@ -159,8 +159,6 @@ public final class CrossModAspects extends AspectRegistrar {
         entity("twilightforest:swarm_spider", tags().add(Aspect.BEAST, 2).add(Aspect.POISON, 2));
     }
 
-    }
-
     private void registerBuildingAndUtilityMods() {
         // Architect's Palette
         fill("architects_palette:algal_blend", tags().add(Aspect.WATER, 2).add(Aspect.EARTH, 2).add(Aspect.PLANT, 1));
