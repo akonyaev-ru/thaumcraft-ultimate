@@ -1,0 +1,74 @@
+# Arcane Horizons: safe Carry On blacklist protecting Thaumcraft machines/nodes,
+# ProjectE condensers/relays, Tom's Storage terminals, and bosses from accidental pickup/NBT loss.
+
+[blacklist]
+	# Tile Entities / Blocks that cannot be picked up
+	forbiddenTiles = [
+		"#forge:immovable",
+		"#forge:relocation_not_supported",
+		"#neoforge:immovable",
+		"#neoforge:relocation_not_supported",
+		"#c:relocation_not_supported",
+		"minecraft:end_portal",
+		"minecraft:end_gateway",
+		"minecraft:nether_portal",
+		"minecraft:piston_head",
+		"minecraft:spawner",
+		"minecraft:*_bed",
+		"minecraft:*_door",
+		"minecraft:tall_grass",
+		"minecraft:large_fern",
+		"minecraft:peony",
+		"minecraft:rose_bush",
+		"minecraft:lilac",
+		"minecraft:sunflower",
+		"minecraft:big_dripleaf_stem",
+		"minecraft:waterlily",
+		"minecraft:cake",
+		"minecraft:tall_seagrass",
+		"thaumcraft:*",
+		"thaumicadditions:*",
+		"thaumicbases:*",
+		"thaumicexploration:*",
+		"gadomancy:*",
+		"forbidden_magic:*",
+		"projecte:*",
+		"toms_storage:*",
+		"twilightforest:*_boss_spawner",
+		"twilightforest:twilight_portal"
+	]
+
+	# Entities that cannot be picked up
+	forbiddenEntities = [
+		"minecraft:ender_dragon",
+		"minecraft:wither",
+		"minecraft:warden",
+		"minecraft:elder_guardian",
+		"thaumcraft:*",
+		"twilightforest:naga",
+		"twilightforest:lich",
+		"twilightforest:minoshroom",
+		"twilightforest:hydra",
+		"twilightforest:knight_phantom",
+		"twilightforest:ur_ghast",
+		"twilightforest:alpha_yeti",
+		"twilightforest:snow_queen",
+		"twilightforest:quest_ram",
+		"twilightforest:armored_giant",
+		"twilightforest:giant_miner",
+		"dummmmmmy:target_dummy"
+	]
+
+	# Entities that cannot have other entities stacked on top of them
+	forbiddenStacking = [
+		"minecraft:ender_dragon",
+		"minecraft:wither",
+		"minecraft:warden",
+		"thaumcraft:*",
+		"twilightforest:naga",
+		"twilightforest:lich",
+		"twilightforest:hydra",
+		"twilightforest:ur_ghast",
+		"twilightforest:alpha_yeti",
+		"twilightforest:snow_queen"
+	]

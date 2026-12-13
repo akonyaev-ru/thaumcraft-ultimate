@@ -1,0 +1,15 @@
+# Arcane Horizons: clean Neat mob health bars (non-intrusive, hides full-HP clutter and Target Dummy)
+max_distance = 24
+max_distance_without_line_of_sight = 8
+height_above_mob = 0.6
+draw_background = true
+background_height = 6
+health_bar_height = 4
+hp_text_height = 14
+show_current_hp = true
+show_hp_percentage = false
+show_armor = true
+show_attributes = true
+show_entity_name = true
+show_entity_full_health = false
+blacklist = ["minecraft:shulker", "minecraft:armor_stand", "minecraft:cod", "minecraft:salmon", "minecraft:pufferfish", "minecraft:tropical_fish", "minecraft:tadpole", "dummmmmmy:target_dummy"]

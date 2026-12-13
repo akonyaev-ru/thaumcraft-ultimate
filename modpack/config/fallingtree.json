@@ -1,0 +1,40 @@
+{
+  "trees": {
+    "allowedLogs": [
+      "thaumcraft:greatwood_log",
+      "thaumcraft:silverwood_log",
+      "twilightforest:twilight_oak_log",
+      "twilightforest:canopy_log",
+      "twilightforest:mangrove_log",
+      "twilightforest:dark_log",
+      "twilightforest:time_log",
+      "twilightforest:transformation_log",
+      "twilightforest:mining_log",
+      "twilightforest:sorting_log"
+    ],
+    "allowedLeaves": [
+      "thaumcraft:greatwood_leaves",
+      "thaumcraft:silverwood_leaves",
+      "twilightforest:twilight_oak_leaves",
+      "twilightforest:canopy_leaves",
+      "twilightforest:mangrove_leaves",
+      "twilightforest:dark_leaves",
+      "twilightforest:time_leaves",
+      "twilightforest:transformation_leaves",
+      "twilightforest:mining_leaves",
+      "twilightforest:sorting_leaves"
+    ],
+    "breakMode": "INSTANTANEOUS",
+    "maxScanSize": 600,
+    "maxSize": 320,
+    "maxSizeAction": "CUT",
+    "leavesBreaking": true,
+    "leavesBreakingForceRadius": 2,
+    "allowMixedLogs": false,
+    "breakNetherTreeWarts": true,
+    "breakMangroveRoots": true
+  },
+  "sneakMode": "SNEAK_DISABLE",
+  "breakInCreative": false,
+  "lootInCreative": false
+}

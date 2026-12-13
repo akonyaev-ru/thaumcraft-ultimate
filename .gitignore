@@ -19,3 +19,4 @@ logs/
 modpack/mods/
 modpack/resourcepacks/
 modpack/shaderpacks/
+modpack/*.mrpack

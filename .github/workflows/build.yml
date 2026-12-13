@@ -8,6 +8,8 @@ on:
     paths-ignore:
       - "**.md"
       - "tools/**"
+      - "scripts/**"
+      - "modpack/config/**"
       - "research.xml"
       - "cmds"
   workflow_dispatch:
@@ -55,11 +57,20 @@ jobs:
         run: |
           tag="$MC"
           notes="$(git log -1 --format='%h: %s')"
-          for old in "$tag" "$VERSION-$MC" "nightly-$MC"; do gh release delete "$old" --cleanup-tag --yes || true; done
           latest=false
           if [ "$GITHUB_REF_NAME" = "main" ]; then latest=true; fi
-          gh release create "$tag" build/libs/*.jar \
-            --latest="$latest" \
-            --target "$GITHUB_SHA" \
-            --title "$MC" \
-            --notes "$notes"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # Preserve modpack (.mrpack) and RU resource pack assets; replace only old core JARs
+            old_jars="$(gh release view "$tag" --json assets -q '.assets[].name | select(startswith("thaumcraft-ultimate-") and endswith(".jar"))')"
+            for asset in $old_jars; do
+              gh release delete-asset "$tag" "$asset" --yes || true
+            done
+            gh release upload "$tag" build/libs/*.jar --clobber
+            gh release edit "$tag" --target "$GITHUB_SHA" --notes "$notes" --latest="$latest"
+          else
+            gh release create "$tag" build/libs/*.jar \
+              --latest="$latest" \
+              --target "$GITHUB_SHA" \
+              --title "$MC" \
+              --notes "$notes"
+          fi
