@@ -215,11 +215,14 @@ public class CastersGauntletItem extends Item {
                 return true;
             }
         }
-        // Fallback: if wearing Ultimate Ichor Armor (passive infinite aura conduit), allow casting directly!
-        if (UltimateIchorArmorItem.hasFullSet(player)) {
-            return true;
+        // Fallback: if wearing full Ultimate Ichor Armor (passive infinite aura conduit), allow casting directly!
+        int ultPieces = 0;
+        for (ItemStack armor : player.getArmorSlots()) {
+            if (armor.getItem() instanceof UltimateIchorArmorItem) {
+                ultPieces++;
+            }
         }
-        return false;
+        return ultPieces >= 4;
     }
 
     private static void castSpell(ServerLevel level, Player player, UltimateKeys.GauntletSpell spell) {
@@ -276,7 +279,7 @@ public class CastersGauntletItem extends Item {
             if (spell.medium() == MED_BOLT) {
                 ModNetwork.sendToNear(
                     level, null, hitPos.x, hitPos.y, hitPos.z, 48.0,
-                    new NodeZapPayload((float) start.x, (float) start.y, (float) start.z, (float) hitPos.x, (float) hitPos.y, (float) hitPos.z, colorForEffect(spell.effect()))
+                    new NodeZapPayload((float) start.x, (float) start.y, (float) start.z, (float) hitPos.x, (float) hitPos.y, (float) hitPos.z)
                 );
             }
             int steps = Math.max(8, (int) (start.distanceTo(hitPos) * 2.2));
@@ -303,11 +306,12 @@ public class CastersGauntletItem extends Item {
                         chainBounce(level, player, directTarget, spell.effect(), baseDmg * 0.8F);
                     }
                 }
+                final LivingEntity hitTarget = directTarget;
                 if (spell.medium() == MED_BURST || spell.effect() == EFF_RIFT) {
                     double br = (spell.effect() == EFF_RIFT ? 4.2 : 3.0) * radiusMult;
                     level.sendParticles(part, hitPos.x, hitPos.y, hitPos.z, 22, br * 0.3, 0.4, br * 0.3, 0.08);
                     AABB area = new AABB(hitPos.x - br, hitPos.y - 2.0, hitPos.z - br, hitPos.x + br, hitPos.y + 2.5, hitPos.z + br);
-                    for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, area, e -> e != player && e != directTarget && e.isAlive())) {
+                    for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, area, e -> e != player && e != hitTarget && e.isAlive())) {
                         applyEffectToEntity(level, player, mob, spell.effect(), baseDmg * 0.75F, hitPos);
                     }
                 }
@@ -333,7 +337,7 @@ public class CastersGauntletItem extends Item {
             ModNetwork.sendToNear(
                 level, null, next.getX(), next.getY() + 1.0, next.getZ(), 48.0,
                 new NodeZapPayload((float) prev.getX(), (float) (prev.getY() + 1.0), (float) prev.getZ(),
-                    (float) next.getX(), (float) (next.getY() + 1.0), (float) next.getZ(), colorForEffect(effect))
+                    (float) next.getX(), (float) (next.getY() + 1.0), (float) next.getZ())
             );
             applyEffectToEntity(level, player, next, effect, dmg, next.position());
             prev = next;

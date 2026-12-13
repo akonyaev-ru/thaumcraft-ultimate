@@ -94,7 +94,7 @@ public class VoidSiphonBlockEntity extends TcBlockEntity {
         ModNetwork.sendToNear(
             serverLevel, null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 32.0,
             new NodeZapPayload(riftPos.getX() + 0.5F, riftPos.getY() + 0.5F, riftPos.getZ() + 0.5F,
-                pos.getX() + 0.5F, pos.getY() + 0.9F, pos.getZ() + 0.5F, 0x9A20D8)
+                pos.getX() + 0.5F, pos.getY() + 0.9F, pos.getZ() + 0.5F)
         );
         serverLevel.sendParticles(ParticleTypes.PORTAL, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.2, 0.2, 0.2, 0.05);
 
