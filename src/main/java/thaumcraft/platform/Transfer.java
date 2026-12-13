@@ -177,6 +177,105 @@ public final class Transfer {
         return ItemHandlerHelper.insertItemStacked(handler, stack, simulate);
     }
 
+    public static @Nullable Container asExternalContainer(Level level, BlockPos pos, BlockEntity owner) {
+        IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
+        if (handler == null || handler.getSlots() <= 0) {
+            return null;
+        }
+        return new ItemHandlerContainerAdapter(handler, owner);
+    }
+
+    private static final class ItemHandlerContainerAdapter implements Container {
+        private final IItemHandler handler;
+        private final BlockEntity owner;
+
+        ItemHandlerContainerAdapter(IItemHandler handler, BlockEntity owner) {
+            this.handler = handler;
+            this.owner = owner;
+        }
+
+        @Override
+        public int getContainerSize() {
+            return handler.getSlots();
+        }
+
+        @Override
+        public boolean isEmpty() {
+            for (int i = 0; i < handler.getSlots(); i++) {
+                if (!handler.getStackInSlot(i).isEmpty()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override
+        public ItemStack getItem(int index) {
+            if (index < 0 || index >= handler.getSlots()) {
+                return ItemStack.EMPTY;
+            }
+            return handler.getStackInSlot(index);
+        }
+
+        @Override
+        public ItemStack removeItem(int index, int count) {
+            if (index < 0 || index >= handler.getSlots() || count <= 0) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack extracted = handler.extractItem(index, count, false);
+            if (!extracted.isEmpty()) {
+                owner.setChanged();
+            }
+            return extracted;
+        }
+
+        @Override
+        public ItemStack removeItemNoUpdate(int index) {
+            if (index < 0 || index >= handler.getSlots()) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack current = handler.getStackInSlot(index);
+            if (current.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            return handler.extractItem(index, current.getCount(), false);
+        }
+
+        @Override
+        public void setItem(int index, ItemStack stack) {
+            if (index < 0 || index >= handler.getSlots()) {
+                return;
+            }
+            ItemStack existing = handler.getStackInSlot(index);
+            if (!existing.isEmpty()) {
+                handler.extractItem(index, existing.getCount(), false);
+            }
+            if (!stack.isEmpty()) {
+                handler.insertItem(index, stack, false);
+            }
+            owner.setChanged();
+        }
+
+        @Override
+        public boolean canPlaceItem(int index, ItemStack stack) {
+            return index >= 0 && index < handler.getSlots() && handler.isItemValid(index, stack);
+        }
+
+        @Override
+        public void setChanged() {
+            owner.setChanged();
+        }
+
+        @Override
+        public boolean stillValid(net.minecraft.world.entity.player.Player player) {
+            return !owner.isRemoved();
+        }
+
+        @Override
+        public void clearContent() {
+        }
+    }
+
     public static ItemStack extract(Level level, BlockPos pos, @Nullable Direction side, Predicate<ItemStack> filter, int maxAmount, boolean simulate) {
         IItemHandler handler = items(level, pos, side);
         if (handler == null || maxAmount <= 0) {

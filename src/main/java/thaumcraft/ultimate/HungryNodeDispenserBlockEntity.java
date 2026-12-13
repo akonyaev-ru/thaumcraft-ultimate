@@ -14,9 +14,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
 import thaumcraft.blockentity.TcBlockEntity;
+import thaumcraft.platform.Transfer;
 import thaumcraft.compat.ValueInput;
 import thaumcraft.compat.ValueOutput;
 import thaumcraft.node.NodeBlockEntity;
@@ -141,21 +140,12 @@ public class HungryNodeDispenserBlockEntity extends TcBlockEntity {
             if (be instanceof InventariumCoreBlockEntity) {
                 continue;
             }
-            IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, adj, dir.getOpposite());
-            if (handler == null) {
-                handler = level.getCapability(Capabilities.ItemHandler.BLOCK, adj, null);
+            ItemStack taken = Transfer.extract(level, adj, dir.getOpposite(), s -> true, 1, false);
+            if (taken.isEmpty()) {
+                taken = Transfer.extract(level, adj, null, s -> true, 1, false);
             }
-            if (handler == null) {
-                continue;
-            }
-            for (int i = 0; i < handler.getSlots(); i++) {
-                ItemStack peek = handler.getStackInSlot(i);
-                if (!peek.isEmpty()) {
-                    ItemStack taken = handler.extractItem(i, 1, false);
-                    if (!taken.isEmpty()) {
-                        return taken;
-                    }
-                }
+            if (!taken.isEmpty()) {
+                return taken;
             }
         }
         return ItemStack.EMPTY;
