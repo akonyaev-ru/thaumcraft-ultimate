@@ -5,7 +5,7 @@
 $ErrorActionPreference = "Stop"
 $Repo = "akonyaev-ru/thaumcraft-ultimate"
 $Tag = "1.21.1"
-$MrpackName = "ArcaneHorizons-2.23.0-1.21.1.mrpack"
+$MrpackName = "ArcaneHorizons-2.24.0-1.21.1.mrpack"
 $MrpackUrl = "https://github.com/$Repo/releases/download/$Tag/$MrpackName"
 $McDir = if ($env:MC_DIR) { $env:MC_DIR } else { Join-Path $env:APPDATA ".minecraft" }
 
@@ -55,7 +55,7 @@ try {
             continue
         }
         Write-Progress -Activity "Downloading Modrinth files" -Status $Entry.path -PercentComplete ([int]($Idx * 100 / $Total))
-        Invoke-WebRequest -Uri $Entry.downloads[0] -OutFile $Dst -Headers @{ "User-Agent" = "ArcaneHorizons-Installer/2.23.0" }
+        Invoke-WebRequest -Uri $Entry.downloads[0] -OutFile $Dst -Headers @{ "User-Agent" = "ArcaneHorizons-Installer/2.24.0" }
     }
     Write-Progress -Activity "Downloading Modrinth files" -Completed
 
