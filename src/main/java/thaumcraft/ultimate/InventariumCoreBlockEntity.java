@@ -17,6 +17,8 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 import thaumcraft.blockentity.TcBlockEntity;
 import thaumcraft.registry.ModBlockEntities;
 
@@ -49,6 +51,11 @@ public class InventariumCoreBlockEntity extends TcBlockEntity {
                     BlockEntity be = level.getBlockEntity(cursor);
                     if (be instanceof Container container && !(be instanceof InventariumCoreBlockEntity) && container.getContainerSize() > 0) {
                         found.add(container);
+                    } else if (be != null && !(be instanceof InventariumCoreBlockEntity)) {
+                        IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, cursor, null);
+                        if (handler != null && handler.getSlots() > 0) {
+                            found.add(new ItemHandlerContainerAdapter(handler, be));
+                        }
                     }
                 }
             }
@@ -251,6 +258,101 @@ public class InventariumCoreBlockEntity extends TcBlockEntity {
         @Override
         public void clearContent() {
             // Never wipe base chests on clearContent
+        }
+    }
+
+    /**
+     * Bridges NeoForge IItemHandler storages (e.g., ProjectE Alchemical Chests/Condensers,
+     * Tom's Simple Storage) into the unified Inventarium Container view.
+     */
+    private static final class ItemHandlerContainerAdapter implements Container {
+        private final IItemHandler handler;
+        private final BlockEntity owner;
+
+        ItemHandlerContainerAdapter(IItemHandler handler, BlockEntity owner) {
+            this.handler = handler;
+            this.owner = owner;
+        }
+
+        @Override
+        public int getContainerSize() {
+            return handler.getSlots();
+        }
+
+        @Override
+        public boolean isEmpty() {
+            for (int i = 0; i < handler.getSlots(); i++) {
+                if (!handler.getStackInSlot(i).isEmpty()) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override
+        public ItemStack getItem(int index) {
+            if (index < 0 || index >= handler.getSlots()) {
+                return ItemStack.EMPTY;
+            }
+            return handler.getStackInSlot(index);
+        }
+
+        @Override
+        public ItemStack removeItem(int index, int count) {
+            if (index < 0 || index >= handler.getSlots() || count <= 0) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack extracted = handler.extractItem(index, count, false);
+            if (!extracted.isEmpty()) {
+                owner.setChanged();
+            }
+            return extracted;
+        }
+
+        @Override
+        public ItemStack removeItemNoUpdate(int index) {
+            if (index < 0 || index >= handler.getSlots()) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack current = handler.getStackInSlot(index);
+            if (current.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            return handler.extractItem(index, current.getCount(), false);
+        }
+
+        @Override
+        public void setItem(int index, ItemStack stack) {
+            if (index < 0 || index >= handler.getSlots()) {
+                return;
+            }
+            ItemStack existing = handler.getStackInSlot(index);
+            if (!existing.isEmpty()) {
+                handler.extractItem(index, existing.getCount(), false);
+            }
+            if (!stack.isEmpty()) {
+                handler.insertItem(index, stack, false);
+            }
+            owner.setChanged();
+        }
+
+        @Override
+        public boolean canPlaceItem(int index, ItemStack stack) {
+            return index >= 0 && index < handler.getSlots() && handler.isItemValid(index, stack);
+        }
+
+        @Override
+        public void setChanged() {
+            owner.setChanged();
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return !owner.isRemoved();
+        }
+
+        @Override
+        public void clearContent() {
         }
     }
 }

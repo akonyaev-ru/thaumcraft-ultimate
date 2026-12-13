@@ -14,6 +14,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
 import thaumcraft.blockentity.TcBlockEntity;
 import thaumcraft.compat.ValueInput;
 import thaumcraft.compat.ValueOutput;
@@ -129,6 +131,36 @@ public class HungryNodeDispenserBlockEntity extends TcBlockEntity {
         return ItemStack.EMPTY;
     }
 
+    private static ItemStack pullFromAdjacentItemHandler(ServerLevel level, BlockPos origin) {
+        for (Direction dir : Direction.values()) {
+            BlockPos adj = origin.relative(dir);
+            if (!level.isLoaded(adj)) {
+                continue;
+            }
+            BlockEntity be = level.getBlockEntity(adj);
+            if (be instanceof InventariumCoreBlockEntity) {
+                continue;
+            }
+            IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, adj, dir.getOpposite());
+            if (handler == null) {
+                handler = level.getCapability(Capabilities.ItemHandler.BLOCK, adj, null);
+            }
+            if (handler == null) {
+                continue;
+            }
+            for (int i = 0; i < handler.getSlots(); i++) {
+                ItemStack peek = handler.getStackInSlot(i);
+                if (!peek.isEmpty()) {
+                    ItemStack taken = handler.extractItem(i, 1, false);
+                    if (!taken.isEmpty()) {
+                        return taken;
+                    }
+                }
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, HungryNodeDispenserBlockEntity dispenser) {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
@@ -141,11 +173,15 @@ public class HungryNodeDispenserBlockEntity extends TcBlockEntity {
         if (hungry == null) {
             return;
         }
-        List<Container> sources = findSourceContainers(serverLevel, pos);
-        if (sources.isEmpty()) {
-            return;
+        // 1. Try direct NeoForge IItemHandler (ProjectE Condensers, Alchemical Chests, Tom's Storage, etc.)
+        ItemStack offering = pullFromAdjacentItemHandler(serverLevel, pos);
+        // 2. Fallback to vanilla Containers and nearby Automagy Inventarium Core
+        if (offering.isEmpty()) {
+            List<Container> sources = findSourceContainers(serverLevel, pos);
+            if (!sources.isEmpty()) {
+                offering = pullOneItem(sources);
+            }
         }
-        ItemStack offering = pullOneItem(sources);
         if (offering.isEmpty()) {
             return;
         }

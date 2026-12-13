@@ -47,6 +47,13 @@ public final class NodeRendering {
         poseStack.popPose();
     }
 
+    private static float visualAmount(float raw) {
+        if (raw <= 100.0F) {
+            return raw;
+        }
+        return Math.min(210.0F, 100.0F + (float) (Math.log1p((raw - 100.0F) / 60.0F) * 45.0F));
+    }
+
     public static void submit(
         MultiBufferSource buffers,
         PoseStack poseStack,
@@ -72,7 +79,7 @@ public final class NodeRendering {
         float average = 0.0F;
         for (Aspect aspect : aspects.getAspects()) {
             float layerAlpha = aspect.getBlend() == BLEND_TRANSLUCENT ? alpha * 1.5F : alpha;
-            int amount = aspects.getAmount(aspect);
+            float amount = visualAmount(aspects.getAmount(aspect));
             average += amount;
             float wave = (float) Math.sin(ticks / (14.0F - count)) * 0.25F + 0.5F;
             float layerScale = 0.2F + wave * (amount / 50.0F);

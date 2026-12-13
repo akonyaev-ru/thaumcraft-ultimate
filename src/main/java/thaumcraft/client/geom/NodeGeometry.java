@@ -86,6 +86,13 @@ public final class NodeGeometry {
         return blend == TRANSLUCENT ? translucent : additive;
     }
 
+    private static float visualAmount(float raw) {
+        if (raw <= 100.0F) {
+            return raw;
+        }
+        return Math.min(210.0F, 100.0F + (float) (Math.log1p((raw - 100.0F) / 60.0F) * 45.0F));
+    }
+
     private static void renderFull(Params params, QuadSink additive, QuadSink translucent) {
         long nanoTime = params.nanoTime();
         List<AspectLayer> layers = params.layers();
@@ -103,7 +110,7 @@ public final class NodeGeometry {
         boolean dual = isDual(params);
         float average = 0.0F;
         for (AspectLayer layer : layers) {
-            average += layer.amount();
+            average += visualAmount(layer.amount());
         }
         average /= layers.size();
         float baseCoreScale = (0.1F + average / 150.0F) * params.size();
@@ -113,7 +120,7 @@ public final class NodeGeometry {
         for (AspectLayer layer : layers) {
             float layerAlpha = layer.blend() == TRANSLUCENT ? alpha * 1.5F : alpha;
             float scale = (float) Math.sin(params.viewerTicks() / (14.0F - count)) * baseScale + baseScale * 2.0F;
-            scale = 0.2F + scale * (layer.amount() / 50.0F);
+            scale = 0.2F + scale * (visualAmount(layer.amount()) / 50.0F);
             scale *= params.size();
             angle = (float) (time % (5000 + 500 * count)) / (5000.0F + 500 * count) * TAU;
             float stripAlpha = layerAlpha / Math.max(1.0F, layers.size() / 2.0F);
