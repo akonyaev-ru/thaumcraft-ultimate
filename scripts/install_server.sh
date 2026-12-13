@@ -9,7 +9,7 @@ set -euo pipefail
 
 REPO="akonyaev-ru/thaumcraft-ultimate"
 RELEASE_TAG="1.21.1"
-MRPACK_NAME="ArcaneHorizons-2.21.0-1.21.1.mrpack"
+MRPACK_NAME="ArcaneHorizons-2.22.0-1.21.1.mrpack"
 MRPACK_URL="https://github.com/${REPO}/releases/download/${RELEASE_TAG}/${MRPACK_NAME}"
 NEOFORGE_VERSION="${NEOFORGE_VERSION:-21.1.256}"
 SERVER_DIR="${SERVER_DIR:-./arcane-horizons-server}"
@@ -91,7 +91,7 @@ print(f"    Extracted {overrides_count} bundled server files (core mod, addons, 
 mods_dir = os.path.join(server_dir, "mods")
 if os.path.isdir(mods_dir):
     for fn in os.listdir(mods_dir):
-        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.21.0" not in fn:
+        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.22.0" not in fn:
             os.remove(os.path.join(mods_dir, fn))
 
 files = [
@@ -112,7 +112,7 @@ def download_one(entry):
     last_err = None
     for url in entry.get("downloads", []):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ArcaneHorizons-ServerInstaller/2.21.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "ArcaneHorizons-ServerInstaller/2.22.0"})
             with urllib.request.urlopen(req, timeout=45) as resp:
                 data = resp.read()
             if expected_sha1 and hashlib.sha1(data).hexdigest().lower() != expected_sha1:

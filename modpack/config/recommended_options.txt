@@ -9,10 +9,7 @@ key_key.thaumcraft.baubles:key.keyboard.k
 key_key.curios.open.desc:key.keyboard.unknown
 key_key.thaumcraft.change_focus:key.keyboard.x
 key_key.thaumcraft.hover_harness:key.keyboard.h
-key_key.projecte.charge:key.keyboard.v
-key_key.projecte.mode:key.keyboard.g
-key_key.projecte.extra_function:key.keyboard.c
-key_key.projecte.fire_projectile:key.keyboard.r
+key_key.inventoryessentials.sort_inventory:key.keyboard.unknown
 key_key.twilightforest.red_thread_vision:key.keyboard.unknown
 key_key.iris.toggleShaders:key.keyboard.unknown
 key_key.iris.shaderpackSelection:key.keyboard.o

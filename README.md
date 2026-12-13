@@ -5,7 +5,7 @@
 <h2 align="center">Arcane Horizons: Thaumcraft Ultimate</h2>
 
 <p align="center">
-  Полноценная и честная магическая сборка для <b>Minecraft 1.21.1 (NeoForge)</b>, объединяющая живую магию <b>Thaumcraft 4 + Эхо TC6</b>, приключения <b>Сумеречного леса</b>, 7 подземелий <b>YUNG's</b>, 10 модов на строительство, живой звук, шейдеры <b>Iris</b> и полный русский перевод всех <b>74 модов</b>.
+  Полноценная и честная магическая сборка для <b>Minecraft 1.21.1 (NeoForge)</b>, объединяющая живую магию <b>Thaumcraft 4 + Эхо TC6</b>, приключения <b>Сумеречного леса</b>, 7 подземелий <b>YUNG's</b>, 10 модов на строительство, живой звук, шейдеры <b>Iris</b> и полный русский перевод всех <b>87 модов</b>.
 </p>
 
 <table width="100%">
@@ -14,7 +14,7 @@
       <td width="25%" align="center" valign="top"><b>Thaumcraft Ultimate</b><br/>Живая аура, 55 гибридов, 5 встроенных и 6 внешних аддонов</td>
       <td width="25%" align="center" valign="top"><b>Миры &amp; Подземелья</b><br/>Сумеречный лес + реликвии, 7 структур YUNG's и Внешние Земли</td>
       <td width="25%" align="center" valign="top"><b>Атмосфера &amp; Строительство</b><br/>Chipped, FramedBlocks, Macaw's, Iris, AmbientSounds 6 и эхо пещер</td>
-      <td width="25%" align="center" valign="top"><b>100% RU + Прогрессия</b><br/>Русификатор на 8 807 строк, дерево «Путь Архимага» (L) и сервер в 1 клик</td>
+      <td width="25%" align="center" valign="top"><b>100% RU + Прогрессия</b><br/>Русификатор на 8 925 строк, дерево «Путь Архимага» (L) и сервер в 1 клик</td>
     </tr>
   </tbody>
 </table>
@@ -61,8 +61,8 @@
 
 - **10 модов на строительство и уют** — **Chipped** (7 265 вариаций камня, дерева, витражей и фонарей), **FramedBlocks** (арки и скаты с текстурами любого мода, включая Thaumcraft), **Architect's Palette**, серия **Macaw's** (крыши, окна, двери, мосты), **Handcrafted**, **Supplementaries** и **Beautify**.
 - **Графика, свет, звук и живая атмосфера** — **Sodium 0.8.13 + Lithium + FerriteCore**, **Iris Shaders** с двумя готовыми шейдерами (*Complementary Reimagined* и лёгкий *MakeUp — Ultra Fast*), **Sodium Dynamic Lights** (факел, фонарь и нитор светят прямо в руках), **AmbientSounds 6** (живой шум леса, ветра, пещер и океана), **Sound Physics Remastered** (объёмное эхо в пещерах, храмах и залах башни) и **Subtle Effects** (искры, брызги, пар, пыль и мягкие частицы окружения).
-- **Удобство в походах и на базе** — **Sophisticated Backpacks** (рюкзак в слот Curios с автоподбором, верстаком и спальным мешком), **Tom's Simple Storage** (единый поиск по всем сундукам дома), **Carry On** (переноска сундуков с вещами на руках), **Corpse** (вещи после смерти не пропадают), **MmmMmmMmmMmm** (тренировочный манекен с подсчётом УВС для тестов посохов и мечей), **Cosmetic Armor Reworked** (косметическая броня поверх основной), **Trade Cycling** (смена торгов жителя одной кнопкой), **Controlling** (поиск клавиш и конфликтов), **ExtraSounds Next** (приятная озвучка инвентаря и UI), **Better Zoom** (плавный зум на `Z` с колёсиком мыши), **JourneyMap**, **Jade**, **Neat**, **FallingTree**, **Nature's & Explorer's Compass** и полная поддержка геймпада (**Controlify**).
-- **Единый русификатор `ThaumcraftUltimate-RU-Pack.zip`** — переводит **8 807** недостающих/исправленных строк в 29 сторонних модах (включая все 7 265 блоков Chipped, Twilight Forest 4.8, YUNG's, Sound Physics, Better Zoom, MmmMmmMmmMmm, ExtraSounds, Architect's Palette, JourneyMap, JEI, Jade, Backpacks и др.), встраивает **Clean Rain** (прозрачный не мешающий обзору дождь и снег) и убирает лишнюю верхнюю полоску использования предмета.
+- **Удобство в походах, управление инвентарём и комфорт на базе** — **Sophisticated Backpacks** (рюкзак в слот Curios с автоподбором, верстаком и спальным мешком), **Tom's Simple Storage** (единый поиск по всем сундукам дома), **Inventory Essentials** + встроенный **`Shift+Q`** (выброс всего стака из руки или слота, автопополнение блоков и инструментов, перенос всех предметов одного типа), **Crafting Tweaks** (очистка/баланс/поворот сетки верстака в 1 клик), **TrashSlot** (корзина в инвентаре на `Delete`), **Shulker Box Tooltip** (предпросмотр шалкеров и сумок при наведении), **Better Advancements** (широкое окно дерева «Путь Архимага»), **Equipment Compare** (сравнение надетой брони и инструментов), **Clumps** (объединение сфер опыта), **FastLeafDecay**, **RightClickHarvest** (сбор и пересадка урожая ПКМ), **NetherPortalFix**, **Carry On**, **Corpse**, **MmmMmmMmmMmm**, **Cosmetic Armor Reworked**, **Trade Cycling**, **Controlling**, **ExtraSounds Next**, **Better Zoom** (`Z`), **JourneyMap**, **Jade**, **Neat**, **FallingTree**, **Nature's & Explorer's Compass** и полная поддержка геймпада (**Controlify**).
+- **Единый русификатор `ThaumcraftUltimate-RU-Pack.zip`** — переводит **8 925** недостающих/исправленных строк в 37 сторонних модах (включая все 7 265 блоков Chipped, Twilight Forest 4.8, YUNG's, Sound Physics, Inventory Essentials, Crafting Tweaks, Better Zoom, MmmMmmMmmMmm, ExtraSounds, Architect's Palette, JourneyMap, JEI, Jade, Backpacks и др.), встраивает **Clean Rain** (прозрачный не мешающий обзору дождь и снег) и убирает лишнюю верхнюю полоску использования предмета.
 
 ---
 
@@ -176,9 +176,9 @@
 <a id="start"></a>
 ## Как начать игру (установка в 1 клик)
 
-Требуется **Minecraft 1.21.1** с **NeoForge 21.1.256+** (Java 21, рекомендуется 4–6 ГБ ОЗУ). Всю сборку из **74 модов + 2 шейдеров + русификатора + Clean Rain + бесконфликтных клавиш** можно поставить автоматически:
+Требуется **Minecraft 1.21.1** с **NeoForge 21.1.256+** (Java 21, рекомендуется 4–6 ГБ ОЗУ). Всю сборку из **87 модов + 2 шейдеров + русификатора + Clean Rain + бесконфликтных клавиш** можно поставить автоматически:
 
-- **Prism Launcher / Modrinth App / ATLauncher:** скачайте **`ArcaneHorizons-2.21.0-1.21.1.mrpack`** из раздела [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) и импортируйте файл в лаунчер — всё установится и настроится само.
+- **Prism Launcher / Modrinth App / ATLauncher:** скачайте **`ArcaneHorizons-2.22.0-1.21.1.mrpack`** из раздела [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) и импортируйте файл в лаунчер — всё установится и настроится само.
 - **Legacy Launcher (macOS / Linux) — 1 команда в Терминале:**
   ```bash
   curl -fsSL https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_modpack.sh | bash
@@ -192,17 +192,17 @@
   curl -fsSL https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_server.sh | bash
   ```
   Скрипт сам установит NeoForge 1.21.1, скачает только серверные моды и конфиги (автоматически пропустив шейдеры и клиентские моды вроде Sodium/Iris/AmbientSounds) и подготовит G1GC-аргументы JVM.
-- **Ручная установка (только ядро):** скачайте `thaumcraft-ultimate-2.21.0-ultimate-1.21.1.jar` и `ThaumcraftUltimate-RU-Pack.zip` из [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) (поднимите русификатор **выше `Mod Resources`** в *Настройки → Наборы ресурсов*; шейдеры включаются клавишей **`O`**).
+- **Ручная установка (только ядро):** скачайте `thaumcraft-ultimate-2.22.0-ultimate-1.21.1.jar` и `ThaumcraftUltimate-RU-Pack.zip` из [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) (поднимите русификатор **выше `Mod Resources`** в *Настройки → Наборы ресурсов*; шейдеры включаются клавишей **`O`**).
 
 <details>
-<summary><b>Полный состав сборки (74 мода + 2 шейдера + русификатор и Clean Rain) и технические детали</b></summary>
+<summary><b>Полный состав сборки (87 модов + 2 шейдера + русификатор и Clean Rain) и технические детали</b></summary>
 
-- **Магия и измерения (12):** `Thaumcraft Ultimate v2.21.0-ultimate`, `The Twilight Forest 4.8.3345`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
+- **Магия и измерения (12):** `Thaumcraft Ultimate v2.22.0-ultimate`, `The Twilight Forest 4.8.3345`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
 - **Подземелья и структуры YUNG's (8):** `YUNG's API 5.1.9`, `YUNG's Better Dungeons 5.1.4`, `YUNG's Better Strongholds 5.1.3`, `YUNG's Better Mineshafts 5.1.1`, `YUNG's Better Ocean Monuments 4.1.2`, `YUNG's Better Desert Temples 4.1.5`, `YUNG's Better Jungle Temples 3.1.2`, `YUNG's Better Nether Fortresses 3.1.5`.
 - **Строительство и декор (13):** `Chipped 4.0.2` (`Athena 4.0.6`, `Resourceful Lib 3.0.12`), `FramedBlocks 10.6.3`, `Architect's Palette 1.4.0`, `Macaw's Roofs 2.3.2`, `Macaw's Windows 2.4.2`, `Macaw's Doors 1.1.5`, `Macaw's Bridges 3.1.2`, `Handcrafted 4.0.3`, `Supplementaries 4.1.6` (`Moonlight Lib 3.9.4`), `Beautify 2.0.2`.
 - **Графика, свет, звук и атмосфера (13 + 2 шейдера):** `Sodium 0.8.13`, `Iris Shaders 1.8.14-beta.1`, `Sodium Dynamic Lights 2.0.0` (`Sodium Options API 2.0.0`, `TxniLib 2.0.0`), `Lithium 0.15.4`, `FerriteCore 7.0.3`, `AmbientSounds 6.3.12` (`CreativeCore 2.13.58`), `Sound Physics Remastered 1.5.5`, `Subtle Effects 1.15.3` (`Fzzy Config 0.7.7`, `Kotlin for Forge 5.13.0`) + шейдеры `Complementary Reimagined r5.10.1` и `MakeUp — Ultra Fast 9.6b`.
-- **Удобство, склад, карта и геймпад (28):** `Sophisticated Backpacks 3.26.26` (`Sophisticated Core 1.5.49`), `Tom's Simple Storage 2.4.2`, `Carry On 2.2.6.13`, `Corpse 1.1.22`, `MmmMmmMmmMmm 2.1.2`, `Cosmetic Armor Reworked Forked 0.0.4` (`Architectury API 13.0.12`), `Trade Cycling 1.0.23`, `Controlling 19.0.7` (`Searchables 1.0.2`), `ExtraSounds Next 1.5.6`, `Better Zoom 3.1.1`, `Nature's Compass 3.4.0`, `Explorer's Compass 3.4.0`, `JourneyMap 6.0.11`, `Jade 15.10.6`, `Neat 1.21-47`, `Polymorph 1.1.0`, `Mouse Tweaks 2.26.1`, `Client Sort 3.89.2`, `Enchantment Descriptions 21.1.11` (`Bookshelf 21.1.81`, `Prickle 21.1.11`), `AppleSkin 3.0.9`, `FallingTree 1.21.1.11`, `Controlify 3.0.1+lts` (`YACL 3.8.2`).
-- **Совместимость:** в `neoforge.mods.toml` сохранён идентификатор `version="1.1.3"` для полной совместимости с внешними аддонами TC4; `CrossModAspects` добавляет аспекты всем боссам/мобам/ресурсам Twilight Forest и 7 270 блокам Chipped; Магический Дозатор и Ядро Инвентариума поддерживают NeoForge `IItemHandler` (склады Tom's Simple Storage и любые модовые сундуки); верхняя красно-зелёная полоса Thaumic Additions отключена программно в `GuiBlit`; единый ресурспак `ThaumcraftUltimate-RU-Pack.zip` закрывает 8 807 строк перевода в 29 модах и добавляет Clean Rain.
+- **Удобство, инвентарь, склад, карта и геймпад (41):** `Inventory Essentials 21.1.20` (`Balm 21.0.68`), `Crafting Tweaks 21.1.11`, `TrashSlot 21.1.11`, `Shulker Box Tooltip 5.1.9`, `Better Advancements 0.4.3.21`, `Equipment Compare 1.3.13` (`Iceberg 1.3.3`), `Clumps 19.0.0.1`, `FastLeafDecay 2.0.0`, `RightClickHarvest 4.7.2` (`JamLib 1.3.6`), `NetherPortalFix 21.1.1`, `Sophisticated Backpacks 3.26.26` (`Sophisticated Core 1.5.49`), `Tom's Simple Storage 2.4.2`, `Carry On 2.2.6.13`, `Corpse 1.1.22`, `MmmMmmMmmMmm 2.1.2`, `Cosmetic Armor Reworked Forked 0.0.4` (`Architectury API 13.0.12`), `Trade Cycling 1.0.23`, `Controlling 19.0.7` (`Searchables 1.0.2`), `ExtraSounds Next 1.5.6`, `Better Zoom 3.1.1`, `Nature's Compass 3.4.0`, `Explorer's Compass 3.4.0`, `JourneyMap 6.0.11`, `Jade 15.10.6`, `Neat 1.21-47`, `Polymorph 1.1.0`, `Mouse Tweaks 2.26.1`, `Client Sort 3.89.2`, `Enchantment Descriptions 21.1.11` (`Bookshelf 21.1.81`, `Prickle 21.1.11`), `AppleSkin 3.0.9`, `FallingTree 1.21.1.11`, `Controlify 3.0.1+lts` (`YACL 3.8.2`).
+- **Совместимость:** в `neoforge.mods.toml` сохранён идентификатор `version="1.1.3"` для полной совместимости с внешними аддонами TC4; встроенный `ShiftDropHandler` обеспечивает выброс всего стака по `Shift+Q` (в руках и в контейнерах, без конфликта с `Cmd+Q` на macOS и `Shift+Ctrl+Q` в Inventory Essentials); `CrossModAspects` добавляет аспекты всем боссам/мобам/ресурсам Twilight Forest и 7 270 блокам Chipped; Магический Дозатор и Ядро Инвентариума поддерживают NeoForge `IItemHandler` (склады Tom's Simple Storage и любые модовые сундуки); верхняя красно-зелёная полоса Thaumic Additions отключена программно в `GuiBlit`; единый ресурспак `ThaumcraftUltimate-RU-Pack.zip` закрывает 8 925 строк перевода в 37 модах и добавляет Clean Rain.
 - **Права:** сборка создана для личного использования. Оригинальный Thaumcraft и его художественное наследие принадлежат **Azanor**.
 
 </details>
