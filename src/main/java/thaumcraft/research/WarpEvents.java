@@ -76,8 +76,7 @@ public final class WarpEvents {
 
     static boolean shouldSkipWarpEvents(ServerPlayer player, boolean wussMode) {
         return wussMode
-            || player.hasEffect(ModEffects.WARP_WARD)
-            || thaumcraft.ultimate.UltimateIchorEvents.hasWarpImmunity(player);
+            || player.hasEffect(ModEffects.WARP_WARD);
     }
 
     static int scaledWarp(int warp, int counter) {

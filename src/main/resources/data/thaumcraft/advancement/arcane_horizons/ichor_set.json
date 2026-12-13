@@ -2,14 +2,14 @@
   "parent": "thaumcraft:arcane_horizons/ichor_awakening",
   "display": {
     "icon": {
-      "id": "thaumcraft:ultimate_ichor_chestplate",
+      "id": "thaumcraft:ichor_chestplate",
       "count": 1
     },
     "title": {
-      "translate": "advancement.thaumcraft.ah.crimson_ichor_set.title"
+      "translate": "advancement.thaumcraft.ah.ichor_set.title"
     },
     "description": {
-      "translate": "advancement.thaumcraft.ah.crimson_ichor_set.desc"
+      "translate": "advancement.thaumcraft.ah.ichor_set.desc"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -22,7 +22,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:ultimate_ichor_helmet"
+            "items": "thaumcraft:ichor_helmet"
           }
         ]
       }
@@ -32,7 +32,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:ultimate_ichor_chestplate"
+            "items": "thaumcraft:ichor_chestplate"
           }
         ]
       }
@@ -42,7 +42,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:ultimate_ichor_leggings"
+            "items": "thaumcraft:ichor_leggings"
           }
         ]
       }
@@ -52,7 +52,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:ultimate_ichor_boots"
+            "items": "thaumcraft:ichor_boots"
           }
         ]
       }

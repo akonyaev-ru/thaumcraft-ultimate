@@ -76,18 +76,6 @@
     {
       "id": "thaumcraft:void_shovel",
       "required": false
-    },
-    {
-      "id": "thaumcraft:crimson_ichor_pickaxe",
-      "required": false
-    },
-    {
-      "id": "thaumcraft:crimson_ichor_axe",
-      "required": false
-    },
-    {
-      "id": "thaumcraft:crimson_ichor_shovel",
-      "required": false
     }
   ]
 }

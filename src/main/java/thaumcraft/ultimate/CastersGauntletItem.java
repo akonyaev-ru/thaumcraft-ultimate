@@ -215,14 +215,7 @@ public class CastersGauntletItem extends Item {
                 return true;
             }
         }
-        // Fallback: if wearing full Ultimate Ichor Armor (passive infinite aura conduit), allow casting directly!
-        int ultPieces = 0;
-        for (ItemStack armor : player.getArmorSlots()) {
-            if (armor.getItem() instanceof UltimateIchorArmorItem) {
-                ultPieces++;
-            }
-        }
-        return ultPieces >= 4;
+        return false;
     }
 
     private static void castSpell(ServerLevel level, Player player, UltimateKeys.GauntletSpell spell) {

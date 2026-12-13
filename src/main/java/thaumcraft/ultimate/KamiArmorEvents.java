@@ -61,7 +61,6 @@ public final class KamiArmorEvents {
         // Chestplate / Ultimate Ichor Chestplate / Flyte Charm: creative flight
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean wearingChest = chest.is(ModItems.ICHOR_CHESTPLATE.get())
-            || chest.is(ModItems.ULTIMATE_ICHOR_CHESTPLATE.get())
             || TaintedMagicEvents.hasFlyteCharm(player);
         UUID id = player.getUUID();
         if (wearingChest) {

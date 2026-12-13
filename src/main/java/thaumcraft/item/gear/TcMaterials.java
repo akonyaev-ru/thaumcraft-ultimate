@@ -23,7 +23,6 @@ public final class TcMaterials {
     public static final TcToolMaterial CRIMSON_VOID_TOOL = new TcToolMaterial(200, 8.0F, 3.5F, 20, REPAIRS_PRIMAL_CHARM, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
     public static final TcToolMaterial PRIMAL_VOID_TOOL = new TcToolMaterial(500, 8.0F, 4.0F, 20, REPAIRS_PRIMAL_CHARM, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
     public static final TcToolMaterial ICHOR_TOOL = new TcToolMaterial(4000, 18.0F, 7.0F, 30, REPAIRS_ICHOR, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
-    public static final TcToolMaterial CRIMSON_ICHOR_TOOL = new TcToolMaterial(8000, 32.0F, 12.0F, 35, REPAIRS_ICHOR, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
 
     public static final TcArmorMaterial THAUMIUM_ARMOR = armor(25, 2, 6, 5, 2, 25, REPAIRS_THAUMIUM, "thaumium");
     public static final TcArmorMaterial ROBE_ARMOR = armor(25, 1, 3, 2, 1, 25, REPAIRS_ENCHANTED_FABRIC, "robe");
@@ -37,7 +36,6 @@ public final class TcMaterials {
     public static final TcArmorMaterial CULTIST_BOOTS_ARMOR = armor(15, 2, 6, 5, 2, 9, net.neoforged.neoforge.common.Tags.Items.INGOTS_IRON, "cultist_boots");
     public static final TcArmorMaterial CULTIST_LEADER_ARMOR = armor(40, 3, 7, 6, 3, 25, net.neoforged.neoforge.common.Tags.Items.INGOTS_IRON, "cultist_leader");
     public static final TcArmorMaterial ICHOR_ARMOR = new TcArmorMaterial(80, 4, 9, 7, 4, 30, SoundEvents.ARMOR_EQUIP_GENERIC, 3.0F, 0.1F, REPAIRS_ICHOR, "ichor");
-    public static final TcArmorMaterial ULTIMATE_ICHOR_ARMOR = new TcArmorMaterial(120, 5, 10, 8, 5, 35, SoundEvents.ARMOR_EQUIP_GENERIC, 4.0F, 0.25F, REPAIRS_ICHOR, "ultimate_ichor");
     public static final TcArmorMaterial SHADOW_FORTRESS_ARMOR = new TcArmorMaterial(65, 4, 8, 7, 4, 28, SoundEvents.ARMOR_EQUIP_GENERIC, 2.5F, 0.1F, REPAIRS_VOID_METAL, "shadow_fortress");
     public static final TcArmorMaterial SHADOW_FORTRESS_BOOTS_ARMOR = new TcArmorMaterial(65, 4, 8, 7, 4, 28, SoundEvents.ARMOR_EQUIP_GENERIC, 2.5F, 0.1F, REPAIRS_VOID_METAL, "shadow_fortress_boots");
     public static final TcArmorMaterial RUNIC_GUARDIAN_ARMOR = new TcArmorMaterial(62, 4, 8, 7, 4, 28, SoundEvents.ARMOR_EQUIP_GENERIC, 2.5F, 0.15F, REPAIRS_THAUMIUM, "runic_guardian");

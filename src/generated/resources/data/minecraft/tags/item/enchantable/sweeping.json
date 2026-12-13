@@ -28,10 +28,6 @@
     {
       "id": "thaumcraft:void_sword",
       "required": false
-    },
-    {
-      "id": "thaumcraft:crimson_ichor_sword",
-      "required": false
     }
   ]
 }

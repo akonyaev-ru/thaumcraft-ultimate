@@ -20,10 +20,6 @@
     {
       "id": "thaumcraft:void_axe",
       "required": false
-    },
-    {
-      "id": "thaumcraft:crimson_ichor_axe",
-      "required": false
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
-  "parent": "thaumcraft:arcane_horizons/crimson_ichor_set",
+  "parent": "thaumcraft:arcane_horizons/ichor_set",
   "display": {
     "icon": {
-      "id": "thaumcraft:crimson_ichor_sword",
+      "id": "thaumcraft:awakened_ichor_sword",
       "count": 1
     },
     "title": {
-      "translate": "advancement.thaumcraft.ah.crimson_arsenal.title"
+      "translate": "advancement.thaumcraft.ah.ichor_arsenal.title"
     },
     "description": {
-      "translate": "advancement.thaumcraft.ah.crimson_arsenal.desc"
+      "translate": "advancement.thaumcraft.ah.ichor_arsenal.desc"
     },
     "frame": "challenge",
     "show_toast": true,
@@ -22,7 +22,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:crimson_ichor_sword"
+            "items": "thaumcraft:awakened_ichor_sword"
           }
         ]
       }
@@ -32,7 +32,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:crimson_ichor_pickaxe"
+            "items": "thaumcraft:awakened_ichor_pickaxe"
           }
         ]
       }
@@ -42,7 +42,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:crimson_ichor_axe"
+            "items": "thaumcraft:awakened_ichor_axe"
           }
         ]
       }
@@ -52,7 +52,7 @@
       "conditions": {
         "items": [
           {
-            "items": "thaumcraft:crimson_ichor_shovel"
+            "items": "thaumcraft:awakened_ichor_shovel"
           }
         ]
       }

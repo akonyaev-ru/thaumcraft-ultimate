@@ -8,7 +8,6 @@ import thaumcraft.aspect.AspectRegistry;
 /**
  * Seamless cross-mod Thaumcraft 4 aspects for the Arcane Horizons modpack:
  * - The Twilight Forest (all bosses, mobs, trophies, magical metals, trees, dungeon stones, loot)
- * - ProjectE (alchemical fuels, covalence dust, Dark/Red Matter, Klein Stars, condensers, collectors)
  * - Chipped (all 277 decorative block tags -> 7,270 blocks inherit their vanilla base aspects)
  * - Architect's Palette, Supplementaries, Sophisticated Backpacks, Tom's Simple Storage, MmmMmmMmmMmm, Compasses
  *
@@ -23,7 +22,6 @@ public final class CrossModAspects extends AspectRegistrar {
     public void registerAll() {
         registerTwilightForestItems();
         registerTwilightForestEntities();
-        registerProjectE();
         registerBuildingAndUtilityMods();
         registerChippedTags();
     }
@@ -161,36 +159,6 @@ public final class CrossModAspects extends AspectRegistrar {
         entity("twilightforest:swarm_spider", tags().add(Aspect.BEAST, 2).add(Aspect.POISON, 2));
     }
 
-    private void registerProjectE() {
-        register("projecte:low_covalence_dust", tags().add(Aspect.EXCHANGE, 4).add(Aspect.EARTH, 2).add(Aspect.ORDER, 2));
-        register("projecte:medium_covalence_dust", tags().add(Aspect.EXCHANGE, 8).add(Aspect.METAL, 4).add(Aspect.ENERGY, 4));
-        register("projecte:high_covalence_dust", tags().add(Aspect.EXCHANGE, 16).add(Aspect.CRYSTAL, 8).add(Aspect.MAGIC, 8));
-        register("projecte:alchemical_coal", tags().add(Aspect.FIRE, 8).add(Aspect.ENERGY, 8).add(Aspect.EXCHANGE, 4));
-        register("projecte:mobius_fuel", tags().add(Aspect.FIRE, 16).add(Aspect.ENERGY, 16).add(Aspect.EXCHANGE, 8));
-        register("projecte:aeternalis_fuel", tags().add(Aspect.FIRE, 28).add(Aspect.ENERGY, 28).add(Aspect.EXCHANGE, 16).add(Aspect.AURA, 8));
-        register("projecte:philosophers_stone", tags().add(Aspect.EXCHANGE, 32).add(Aspect.MAGIC, 24).add(Aspect.ORDER, 16).add(Aspect.AURA, 12));
-        register("projecte:dark_matter", tags().add(Aspect.DARKNESS, 24).add(Aspect.VOID, 20).add(Aspect.ENERGY, 20).add(Aspect.EXCHANGE, 16));
-        register("projecte:red_matter", tags().add(Aspect.ENERGY, 32).add(Aspect.MAGIC, 28).add(Aspect.VOID, 24).add(Aspect.AURA, 16));
-        register("projecte:transmutation_table", tags().add(Aspect.EXCHANGE, 32).add(Aspect.MIND, 24).add(Aspect.MAGIC, 20));
-        register("projecte:transmutation_tablet", tags().add(Aspect.EXCHANGE, 40).add(Aspect.MIND, 32).add(Aspect.VOID, 24).add(Aspect.MAGIC, 24));
-        register("projecte:alchemical_chest", tags().add(Aspect.VOID, 16).add(Aspect.EXCHANGE, 12).add(Aspect.GREED, 10));
-        register("projecte:condenser_mk1", tags().add(Aspect.EXCHANGE, 28).add(Aspect.VOID, 20).add(Aspect.ENERGY, 16));
-        register("projecte:condenser_mk2", tags().add(Aspect.EXCHANGE, 40).add(Aspect.VOID, 28).add(Aspect.ENERGY, 28));
-        register("projecte:collector_mk1", tags().add(Aspect.LIGHT, 16).add(Aspect.ENERGY, 16).add(Aspect.EXCHANGE, 12));
-        register("projecte:collector_mk2", tags().add(Aspect.LIGHT, 24).add(Aspect.ENERGY, 24).add(Aspect.EXCHANGE, 20));
-        register("projecte:collector_mk3", tags().add(Aspect.LIGHT, 36).add(Aspect.ENERGY, 36).add(Aspect.EXCHANGE, 28));
-        register("projecte:relay_mk1", tags().add(Aspect.ENERGY, 14).add(Aspect.EXCHANGE, 14).add(Aspect.ORDER, 10));
-        register("projecte:relay_mk2", tags().add(Aspect.ENERGY, 22).add(Aspect.EXCHANGE, 22).add(Aspect.ORDER, 16));
-        register("projecte:relay_mk3", tags().add(Aspect.ENERGY, 32).add(Aspect.EXCHANGE, 32).add(Aspect.ORDER, 24));
-        register("projecte:klein_star_ein", tags().add(Aspect.ENERGY, 16).add(Aspect.VOID, 12).add(Aspect.CRYSTAL, 8));
-        register("projecte:klein_star_zwei", tags().add(Aspect.ENERGY, 24).add(Aspect.VOID, 18).add(Aspect.CRYSTAL, 12));
-        register("projecte:klein_star_drei", tags().add(Aspect.ENERGY, 32).add(Aspect.VOID, 24).add(Aspect.CRYSTAL, 16));
-        register("projecte:klein_star_vier", tags().add(Aspect.ENERGY, 40).add(Aspect.VOID, 30).add(Aspect.CRYSTAL, 20));
-        register("projecte:klein_star_sphere", tags().add(Aspect.ENERGY, 48).add(Aspect.VOID, 36).add(Aspect.AURA, 16));
-        register("projecte:klein_star_omega", tags().add(Aspect.ENERGY, 64).add(Aspect.VOID, 48).add(Aspect.AURA, 28));
-        register("projecte:interdiction_torch", tags().add(Aspect.LIGHT, 8).add(Aspect.ARMOR, 10).add(Aspect.AIR, 8));
-        register("projecte:repair_talisman", tags().add(Aspect.ORDER, 16).add(Aspect.TOOL, 16).add(Aspect.EXCHANGE, 12));
-        register("projecte:watch_of_flowing_time", tags().add(Aspect.ORDER, 32).add(Aspect.MOTION, 32).add(Aspect.MAGIC, 24));
     }
 
     private void registerBuildingAndUtilityMods() {

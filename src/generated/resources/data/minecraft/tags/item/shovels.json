@@ -16,10 +16,6 @@
     {
       "id": "thaumcraft:void_shovel",
       "required": false
-    },
-    {
-      "id": "thaumcraft:crimson_ichor_shovel",
-      "required": false
     }
   ]
 }

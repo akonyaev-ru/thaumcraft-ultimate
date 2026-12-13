@@ -163,7 +163,7 @@ public class HungryNodeDispenserBlockEntity extends TcBlockEntity {
         if (hungry == null) {
             return;
         }
-        // 1. Try direct NeoForge IItemHandler (ProjectE Condensers, Alchemical Chests, Tom's Storage, etc.)
+        // 1. Try direct NeoForge IItemHandler (Tom's Simple Storage, modded chests, etc.)
         ItemStack offering = pullFromAdjacentItemHandler(serverLevel, pos);
         // 2. Fallback to vanilla Containers and nearby Automagy Inventarium Core
         if (offering.isEmpty()) {
