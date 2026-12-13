@@ -9,7 +9,7 @@ set -euo pipefail
 
 REPO="akonyaev-ru/thaumcraft-ultimate"
 RELEASE_TAG="1.21.1"
-MRPACK_NAME="ArcaneHorizons-2.20.0-1.21.1.mrpack"
+MRPACK_NAME="ArcaneHorizons-2.21.0-1.21.1.mrpack"
 MRPACK_URL="https://github.com/${REPO}/releases/download/${RELEASE_TAG}/${MRPACK_NAME}"
 
 if [ -z "${MC_DIR:-}" ]; then
@@ -71,7 +71,7 @@ print(f"    Extracted {overrides_count} bundled files (core mod, addons, RU pack
 mods_dir = os.path.join(mc_dir, "mods")
 if os.path.isdir(mods_dir):
     for fn in os.listdir(mods_dir):
-        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.20.0" not in fn:
+        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.21.0" not in fn:
             os.remove(os.path.join(mods_dir, fn))
 
 files = index.get("files", [])
@@ -87,7 +87,7 @@ def download_one(entry):
     last_err = None
     for url in entry.get("downloads", []):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ArcaneHorizons-Installer/2.20.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "ArcaneHorizons-Installer/2.21.0"})
             with urllib.request.urlopen(req, timeout=45) as resp:
                 data = resp.read()
             if expected_sha1 and hashlib.sha1(data).hexdigest().lower() != expected_sha1:
