@@ -5,7 +5,7 @@
 $ErrorActionPreference = "Stop"
 $Repo = "akonyaev-ru/thaumcraft-ultimate"
 $Tag = "1.21.1"
-$MrpackName = "ArcaneHorizons-2.18.0-1.21.1.mrpack"
+$MrpackName = "ArcaneHorizons-2.19.0-1.21.1.mrpack"
 $MrpackUrl = "https://github.com/$Repo/releases/download/$Tag/$MrpackName"
 $McDir = if ($env:MC_DIR) { $env:MC_DIR } else { Join-Path $env:APPDATA ".minecraft" }
 
@@ -39,7 +39,7 @@ try {
     # Remove older thaumcraft-ultimate jars if upgrading
     $ModsDir = Join-Path $McDir "mods"
     if (Test-Path $ModsDir) {
-        Get-ChildItem -Path $ModsDir -Filter "thaumcraft-ultimate-*.jar" | Where-Object { $_.Name -notlike "*2.18.0*" } | Remove-Item -Force
+        Get-ChildItem -Path $ModsDir -Filter "thaumcraft-ultimate-*.jar" | Where-Object { $_.Name -notlike "*2.19.0*" } | Remove-Item -Force
     }
 
     Write-Host "[3/4] Downloading Modrinth mods & shaders..." -ForegroundColor Green

@@ -9,7 +9,7 @@ set -euo pipefail
 
 REPO="akonyaev-ru/thaumcraft-ultimate"
 RELEASE_TAG="1.21.1"
-MRPACK_NAME="ArcaneHorizons-2.18.0-1.21.1.mrpack"
+MRPACK_NAME="ArcaneHorizons-2.19.0-1.21.1.mrpack"
 MRPACK_URL="https://github.com/${REPO}/releases/download/${RELEASE_TAG}/${MRPACK_NAME}"
 
 if [ -z "${MC_DIR:-}" ]; then
@@ -71,7 +71,7 @@ print(f"    Extracted {overrides_count} bundled files (core mod, addons, RU pack
 mods_dir = os.path.join(mc_dir, "mods")
 if os.path.isdir(mods_dir):
     for fn in os.listdir(mods_dir):
-        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.18.0" not in fn:
+        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.19.0" not in fn:
             os.remove(os.path.join(mods_dir, fn))
 
 files = index.get("files", [])

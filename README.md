@@ -89,9 +89,9 @@
   <img src="docs/media/section_alchemy_vault.gif" width="100%" alt="Алхимия без стен из банок: Кристаллический Резервуар, Ихоровый Мех и Матрица" />
 </p>
 
-- **Кристаллический Резервуар** — хранит до 4096 ед. каждого аспекта, сам забирает эссенцию из плавилен и беспроводно питает Матрицу и Тауматорий (содержимое сохраняется при переносе).
+- **Кристаллический Резервуар и Трансфузеры Эссенции (TC6)** — Резервуар хранит до 4096 ед. каждого аспекта и беспроводно питает Матрицу и Тауматорий, а **Трансфузеры Опустошения и Наполнения** перебрасывают эссенцию светящимися шарами по воздуху до 16 блоков без труб.
 - **Ихоровый Мех Плавильни** — заменяет четыре обычных меха, вчетверо ускоряет плавку и полностью гасит выбросы Флюкса из соседнего Тигля.
-- **Книга Запасов Эссенции** — показывает все запасы Резервуара и мгновенно наполняет или сдаёт фиалы прямо в пути (на всё измерение рядом с Маяком Ауры).
+- **Книга Запасов Эссенции, Зарядник Верстака и Сборщик Шаблонов (TC6)** — Книга наполняет фиалы на расстоянии, **Зарядник Магического Верстака** тянет Вис прямо из узлов ауры (можно крафтить даже без жезла!), а **Сборщик Шаблонов** автоматически сжимает и разбирает ресурсы (3×3, 2×2, 1×1, 1×3).
 
 ---
 
@@ -134,7 +134,8 @@
   <img src="docs/media/section_arsenal_armor.gif" width="100%" alt="Арсенал Архимага: 4 эндгейм-брони и набалдашники" />
 </p>
 
-- **Набалдашники:** *Искатель Узлов* (лучи к узлам, обелискам и данжам), *Временной Купол* (×4 ускорение Матрицы и печей), *Разлом Телепортации* (блинк + 5 точек возврата) и *Архитектор* (замена областей 7×7 из Инвентариума).
+- **Набалдашники и Перчатка Заклинателя (TC6):** *Искатель Узлов*, *Временной Купол*, *Разлом Телепортации*, *Архитектор* и легендарная **Перчатка Заклинателя** на **96 модульных заклинаний** (4 формы доставки × 4 модификатора, включая *Разделение ×3* и *Цепной отскок*, × 6 стихий).
+- **Артефакты мобильности, Разломы Флюкса и Турели (TC6):** **Кольцо Шага по Облакам** (тройной воздушный прыжок), **Амулет Зелени**, **Магический Крюк-кошка** на 44 блока, управляемые **Разломы Флюкса** с **Сифоном Пустоты** (автоферма Семян Пустоты) и **Коллапсером Причинности** (добыча Жемчужин сингулярности), а также **Автоматические Арбалеты-турели** (обычный и Улучшенный с ИИ).
 - **Броня:** классическая *Ихоровая (KAMI)* с полётом и вечной прочностью, **Ультимативный багровый ихор** (слияние Ихора KAMI и Самоцветной брони ProjectE: 92% поглощения урона, +24 Рунического щита, −30% Вис, Очки Откровения, авто-лечение, иммунитет к Искажению и пассивная подзарядка Вис всех жезлов), 3D *Рунический Страж* (+24 рунического щита), 3D *Багровый Паладин* (16% вампиризма) и 3D *Одеяние Архимага* (−35% Вис и встроенные Очки Откровения).
 - **Арсенал багрового ихора:** неразрушимые *Багровый ихоровый меч* (урон 24, вампиризм, AoE-вихрь и волна молний), *кирка* (5×5, бур 3×3×9 и добыча жилы целиком), *топор* (вырубка дерева целиком до 128 блоков) и *лопата* (5×5 и 7×7) — слияние Пробуждённого Ихора и инструментов Красной материи ProjectE.
 
@@ -176,7 +177,7 @@
 
 Требуется **Minecraft 1.21.1** с **NeoForge 21.1.256+** (Java 21, рекомендуется 4–6 ГБ ОЗУ). Всю сборку из **61 мода + 2 шейдеров + русификатора + Clean Rain + бесконфликтных клавиш** можно поставить автоматически:
 
-- **Prism Launcher / Modrinth App / ATLauncher:** скачайте **`ArcaneHorizons-2.18.0-1.21.1.mrpack`** из раздела [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) и импортируйте файл в лаунчер — всё установится и настроится само.
+- **Prism Launcher / Modrinth App / ATLauncher:** скачайте **`ArcaneHorizons-2.19.0-1.21.1.mrpack`** из раздела [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) и импортируйте файл в лаунчер — всё установится и настроится само.
 - **Legacy Launcher (macOS / Linux) — 1 команда в Терминале:**
   ```bash
   curl -fsSL https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_modpack.sh | bash
@@ -185,12 +186,12 @@
   ```powershell
   irm https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_modpack.ps1 | iex
   ```
-- **Ручная установка (только ядро):** скачайте `thaumcraft-ultimate-2.18.0-ultimate-1.21.1.jar` и `ThaumcraftUltimate-RU-Pack.zip` из [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) (поднимите русификатор **выше `Mod Resources`** в *Настройки → Наборы ресурсов*; шейдеры включаются клавишей **`O`**).
+- **Ручная установка (только ядро):** скачайте `thaumcraft-ultimate-2.19.0-ultimate-1.21.1.jar` и `ThaumcraftUltimate-RU-Pack.zip` из [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) (поднимите русификатор **выше `Mod Resources`** в *Настройки → Наборы ресурсов*; шейдеры включаются клавишей **`O`**).
 
 <details>
 <summary><b>Полный состав сборки (61 мод + 2 шейдера + русификатор и Clean Rain) и технические детали</b></summary>
 
-- **Магия и измерения (13):** `Thaumcraft Ultimate v2.18.0-ultimate`, `The Twilight Forest 4.8.3345`, `ProjectE 1.1.0`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
+- **Магия и измерения (13):** `Thaumcraft Ultimate v2.19.0-ultimate`, `The Twilight Forest 4.8.3345`, `ProjectE 1.1.0`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
 - **Строительство и декор (13):** `Chipped 4.0.2` (`Athena 4.0.6`, `Resourceful Lib 3.0.12`), `FramedBlocks 10.6.3`, `Architect's Palette 1.4.0`, `Macaw's Roofs 2.3.2`, `Macaw's Windows 2.4.2`, `Macaw's Doors 1.1.5`, `Macaw's Bridges 3.1.2`, `Handcrafted 4.0.3`, `Supplementaries 4.1.6` (`Moonlight Lib 3.9.4`), `Beautify 2.0.2`.
 - **Графика, свет и оптимизация (7 + 2 шейдера):** `Sodium 0.8.13`, `Iris Shaders 1.8.14-beta.1`, `Sodium Dynamic Lights 2.0.0` (`Sodium Options API 2.0.0`, `TxniLib 2.0.0`), `Lithium 0.15.4`, `FerriteCore 7.0.3` + шейдеры `Complementary Reimagined r5.10.1` и `MakeUp — Ultra Fast 9.6b`.
 - **Удобство, склад, карта и геймпад (28):** `Sophisticated Backpacks 3.26.26` (`Sophisticated Core 1.5.49`), `Tom's Simple Storage 2.4.2`, `Carry On 2.2.6.13`, `Corpse 1.1.22`, `MmmMmmMmmMmm 2.1.2`, `Cosmetic Armor Reworked Forked 0.0.4` (`Architectury API 13.0.12`), `Trade Cycling 1.0.23`, `Controlling 19.0.7` (`Searchables 1.0.2`), `ExtraSounds Next 1.5.6`, `Better Zoom 3.1.1`, `Nature's Compass 3.4.0`, `Explorer's Compass 3.4.0`, `JourneyMap 6.0.11`, `Jade 15.10.6`, `Neat 1.21-47`, `Polymorph 1.1.0`, `Mouse Tweaks 2.26.1`, `Client Sort 3.89.2`, `Enchantment Descriptions 21.1.11` (`Bookshelf 21.1.81`, `Prickle 21.1.11`), `AppleSkin 3.0.9`, `FallingTree 1.21.1.11`, `Controlify 3.0.1+lts` (`YACL 3.8.2`).
