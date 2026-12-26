@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "thaumcraft:item/thaumonomiconcheat"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "thaumcraft:cursed": 1
+      },
+      "model": "thaumcraft:item/thaumonomicon_cursed"
+    }
+  ]
 }

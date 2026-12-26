@@ -20,6 +20,19 @@ public final class ResearchCategories {
         return CATEGORIES.computeIfAbsent(key, ignored -> new ResearchCategory(key, icon, background));
     }
 
+    public static ResearchCategory registerCategory(
+        String key,
+        ResourceLocation icon,
+        ResourceLocation background,
+        @Nullable String unlockResearch,
+        ResearchCategoryTheme theme
+    ) {
+        ResearchCategory category = registerCategory(key, icon, background);
+        category.setUnlockResearch(unlockResearch);
+        category.setTheme(theme);
+        return category;
+    }
+
     public static @Nullable ResearchCategory get(String key) {
         return CATEGORIES.get(key);
     }

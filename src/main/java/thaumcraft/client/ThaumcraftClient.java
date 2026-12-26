@@ -33,6 +33,7 @@ public final class ThaumcraftClient {
         Fx.set(new ClientFx());
         thaumcraft.device.MachineFx.set(new thaumcraft.client.fx.MachineClientFx());
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
+        ResearchClientHooks.setHandBookOpener(ResearchBrowserScreen::open);
         ThaumometerClient.register();
         modEventBus.addListener(ThaumcraftClient::setup);
         modEventBus.addListener(ThaumcraftClient::registerReloadListeners);
@@ -46,6 +47,8 @@ public final class ThaumcraftClient {
         event.enqueueWork(() -> {
             net.minecraft.client.renderer.item.ItemProperties.register(thaumcraft.registry.ModItems.BONE_BOW.get(), net.minecraft.resources.ResourceLocation.withDefaultNamespace("pull"), (stack, level, entity, seed) -> entity == null || entity.getUseItem() != stack ? 0.0F : (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) * 0.05F);
             net.minecraft.client.renderer.item.ItemProperties.register(thaumcraft.registry.ModItems.BONE_BOW.get(), net.minecraft.resources.ResourceLocation.withDefaultNamespace("pulling"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+            net.minecraft.client.renderer.item.ItemProperties.register(thaumcraft.registry.ModItems.THAUMONOMICON.get(), Thaumcraft.id("cursed"), (stack, level, entity, seed) -> thaumcraft.item.ThaumonomiconItem.isCursed(stack) ? 1.0F : 0.0F);
+            net.minecraft.client.renderer.item.ItemProperties.register(thaumcraft.registry.ModItems.THAUMONOMICON_CHEAT.get(), Thaumcraft.id("cursed"), (stack, level, entity, seed) -> thaumcraft.item.ThaumonomiconItem.isCursed(stack) ? 1.0F : 0.0F);
         });
     }
 

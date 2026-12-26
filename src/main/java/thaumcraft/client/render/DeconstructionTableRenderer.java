@@ -18,6 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nullable;
+import net.minecraft.core.Direction;
+import thaumcraft.arcane.DeconstructionTableBlock;
 import thaumcraft.arcane.DeconstructionTableBlockEntity;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.client.platform.TcRenderTypes;
@@ -30,6 +32,7 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
     public static class State {
         int lightCoords;
         BlockPos blockPos = BlockPos.ZERO;
+        Direction facing = Direction.UP;
         final ItemSlot thaumometer = new ItemSlot();
         final ItemSlot item = new ItemSlot();
         @Nullable Aspect aspect;
@@ -54,6 +57,9 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
         state.thaumometer.clear();
         state.item.clear();
         state.aspect = null;
+        state.facing = entity.getBlockState().hasProperty(DeconstructionTableBlock.FACING)
+            ? entity.getBlockState().getValue(DeconstructionTableBlock.FACING)
+            : Direction.UP;
         if (entity.getLevel() == null) {
             return;
         }
@@ -70,6 +76,8 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
     }
 
     private void submit(State state, PoseStack poseStack, MultiBufferSource buffers, Camera camera) {
+        poseStack.pushPose();
+        DirectionalRender.applyFacing(poseStack, state.facing);
         if (!state.thaumometer.isEmpty()) {
             poseStack.pushPose();
             poseStack.translate(0.5F, 0.92F, 0.5F);
@@ -103,10 +111,11 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
             });
             poseStack.popPose();
         }
+        poseStack.popPose();
     }
 
     @Override
     public AABB getRenderBoundingBox(DeconstructionTableBlockEntity entity) {
-        return new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
+        return new AABB(entity.getBlockPos()).inflate(0.6);
     }
 }

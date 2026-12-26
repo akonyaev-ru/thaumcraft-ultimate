@@ -2,6 +2,8 @@ package thaumcraft.research;
 
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -40,11 +42,16 @@ public final class ScanManager {
     public static final int KIND_NODE = 3;
     public static final double ENTITY_RANGE = 10.0;
     private static final double RANGE_TOLERANCE = 3.0;
+    private static final List<BiConsumer<ServerPlayer, Target>> LISTENERS = new CopyOnWriteArrayList<>();
 
     public record Target(ScanKind kind, String key, @Nullable AspectList aspects, ItemStack clueStack, @Nullable ResourceLocation clueEntity) {
     }
 
     private ScanManager() {
+    }
+
+    public static void addListener(BiConsumer<ServerPlayer, Target> listener) {
+        LISTENERS.add(listener);
     }
 
     public static void handleScan(ScanPayload payload, Player player) {
@@ -321,6 +328,9 @@ public final class ScanManager {
             ResearchManager.createClue(player, target.clueStack(), awarded);
         } else if (target.clueEntity() != null) {
             ResearchManager.createClue(player, target.clueEntity(), awarded);
+        }
+        for (BiConsumer<ServerPlayer, Target> listener : LISTENERS) {
+            listener.accept(player, target);
         }
         return true;
     }

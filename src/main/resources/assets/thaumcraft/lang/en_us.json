@@ -2418,5 +2418,6 @@
   "tc.research_page.TC6_AUGMENTATION.1": "Mastering Flux Rifts unlocks total control over void energy.<BR><BR>The Flux Condenser scrubs Flux into Vis Shards. The Rift Mover relocates Flux Rifts to your sanctum, while the Rift Stabilizer locks them safely and doubles Void Siphon output. The Impulse Cannon channels Vis through three tactical beam lenses.",
   "tc.research_name.TC6_CELESTIAL": "Heavens & Engineering (TC6)",
   "tc.research_text.TC6_CELESTIAL": "Portable Arcane Bore, Lamp of Interdiction & Arcane Sextant",
-  "tc.research_page.TC6_CELESTIAL.1": "Three essential tools for a pure magical base:<BR><BR>The Portable Arcane Bore autonomously excavates 3×3 or 5×5 tunnels up to 32 blocks deep into an adjacent chest. The Lamp of Interdiction repels monsters and projectiles 12 blocks from your gates. The Arcane Sextant records Sun, Moon, and Star notes for XP and blessings."
+  "tc.research_page.TC6_CELESTIAL.1": "Three essential tools for a pure magical base:<BR><BR>The Portable Arcane Bore autonomously excavates 3×3 or 5×5 tunnels up to 32 blocks deep into an adjacent chest. The Lamp of Interdiction repels monsters and projectiles 12 blocks from your gates. The Arcane Sextant records Sun, Moon, and Star notes for XP and blessings.",
+  "tc.thaumonomicon.cursed": "Cursed Thaumonomicon"
 }

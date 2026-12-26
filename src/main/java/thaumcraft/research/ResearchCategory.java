@@ -11,6 +11,8 @@ public final class ResearchCategory {
     private final ResourceLocation icon;
     private final ResourceLocation background;
     private final Map<String, ResearchItem> research = new LinkedHashMap<>();
+    private @Nullable String unlockResearch;
+    private ResearchCategoryTheme theme = ResearchCategoryTheme.DEFAULT;
     private int minColumn;
     private int minRow;
     private int maxColumn;
@@ -36,6 +38,24 @@ public final class ResearchCategory {
 
     public String nameKey() {
         return "tc.research_category." + key;
+    }
+
+    public @Nullable String unlockResearch() {
+        return unlockResearch;
+    }
+
+    public ResearchCategory setUnlockResearch(@Nullable String unlockResearch) {
+        this.unlockResearch = unlockResearch;
+        return this;
+    }
+
+    public ResearchCategoryTheme theme() {
+        return theme;
+    }
+
+    public ResearchCategory setTheme(ResearchCategoryTheme theme) {
+        this.theme = theme == null ? ResearchCategoryTheme.DEFAULT : theme;
+        return this;
     }
 
     public Collection<ResearchItem> research() {

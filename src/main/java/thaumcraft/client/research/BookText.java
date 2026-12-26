@@ -124,11 +124,15 @@ final class BookText {
     }
 
     static void draw(GuiGraphics graphics, Font font, List<Line> lines, int x, int y, int width, int color) {
+        draw(graphics, font, lines, x, y, width, color, BOOK);
+    }
+
+    static void draw(GuiGraphics graphics, Font font, List<Line> lines, int x, int y, int width, int color, ResourceLocation bookTexture) {
         int currentY = y;
         for (Line line : lines) {
             switch (line) {
                 case Text text -> graphics.drawString(font, text.text(), x, currentY, color, false);
-                case Rule rule -> GuiBlit.blit(graphics, BOOK, x + width / 2 - 48, currentY + 2, 96, 4, 24, 184, 96, 4, 256, 256, 0xFFFFFFFF);
+                case Rule rule -> GuiBlit.blit(graphics, bookTexture, x + width / 2 - 48, currentY + 2, 96, 4, 24, 184, 96, 4, 256, 256, 0xFFFFFFFF);
                 case Picture picture -> {
                     graphics.pose().pushPose();
                     graphics.pose().translate(x - 3 + width / 2 - picture.width() / 2 * picture.scale(), currentY, 0.0F);

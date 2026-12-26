@@ -35,6 +35,7 @@ public final class ModPayloads {
         ModNetwork.toServer(FocusChangePayload.TYPE, FocusChangePayload.STREAM_CODEC, FocusChangePayload::handle);
         ModNetwork.toServer(MiscTogglePayload.TYPE, MiscTogglePayload.STREAM_CODEC, MiscTogglePayload::handle);
         ModNetwork.toServer(BellResetPayload.TYPE, BellResetPayload.STREAM_CODEC, BellResetPayload::handle);
+        ModNetwork.toServer(ThaumonomiconTabPayload.TYPE, ThaumonomiconTabPayload.STREAM_CODEC, ThaumonomiconTabPayload::handle);
         ModNetwork.toClient(BlockBubbleFxPayload.TYPE, BlockBubbleFxPayload.STREAM_CODEC);
     }
 }

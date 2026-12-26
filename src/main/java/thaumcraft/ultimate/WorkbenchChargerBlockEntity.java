@@ -32,8 +32,18 @@ public class WorkbenchChargerBlockEntity extends TcBlockEntity {
         super(ModBlockEntities.WORKBENCH_CHARGER.get(), pos, state);
     }
 
+    public static @javax.annotation.Nullable BlockPos findAdjacentCharger(Level level, BlockPos workbenchPos) {
+        for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+            BlockPos adj = workbenchPos.relative(dir);
+            if (level.getBlockState(adj).is(ModBlocks.WORKBENCH_CHARGER.get())) {
+                return adj;
+            }
+        }
+        return null;
+    }
+
     public static boolean hasChargerAbove(Level level, BlockPos workbenchPos) {
-        return level.getBlockState(workbenchPos.above()).is(ModBlocks.WORKBENCH_CHARGER.get());
+        return findAdjacentCharger(level, workbenchPos) != null;
     }
 
     private static List<NodeBlockEntity> findNearbyNodes(ServerLevel level, BlockPos origin) {
@@ -57,13 +67,14 @@ public class WorkbenchChargerBlockEntity extends TcBlockEntity {
      * equipped with an Arcane Workbench Charger (no wand required in the slot!).
      */
     public static boolean consumeAuraVis(ServerLevel level, BlockPos workbenchPos, AspectList cost, boolean doIt) {
-        if (!hasChargerAbove(level, workbenchPos)) {
+        BlockPos chargerPos = findAdjacentCharger(level, workbenchPos);
+        if (chargerPos == null) {
             return false;
         }
         if (cost == null || cost.size() == 0) {
             return true;
         }
-        List<NodeBlockEntity> nodes = findNearbyNodes(level, workbenchPos.above());
+        List<NodeBlockEntity> nodes = findNearbyNodes(level, chargerPos);
         if (nodes.isEmpty()) {
             return false;
         }
@@ -99,8 +110,7 @@ public class WorkbenchChargerBlockEntity extends TcBlockEntity {
                 }
             }
         }
-        BlockPos top = workbenchPos.above();
-        level.sendParticles(ParticleTypes.ENCHANT, top.getX() + 0.5, top.getY() + 0.6, top.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.05);
+        level.sendParticles(ParticleTypes.ENCHANT, chargerPos.getX() + 0.5, chargerPos.getY() + 0.6, chargerPos.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.05);
         return true;
     }
 
@@ -112,7 +122,14 @@ public class WorkbenchChargerBlockEntity extends TcBlockEntity {
         if (charger.ticks % 20 != 0) {
             return;
         }
-        if (!(serverLevel.getBlockEntity(pos.below()) instanceof ArcaneWorkbenchBlockEntity workbench)) {
+        ArcaneWorkbenchBlockEntity workbench = null;
+        for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+            if (serverLevel.getBlockEntity(pos.relative(dir)) instanceof ArcaneWorkbenchBlockEntity found) {
+                workbench = found;
+                break;
+            }
+        }
+        if (workbench == null) {
             return;
         }
         ItemStack wand = workbench.getWand();

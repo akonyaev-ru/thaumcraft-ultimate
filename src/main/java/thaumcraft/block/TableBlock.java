@@ -5,9 +5,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -15,6 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class TableBlock extends Block {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
+    public static final DirectionProperty FACING = DirectionalPlacement.FACING;
 
     private static final VoxelShape SHAPE = Shapes.or(
         Block.box(0, 12, 0, 16, 16, 16),
@@ -23,24 +27,37 @@ public class TableBlock extends Block {
         Block.box(10, 0, 2, 14, 12, 6),
         Block.box(10, 0, 10, 14, 12, 14)
     );
+    private static final VoxelShape[] SHAPES = DirectionalPlacement.sixWayShapes(SHAPE);
 
     public TableBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X));
+        registerDefaultState(stateDefinition.any().setValue(AXIS, Direction.Axis.X).setValue(FACING, Direction.UP));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AXIS);
+        builder.add(AXIS, FACING);
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return DirectionalPlacement.shapeFor(SHAPES, state);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(AXIS, context.getHorizontalDirection().getClockWise().getAxis());
+        return defaultBlockState()
+            .setValue(AXIS, context.getHorizontalDirection().getClockWise().getAxis())
+            .setValue(FACING, DirectionalPlacement.placementFacing(context));
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return DirectionalPlacement.rotate(state, rotation);
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return DirectionalPlacement.mirror(state, mirror);
     }
 }

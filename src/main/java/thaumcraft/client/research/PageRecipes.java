@@ -171,7 +171,7 @@ final class PageRecipes {
     }
 
     private static void blit(PageRenderer renderer, int drawX, int drawY, int u, int v, int width, int height) {
-        GuiBlit.blit(renderer.graphics, PageRenderer.OVERLAY, drawX, drawY, width, height, u, v, width, height, 256, 256, 0xFFFFFFFF);
+        GuiBlit.blit(renderer.graphics, renderer.theme.pageOverlay(), drawX, drawY, width, height, u, v, width, height, 256, 256, 0xFFFFFFFF);
     }
 
     private static List<int[]> circle(int count) {
@@ -268,7 +268,7 @@ final class PageRecipes {
         renderer.graphics.pose().pushPose();
         renderer.graphics.pose().translate(-8 - xoff, -119 + Math.max(3 - dx, 3 - dz) * 8 + dx * 4 + dz * 4 + dy * 50, 0.0F);
         renderer.graphics.pose().scale(2.0F, 2.0F, 1.0F);
-        GuiBlit.blit(renderer.graphics, PageRenderer.OVERLAY, 0, 0, 64, 44, 0, 72, 64, 44, 256, 256, 0x80FFFFFF);
+        GuiBlit.blit(renderer.graphics, renderer.theme.pageOverlay(), 0, 0, 64, 44, 0, 72, 64, 44, 256, 256, 0x80FFFFFF);
         renderer.graphics.pose().popPose();
         List<TcStack> blocks = recipe.blocks();
         int count = 0;

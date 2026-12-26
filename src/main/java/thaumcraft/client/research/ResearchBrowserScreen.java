@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.Util;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,15 +29,19 @@ import thaumcraft.client.platform.BrowserDraw;
 import thaumcraft.client.platform.ClientNetwork;
 import thaumcraft.client.platform.GuiBlit;
 import thaumcraft.client.platform.GuiLines;
+import thaumcraft.item.ThaumonomiconItem;
 import thaumcraft.network.PlayerCompletePayload;
+import thaumcraft.network.ThaumonomiconTabPayload;
 import thaumcraft.registry.ModSounds;
 import thaumcraft.research.Knowledge;
 import thaumcraft.research.PlayerKnowledge;
 import thaumcraft.research.ResearchCategories;
 import thaumcraft.research.ResearchCategory;
+import thaumcraft.research.ResearchCategoryTheme;
 import thaumcraft.research.ResearchItem;
 import thaumcraft.research.ResearchManager;
 import thaumcraft.research.ResearchNotes;
+import thaumcraft.research.ThaumonomiconKeys;
 
 public class ResearchBrowserScreen extends Screen {
     private static final ResourceLocation TEXTURE = Thaumcraft.id("textures/gui/gui_research.png");
@@ -52,6 +57,7 @@ public class ResearchBrowserScreen extends Screen {
     public static int lastY = -6;
     private static final List<String> HIGHLIGHTED = new ArrayList<>();
     private static @Nullable String selectedCategory;
+    private static InteractionHand activeHand = InteractionHand.MAIN_HAND;
 
     private double prevMapX;
     private double prevMapY;
@@ -84,6 +90,38 @@ public class ResearchBrowserScreen extends Screen {
         }
     }
 
+    public static void open(InteractionHand hand, @Nullable String category) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player != null) {
+            activeHand = hand;
+            selectedCategory = category != null && ResearchCategories.get(category) != null ? category : null;
+            ResearchBrowserScreen screen = new ResearchBrowserScreen();
+            if (selectedCategory != null) {
+                screen.syncHeldBook(selectedCategory);
+            }
+            minecraft.setScreen(screen);
+        }
+    }
+
+    private void syncHeldBook(String categoryKey) {
+        if (minecraft == null || minecraft.player == null) {
+            Minecraft instance = Minecraft.getInstance();
+            if (instance.player == null) {
+                return;
+            }
+            ItemStack held = instance.player.getItemInHand(activeHand);
+            if (held.getItem() instanceof ThaumonomiconItem) {
+                ThaumonomiconKeys.CATEGORY.set(held, categoryKey);
+            }
+        } else {
+            ItemStack held = minecraft.player.getItemInHand(activeHand);
+            if (held.getItem() instanceof ThaumonomiconItem) {
+                ThaumonomiconKeys.CATEGORY.set(held, categoryKey);
+            }
+        }
+        ClientNetwork.sendToServer(new ThaumonomiconTabPayload(activeHand == InteractionHand.OFF_HAND ? 1 : 0, categoryKey));
+    }
+
     public static void highlight(String key) {
         HIGHLIGHTED.add(key);
     }
@@ -92,8 +130,11 @@ public class ResearchBrowserScreen extends Screen {
         Minecraft minecraft = Minecraft.getInstance();
         research.clear();
         hasScribeStuff = false;
-        if (selectedCategory == null || ResearchCategories.get(selectedCategory) == null) {
-            selectedCategory = ResearchCategories.all().iterator().next().key();
+        if (selectedCategory == null
+            || ResearchCategories.get(selectedCategory) == null
+            || (minecraft.player != null && !isVisible(ResearchCategories.get(selectedCategory)))) {
+            List<ResearchCategory> visible = minecraft.player == null ? List.of() : visibleTabs();
+            selectedCategory = visible.isEmpty() ? ResearchCategories.all().iterator().next().key() : visible.get(0).key();
         }
         ResearchCategory category = ResearchCategories.get(selectedCategory);
         research.addAll(category.research());
@@ -180,10 +221,29 @@ public class ResearchBrowserScreen extends Screen {
         return true;
     }
 
+    private boolean isVisible(ResearchCategory category) {
+        if (minecraft == null || minecraft.player == null) {
+            Minecraft instance = Minecraft.getInstance();
+            if (instance.player == null) {
+                return true;
+            }
+            if ("ELDRITCH".equals(category.key()) && !ResearchManager.isComplete(instance.player, "ELDRITCHMINOR")) {
+                return false;
+            }
+            String unlock = category.unlockResearch();
+            return unlock == null || ResearchManager.isComplete(instance.player, unlock);
+        }
+        if ("ELDRITCH".equals(category.key()) && !ResearchManager.isComplete(minecraft.player, "ELDRITCHMINOR")) {
+            return false;
+        }
+        String unlock = category.unlockResearch();
+        return unlock == null || ResearchManager.isComplete(minecraft.player, unlock);
+    }
+
     private List<ResearchCategory> visibleTabs() {
         List<ResearchCategory> tabs = new ArrayList<>();
         for (ResearchCategory category : ResearchCategories.all()) {
-            if (!category.key().equals("ELDRITCH") || ResearchManager.isComplete(minecraft.player, "ELDRITCHMINOR")) {
+            if (isVisible(category)) {
                 tabs.add(category);
             }
         }
@@ -254,6 +314,8 @@ public class ResearchBrowserScreen extends Screen {
         int mapLeft = paneX + 16;
         int mapTop = paneY + 17;
         ResearchCategory category = ResearchCategories.get(selectedCategory);
+        ResearchCategoryTheme theme = category.theme();
+        ResourceLocation frameTexture = theme.browserFrame();
         Set<String> done = knowledge().research();
 
         graphics.enableScissor(mapLeft, mapTop, mapLeft + VIEW_WIDTH, mapTop + VIEW_HEIGHT);
@@ -274,15 +336,27 @@ public class ResearchBrowserScreen extends Screen {
                 boolean itemDone = done.contains(item.key());
                 boolean parentDone = done.contains(parent.key());
                 if (itemDone) {
-                    drawLine(graphics, x1, y1, x2, y2, 0.1F, 0.1F, 0.1F, partialTick, false);
+                    if (theme.cursedBookModel()) {
+                        drawCursedLine(graphics, x1, y1, x2, y2, 0.32F, 0.90F, 0.94F, partialTick, false);
+                    } else {
+                        drawLine(graphics, x1, y1, x2, y2, 0.1F, 0.1F, 0.1F, partialTick, false);
+                    }
                 } else if (!item.isLost()
                     && (!item.isHidden() && !item.isLost() || done.contains("@" + item.key()))
                     && (!item.isConcealed() || canUnlock(item))) {
                     if (parentDone) {
-                        drawLine(graphics, x1, y1, x2, y2, 0.0F, 1.0F, 0.0F, partialTick, true);
+                        if (theme.cursedBookModel()) {
+                            drawCursedLine(graphics, x1, y1, x2, y2, 0.92F, 0.24F, 0.32F, partialTick, true);
+                        } else {
+                            drawLine(graphics, x1, y1, x2, y2, 0.0F, 1.0F, 0.0F, partialTick, true);
+                        }
                     } else if ((!parent.isHidden() && !item.isLost() || done.contains("@" + parent.key()))
                         && (!parent.isConcealed() || canUnlock(parent))) {
-                        drawLine(graphics, x1, y1, x2, y2, 0.0F, 0.0F, 1.0F, partialTick, true);
+                        if (theme.cursedBookModel()) {
+                            drawCursedLine(graphics, x1, y1, x2, y2, 0.48F, 0.32F, 0.64F, partialTick, true);
+                        } else {
+                            drawLine(graphics, x1, y1, x2, y2, 0.0F, 0.0F, 1.0F, partialTick, true);
+                        }
                     }
                 }
             }
@@ -298,15 +372,27 @@ public class ResearchBrowserScreen extends Screen {
                 boolean itemDone = done.contains(item.key());
                 boolean siblingDone = done.contains(sibling.key());
                 if (itemDone) {
-                    drawLine(graphics, x1, y1, x2, y2, 0.1F, 0.1F, 0.2F, partialTick, false);
+                    if (theme.cursedBookModel()) {
+                        drawCursedLine(graphics, x1, y1, x2, y2, 0.26F, 0.78F, 0.86F, partialTick, false);
+                    } else {
+                        drawLine(graphics, x1, y1, x2, y2, 0.1F, 0.1F, 0.2F, partialTick, false);
+                    }
                 } else if (!item.isLost()
                     && (!item.isHidden() || done.contains("@" + item.key()))
                     && (!item.isConcealed() || canUnlock(item))) {
                     if (siblingDone) {
-                        drawLine(graphics, x1, y1, x2, y2, 0.0F, 1.0F, 0.0F, partialTick, true);
+                        if (theme.cursedBookModel()) {
+                            drawCursedLine(graphics, x1, y1, x2, y2, 0.92F, 0.24F, 0.32F, partialTick, true);
+                        } else {
+                            drawLine(graphics, x1, y1, x2, y2, 0.0F, 1.0F, 0.0F, partialTick, true);
+                        }
                     } else if ((!sibling.isHidden() || done.contains("@" + sibling.key()))
                         && (!sibling.isConcealed() || canUnlock(sibling))) {
-                        drawLine(graphics, x1, y1, x2, y2, 0.0F, 0.0F, 1.0F, partialTick, true);
+                        if (theme.cursedBookModel()) {
+                            drawCursedLine(graphics, x1, y1, x2, y2, 0.48F, 0.32F, 0.64F, partialTick, true);
+                        } else {
+                            drawLine(graphics, x1, y1, x2, y2, 0.0F, 0.0F, 1.0F, partialTick, true);
+                        }
                     }
                 }
             }
@@ -349,9 +435,9 @@ public class ResearchBrowserScreen extends Screen {
             } else {
                 frameU = buyable ? 110 : 0;
             }
-            GuiBlit.blit(graphics, TEXTURE, x - 2, y - 2, 26, 26, frameU, 230, 26, 26, 256, 256, tint);
+            GuiBlit.blit(graphics, frameTexture, x - 2, y - 2, 26, 26, frameU, 230, 26, 26, 256, 256, tint);
             if (item.isSpecial()) {
-                GuiBlit.blit(graphics, TEXTURE, x - 2, y - 2, 26, 26, 26, 230, 26, 26, 256, 256, tint);
+                GuiBlit.blit(graphics, frameTexture, x - 2, y - 2, 26, 26, 26, 230, 26, 26, 256, 256, tint);
             }
             if (HIGHLIGHTED.contains(item.key())) {
                 GuiBlit.blit(graphics, AspectRenderer.PARTICLES, x - 5, y - 5, 16, 16, (int) (time % 16L) * 16, 80, 16, 16, 256, 256, 0xFFFFFFFF);
@@ -394,9 +480,9 @@ public class ResearchBrowserScreen extends Screen {
                 s2 = swop ? 6 : 8;
             }
             if (swop) {
-                BrowserDraw.reversed(graphics, TEXTURE, paneX + s0 - 8, paneY + count * 24, 24, 24, 176 + s1, 232, 256, 256);
+                BrowserDraw.reversed(graphics, frameTexture, paneX + s0 - 8, paneY + count * 24, 24, 24, 176 + s1, 232, 256, 256);
             } else {
-                GuiBlit.blit(graphics, TEXTURE, paneX - 24 + s0, paneY + count * 24, 24, 24, 152 + s1, 232, 24, 24, 256, 256, 0xFFFFFFFF);
+                GuiBlit.blit(graphics, frameTexture, paneX - 24 + s0, paneY + count * 24, 24, 24, 152 + s1, 232, 24, 24, 256, 256, 0xFFFFFFFF);
             }
             if (HIGHLIGHTED.contains(tab.key())) {
                 GuiBlit.blit(graphics, AspectRenderer.PARTICLES, paneX - 27 + s2 + s0, paneY - 4 + count * 24, 16, 16, (int) (16L * (time % 16L)), 80, 16, 16, 256, 256, 0xFFFFFFFF);
@@ -404,13 +490,13 @@ public class ResearchBrowserScreen extends Screen {
             BrowserDraw.full(graphics, tab.icon(), paneX - 19 + s2 + s0, paneY + 4 + count * 24, 16, 16, 0xFFFFFFFF);
             if (!selected) {
                 if (swop) {
-                    BrowserDraw.reversed(graphics, TEXTURE, paneX + s0 - 8, paneY + count * 24, 24, 24, 224, 232, 256, 256);
+                    BrowserDraw.reversed(graphics, frameTexture, paneX + s0 - 8, paneY + count * 24, 24, 24, 224, 232, 256, 256);
                 } else {
-                    GuiBlit.blit(graphics, TEXTURE, paneX - 24 + s0, paneY + count * 24, 24, 24, 200, 232, 24, 24, 256, 256, 0xFFFFFFFF);
+                    GuiBlit.blit(graphics, frameTexture, paneX - 24 + s0, paneY + count * 24, 24, 24, 200, 232, 24, 24, 256, 256, 0xFFFFFFFF);
                 }
             }
         }
-        GuiBlit.blit(graphics, TEXTURE, paneX, paneY, PANE_WIDTH, PANE_HEIGHT, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256, 0xFFFFFFFF);
+        GuiBlit.blit(graphics, frameTexture, paneX, paneY, PANE_WIDTH, PANE_HEIGHT, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256, 0xFFFFFFFF);
     }
 
     private void drawOverlays(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -577,6 +663,82 @@ public class ResearchBrowserScreen extends Screen {
         GuiLines.strip(graphics, pointsX, pointsY, colors, false);
     }
 
+    private void drawCursedLine(GuiGraphics graphics, int x, int y, int x2, int y2, float red, float green, float blue, float partialTick, boolean unstable) {
+        float count = minecraft.player.tickCount + partialTick;
+        float dx = x2 - x;
+        float dy = y2 - y;
+        float distance = Mth.sqrt(dx * dx + dy * dy);
+        int segments = Math.max(6, (int) (distance / 3.0F));
+        float nx = distance < 0.001F ? 0.0F : -dy / distance;
+        float ny = distance < 0.001F ? 0.0F : dx / distance;
+        float seed = (x * 31 + y * 17 + x2 * 13 + y2 * 7) * 0.17F;
+
+        float[] shadowX = new float[segments + 1];
+        float[] shadowY = new float[segments + 1];
+        int[] shadowCol = new int[segments + 1];
+
+        float[] coreX = new float[segments + 1];
+        float[] coreY = new float[segments + 1];
+        int[] coreCol = new int[segments + 1];
+
+        float[] veinX = new float[segments + 1];
+        float[] veinY = new float[segments + 1];
+        int[] veinCol = new int[segments + 1];
+
+        for (int i = 0; i <= segments; i++) {
+            float t = (float) i / segments;
+            float envelope = Mth.sin(t * (float) Math.PI);
+            float bx = x + dx * t;
+            float by = y + dy * t;
+            float jag = (Mth.sin(t * 19.0F + seed) * 1.9F + Mth.sin(t * 41.0F - seed * 1.7F) * 0.9F) * envelope;
+            float pulse = 0.72F + 0.28F * Mth.sin(count * (unstable ? 0.24F : 0.11F) - t * 6.28F + seed);
+            float drift = unstable ? Mth.sin(count * 0.22F + i * 0.7F) * 2.4F * envelope : jag;
+
+            shadowX[i] = bx + nx * (drift * 0.6F);
+            shadowY[i] = by + ny * (drift * 0.6F);
+            shadowCol[i] = FastColor.ARGB32.colorFromFloat(0.75F, 0.03F, 0.05F, 0.07F);
+
+            coreX[i] = bx + nx * drift;
+            coreY[i] = by + ny * drift;
+            coreCol[i] = FastColor.ARGB32.colorFromFloat(
+                0.88F,
+                Math.min(1.0F, red * pulse + 0.18F * envelope),
+                Math.min(1.0F, green * pulse + 0.18F * envelope),
+                Math.min(1.0F, blue * pulse + 0.18F * envelope)
+            );
+
+            float counter = -Mth.sin(t * 12.56F + count * 0.14F + seed) * (unstable ? 3.2F : 2.2F) * envelope;
+            veinX[i] = bx + nx * counter;
+            veinY[i] = by + ny * counter;
+            veinCol[i] = FastColor.ARGB32.colorFromFloat(0.52F * pulse, red * 0.65F, green * 0.65F, blue * 0.75F);
+        }
+
+        GuiLines.strip(graphics, shadowX, shadowY, shadowCol, false);
+        GuiLines.strip(graphics, veinX, veinY, veinCol, false);
+        GuiLines.strip(graphics, coreX, coreY, coreCol, false);
+
+        float sparkT = ((count * 0.025F + Math.abs(seed) * 0.1F) % 1.0F);
+        int sparkIdx = Math.min(segments, Math.max(0, (int) (sparkT * segments)));
+        int sx = (int) coreX[sparkIdx] - 4;
+        int sy = (int) coreY[sparkIdx] - 4;
+        int frame = ((int) (count * 0.5F) + sparkIdx) & 15;
+        GuiBlit.blit(
+            graphics,
+            AspectRenderer.PARTICLES,
+            sx,
+            sy,
+            8,
+            8,
+            frame * 16,
+            80,
+            16,
+            16,
+            256,
+            256,
+            FastColor.ARGB32.colorFromFloat(0.85F, Math.min(1.0F, red + 0.25F), Math.min(1.0F, green + 0.25F), Math.min(1.0F, blue + 0.25F))
+        );
+    }
+
     private void drawForbidden(GuiGraphics graphics, int x, int y) {
         int frames = 32;
         int part = minecraft.player.tickCount % frames;
@@ -627,6 +789,7 @@ public class ResearchBrowserScreen extends Screen {
                 double localY = mouseY - (top() + count * 24);
                 if (localX >= 0 && localX < 24 && localY >= 0 && localY < 24) {
                     selectedCategory = tabs.get(index).key();
+                    syncHeldBook(selectedCategory);
                     updateResearch();
                     minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.CAMERACLACK.get(), 1.0F, 0.4F));
                     break;

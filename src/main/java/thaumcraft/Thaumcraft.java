@@ -33,6 +33,7 @@ import thaumcraft.entity.monster.ChampionKeys;
 import thaumcraft.research.ConfigResearch;
 import thaumcraft.research.Knowledge;
 import thaumcraft.research.ResearchNoteKeys;
+import thaumcraft.research.ThaumonomiconKeys;
 import thaumcraft.wand.WandKeys;
 import thaumcraft.wand.focus.FocusKeys;
 import thaumcraft.item.armor.ArmorKeys;
@@ -55,6 +56,7 @@ public class Thaumcraft {
         InfusionKeys.init();
         ArmorKeys.init();
         ResearchNoteKeys.init();
+        ThaumonomiconKeys.init();
         Knowledge.init();
         WardedKeys.init();
         ChampionKeys.init();

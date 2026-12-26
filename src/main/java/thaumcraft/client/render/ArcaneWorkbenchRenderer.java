@@ -13,6 +13,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.Direction;
+import thaumcraft.arcane.ArcaneWorkbenchBlock;
 import thaumcraft.arcane.ArcaneWorkbenchBlockEntity;
 import thaumcraft.wand.WandItem;
 
@@ -20,6 +22,7 @@ public class ArcaneWorkbenchRenderer implements BlockEntityRenderer<ArcaneWorkbe
     public static class State {
         int lightCoords;
         BlockPos blockPos = BlockPos.ZERO;
+        Direction facing = Direction.UP;
         final ItemSlot wand = new ItemSlot();
     }
 
@@ -38,6 +41,9 @@ public class ArcaneWorkbenchRenderer implements BlockEntityRenderer<ArcaneWorkbe
 
     private void extract(ArcaneWorkbenchBlockEntity entity, State state, float partialTicks, Vec3 cameraPosition) {
         state.wand.clear();
+        state.facing = entity.getBlockState().hasProperty(ArcaneWorkbenchBlock.FACING)
+            ? entity.getBlockState().getValue(ArcaneWorkbenchBlock.FACING)
+            : Direction.UP;
         ItemStack wand = entity.getWand();
         if (entity.getLevel() != null && wand.getItem() instanceof WandItem) {
             state.wand.set(wand.copyWithCount(1), ItemDisplayContext.FIXED, entity.getLevel(), (int) entity.getBlockPos().asLong());
@@ -49,6 +55,7 @@ public class ArcaneWorkbenchRenderer implements BlockEntityRenderer<ArcaneWorkbe
             return;
         }
         poseStack.pushPose();
+        DirectionalRender.applyFacing(poseStack, state.facing);
         poseStack.translate(0.65F, 1.0625F, 0.25F);
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(20.0F));
@@ -58,6 +65,6 @@ public class ArcaneWorkbenchRenderer implements BlockEntityRenderer<ArcaneWorkbe
 
     @Override
     public AABB getRenderBoundingBox(ArcaneWorkbenchBlockEntity entity) {
-        return new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
+        return new AABB(entity.getBlockPos()).inflate(0.5);
     }
 }

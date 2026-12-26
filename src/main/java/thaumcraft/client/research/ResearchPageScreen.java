@@ -132,7 +132,7 @@ public class ResearchPageScreen extends Screen {
         graphics.pose().pushPose();
         graphics.pose().translate((width - PANE_WIDTH * 1.3F) / 2.0F, (height - PANE_HEIGHT * 1.3F) / 2.0F, 0.0F);
         graphics.pose().scale(1.3F, 1.3F, 1.0F);
-        GuiBlit.blit(graphics, BookText.BOOK, 0, 0, PANE_WIDTH, PANE_HEIGHT, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256, 0xFFFFFFFF);
+        GuiBlit.blit(graphics, renderer.theme.bookPage(), 0, 0, PANE_WIDTH, PANE_HEIGHT, 0, 0, PANE_WIDTH, PANE_HEIGHT, 256, 256, 0xFFFFFFFF);
         graphics.pose().popPose();
         if (lastCycle < System.currentTimeMillis()) {
             renderer.cycle++;
@@ -161,25 +161,25 @@ public class ResearchPageScreen extends Screen {
         graphics.pose().pushPose();
         graphics.pose().translate(x + width / 2.0F, y + height / 2.0F, 0.0F);
         graphics.pose().scale(1.0F + scale, 1.0F + scale, 1.0F);
-        GuiBlit.blit(graphics, BookText.BOOK, -width / 2, -height / 2, width, height, u, v, width, height, 256, 256, 0xFFFFFFFF);
+        GuiBlit.blit(graphics, renderer.theme.bookPage(), -width / 2, -height / 2, width, height, u, v, width, height, 256, 256, 0xFFFFFFFF);
         graphics.pose().popPose();
     }
 
     private void drawPage(GuiGraphics graphics, DisplayPage display, int side, int x, int y) {
         ResearchPage node = display.source();
         if (page == 0 && side == 0) {
-            GuiBlit.blit(graphics, BookText.BOOK, x + 4, y - 13, 96, 4, 24, 184, 96, 4, 256, 256, 0xFFFFFFFF);
-            GuiBlit.blit(graphics, BookText.BOOK, x + 4, y + 4, 96, 4, 24, 184, 96, 4, 256, 256, 0xFFFFFFFF);
+            GuiBlit.blit(graphics, renderer.theme.bookPage(), x + 4, y - 13, 96, 4, 24, 184, 96, 4, 256, 256, 0xFFFFFFFF);
+            GuiBlit.blit(graphics, renderer.theme.bookPage(), x + 4, y + 4, 96, 4, 24, 184, 96, 4, 256, 256, 0xFFFFFFFF);
             Component name = BookText.uniform(Component.translatable(research.nameKey()).getString());
             int nameWidth = font.width(name);
             if (nameWidth <= 130) {
-                graphics.drawString(font, name, x + 52 - nameWidth / 2, y - 6, 0xFF303030, false);
+                graphics.drawString(font, name, x + 52 - nameWidth / 2, y - 6, renderer.theme.headerColor(), false);
             } else {
                 float scale = 130.0F / nameWidth;
                 graphics.pose().pushPose();
                 graphics.pose().translate(x + 52 - nameWidth / 2 * scale, y - 6.0F * scale, 0.0F);
                 graphics.pose().scale(scale, scale, 1.0F);
-                graphics.drawString(font, name, 0, 0, 0xFF303030, false);
+                graphics.drawString(font, name, 0, 0, renderer.theme.headerColor(), false);
                 graphics.pose().popPose();
             }
             y += 25;

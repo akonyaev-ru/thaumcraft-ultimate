@@ -25,6 +25,9 @@ import thaumcraft.aspect.AspectList;
 import thaumcraft.client.aspect.AspectRenderer;
 import thaumcraft.client.platform.GuiBlit;
 import thaumcraft.research.Knowledge;
+import thaumcraft.research.ResearchCategories;
+import thaumcraft.research.ResearchCategory;
+import thaumcraft.research.ResearchCategoryTheme;
 import thaumcraft.research.ResearchItem;
 import thaumcraft.research.ScanKind;
 
@@ -36,6 +39,7 @@ final class PageRenderer {
     final Minecraft minecraft;
     final Font font;
     final ResearchItem research;
+    final ResearchCategoryTheme theme;
     final Map<Aspect, List<ItemStack>> aspectItems = new HashMap<>();
     final List<Hit> hits = new ArrayList<>();
     GuiGraphics graphics;
@@ -52,6 +56,8 @@ final class PageRenderer {
         this.minecraft = minecraft;
         this.font = minecraft.font;
         this.research = research;
+        ResearchCategory category = ResearchCategories.get(research.category());
+        this.theme = category == null ? ResearchCategoryTheme.DEFAULT : category.theme();
         if (research.key().equals("ASPECTS")) {
             collectAspectItems();
         }
@@ -100,7 +106,7 @@ final class PageRenderer {
         graphics.pose().pushPose();
         graphics.pose().translate(x, y, 0.0F);
         graphics.pose().scale(2.0F, 2.0F, 1.0F);
-        GuiBlit.blit(graphics, OVERLAY, drawX, drawY, width, height, u, v, width, height, 256, 256, FastColor.ARGB32.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F));
+        GuiBlit.blit(graphics, theme.pageOverlay(), drawX, drawY, width, height, u, v, width, height, 256, 256, FastColor.ARGB32.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F));
         graphics.pose().popPose();
     }
 
@@ -109,13 +115,13 @@ final class PageRenderer {
     }
 
     void title(String key, int x, int y) {
-        centered(Component.translatable(key), x + 56, y, TITLE_COLOR);
+        centered(Component.translatable(key), x + 56, y, theme.titleColor());
     }
 
     void instability(int instability, int x, int y) {
         int level = Math.min(5, instability / 2);
         Component text = Component.literal(lang("tc.inst") + " " + lang("tc.inst." + level));
-        centered(text, x + 56, y, TITLE_COLOR);
+        centered(text, x + 56, y, theme.titleColor());
     }
 
     ItemStack variant(List<ItemStack> stacks) {
@@ -203,7 +209,7 @@ final class PageRenderer {
 
     void text(int side, int x, int y, List<BookText.Line> lines) {
         int textX = x - 15 + side * 152;
-        BookText.draw(graphics, font, lines, textX, y, TEXT_WIDTH, 0xFF000000);
+        BookText.draw(graphics, font, lines, textX, y, TEXT_WIDTH, theme.textColor(), theme.bookPage());
     }
 
     void aspects(int side, int x, int y, AspectList aspects) {
@@ -228,7 +234,7 @@ final class PageRenderer {
             AspectRenderer.drawTag(graphics, tx / 2, ty / 2, aspect, aspects.getAmount(aspect));
             graphics.pose().popPose();
             Component name = BookText.uniform(aspect.getName());
-            graphics.drawString(font, name, tx + 16 - font.width(name) / 2, y + 33 + count * 50, TITLE_COLOR, false);
+            graphics.drawString(font, name, tx + 16 - font.width(name) / 2, y + 33 + count * 50, theme.titleColor(), false);
             Aspect[] components = aspect.getComponents();
             if (components != null) {
                 graphics.pose().pushPose();
@@ -237,13 +243,13 @@ final class PageRenderer {
                 AspectRenderer.drawTag(graphics, (int) ((x + start + 96) / 1.5F), (int) ((y + 4 + count * 50) / 1.5F), components[1], 0.0F);
                 graphics.pose().popPose();
                 Component first = BookText.uniform("§o" + components[0].getName());
-                graphics.drawString(font, first, tx + 16 - font.width(first) / 2 + 50, y + 30 + count * 50, TITLE_COLOR, false);
+                graphics.drawString(font, first, tx + 16 - font.width(first) / 2 + 50, y + 30 + count * 50, theme.titleColor(), false);
                 Component second = BookText.uniform("§o" + components[1].getName());
-                graphics.drawString(font, second, tx + 16 - font.width(second) / 2 + 92, y + 30 + count * 50, TITLE_COLOR, false);
+                graphics.drawString(font, second, tx + 16 - font.width(second) / 2 + 92, y + 30 + count * 50, theme.titleColor(), false);
                 graphics.drawString(font, "=", tx + 7 + 32, y + 12 + count * 50, 0xFF999999, false);
                 graphics.drawString(font, "+", tx + 4 + 79, y + 12 + count * 50, 0xFF999999, false);
             } else {
-                graphics.drawString(font, BookText.uniform(lang("tc.aspect.primal")), tx + 48, y + 12 + count * 50, 0xFF444444, false);
+                graphics.drawString(font, BookText.uniform(lang("tc.aspect.primal")), tx + 48, y + 12 + count * 50, theme.cursedBookModel() ? theme.titleColor() : 0xFF444444, false);
             }
             count++;
         }

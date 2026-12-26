@@ -17,9 +17,11 @@ import thaumcraft.aspect.Aspect;
 import thaumcraft.registry.ModSounds;
 import thaumcraft.research.Knowledge;
 import thaumcraft.research.ResearchCategories;
+import thaumcraft.research.ResearchCategory;
 import thaumcraft.research.ResearchClientHooks;
 import thaumcraft.research.ResearchItem;
 import thaumcraft.research.ResearchManager;
+import thaumcraft.research.ThaumonomiconKeys;
 
 public class ThaumonomiconItem extends Item {
     private final boolean cheat;
@@ -35,6 +37,22 @@ public class ThaumonomiconItem extends Item {
 
     public static Properties cheatProperties(Properties properties) {
         return properties.stacksTo(1).rarity(Rarity.EPIC);
+    }
+
+    public static boolean isCursed(ItemStack stack) {
+        String key = ThaumonomiconKeys.CATEGORY.get(stack);
+        ResearchCategory category = key == null ? null : ResearchCategories.get(key);
+        return category != null && category.theme().cursedBookModel();
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        String key = ThaumonomiconKeys.CATEGORY.get(stack);
+        ResearchCategory category = key == null ? null : ResearchCategories.get(key);
+        if (category != null && category.theme().bookNameKey() != null) {
+            return Component.translatable(category.theme().bookNameKey());
+        }
+        return super.getName(stack);
     }
 
     @Override
@@ -65,8 +83,9 @@ public class ThaumonomiconItem extends Item {
             }
             Knowledge.sync(serverPlayer);
         } else if (level.isClientSide()) {
+            ItemStack stack = player.getItemInHand(hand);
             level.playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-            ResearchClientHooks.openBook();
+            ResearchClientHooks.openBook(hand, ThaumonomiconKeys.CATEGORY.get(stack));
         }
         return InteractionResult.SUCCESS;
     }
