@@ -149,6 +149,12 @@ public final class UltimateKeys {
         ByteBufCodecs.VAR_INT
     );
 
+    public static final StackKey<Integer> ARCHMAGE_SEAL = StackKey.register(
+        "archmage_seal",
+        Codec.INT,
+        ByteBufCodecs.VAR_INT
+    );
+
     private UltimateKeys() {
     }
 

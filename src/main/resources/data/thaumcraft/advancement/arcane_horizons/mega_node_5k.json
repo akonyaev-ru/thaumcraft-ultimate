@@ -1,0 +1,27 @@
+{
+  "parent": "thaumcraft:arcane_horizons/mega_node_1k",
+  "display": {
+    "icon": {
+      "id": "thaumcraft:singularity_forge",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancement.thaumcraft.ah.mega_node_5k.title"
+    },
+    "description": {
+      "translate": "advancement.thaumcraft.ah.mega_node_5k.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 600
+  }
+}

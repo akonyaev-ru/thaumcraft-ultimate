@@ -58,10 +58,11 @@ public final class KamiArmorEvents {
             }
         }
 
-        // Chestplate / Ultimate Ichor Chestplate / Flyte Charm: creative flight
+        // Chestplate / Flyte Charm / Mega-Node Aura Beacon Tier 3+ (5,000+ Vis): creative flight
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean wearingChest = chest.is(ModItems.ICHOR_CHESTPLATE.get())
-            || TaintedMagicEvents.hasFlyteCharm(player);
+            || TaintedMagicEvents.hasFlyteCharm(player)
+            || AuraBeaconBlockEntity.hasFlightField(player);
         UUID id = player.getUUID();
         if (wearingChest) {
             if (!player.isCreative() && !player.isSpectator()) {

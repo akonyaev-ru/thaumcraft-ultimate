@@ -88,7 +88,8 @@ public class VoidSiphonBlockEntity extends TcBlockEntity {
             return;
         }
         boolean stabilized = serverLevel.getBlockEntity(riftPos) instanceof FluxRiftBlockEntity r && r.isStabilized();
-        siphon.progress += stabilized ? 40 : 20;
+        double beaconMult = AuraBeaconBlockEntity.getMachineSpeedMultiplier(serverLevel, pos);
+        siphon.progress += (int) Math.round((stabilized ? 40.0 : 20.0) * beaconMult);
         if (serverLevel.getBlockEntity(riftPos) instanceof FluxRiftBlockEntity rift) {
             rift.drainForSiphon();
         }

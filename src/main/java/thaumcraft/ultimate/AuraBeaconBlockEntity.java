@@ -41,19 +41,52 @@ public class AuraBeaconBlockEntity extends TcBlockEntity {
     }
 
     public static boolean isNearActiveBeacon(ServerLevel level, BlockPos target) {
+        return getHighestBeaconTier(level, target) >= 0;
+    }
+
+    public static int getHighestBeaconTier(ServerLevel level, BlockPos target) {
         Set<BlockPos> set = ACTIVE.get(level.dimension());
         if (set == null || set.isEmpty()) {
-            return false;
+            return -1;
         }
-        double rSq = RADIUS * RADIUS;
+        int best = -1;
         for (BlockPos pos : set) {
-            if (pos.distSqr(target) <= rSq && level.isLoaded(pos)
-                && level.getBlockEntity(pos) instanceof AuraBeaconBlockEntity
-                && findAttachedNode(level, pos) != null) {
-                return true;
+            if (!level.isLoaded(pos)) {
+                continue;
+            }
+            if (!(level.getBlockEntity(pos) instanceof AuraBeaconBlockEntity)) {
+                continue;
+            }
+            NodeBlockEntity node = findAttachedNode(level, pos);
+            if (node == null) {
+                continue;
+            }
+            int tier = MegaNodeEvents.tierFor(MegaNodeEvents.totalVis(node));
+            double r = MegaNodeEvents.radiusFor(tier);
+            if (pos.distSqr(target) <= r * r && tier > best) {
+                best = tier;
             }
         }
-        return false;
+        return best;
+    }
+
+    public static double getMachineSpeedMultiplier(ServerLevel level, BlockPos target) {
+        int tier = getHighestBeaconTier(level, target);
+        return tier < 0 ? 1.0 : MegaNodeEvents.speedMultiplierFor(tier);
+    }
+
+    public static boolean hasFlightField(net.minecraft.world.entity.player.Player player) {
+        if (!(player.level() instanceof ServerLevel serverLevel)) {
+            return false;
+        }
+        return getHighestBeaconTier(serverLevel, player.blockPosition()) >= 3;
+    }
+
+    public static boolean hasApotheosisShield(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel serverLevel)) {
+            return false;
+        }
+        return getHighestBeaconTier(serverLevel, player.blockPosition()) >= 4;
     }
 
     public static void clearLevel(Level level) {
@@ -117,13 +150,25 @@ public class AuraBeaconBlockEntity extends TcBlockEntity {
         }
 
         // Subtle upward beacon beam particles
-        serverLevel.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.15, pos.getZ() + 0.5, 2, 0.12, 0.35, 0.12, 0.02);
+        int totalVis = MegaNodeEvents.totalVis(node);
+        int tier = MegaNodeEvents.tierFor(totalVis);
+        double activeRadius = MegaNodeEvents.radiusFor(tier);
+        serverLevel.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.15, pos.getZ() + 0.5, 2 + tier, 0.12, 0.35, 0.12, 0.02);
 
         boolean hybrid = node.getSecondaryNodeType() != null;
-        int chargeCentivis = hybrid ? 250 : 100; // 2.5 vis/sec for hybrid, 1.0 vis/sec for normal
+        int chargeCentivis = hybrid ? 250 : 100;
+        if (tier >= 3) {
+            chargeCentivis = Math.max(chargeCentivis, tier >= 4 ? 2500 : 1500);
+        } else if (tier >= 1) {
+            chargeCentivis *= 2;
+        }
 
-        List<ServerPlayer> players = serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(RADIUS), ServerPlayer::isAlive);
+        List<ServerPlayer> players = serverLevel.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(activeRadius), ServerPlayer::isAlive);
         for (ServerPlayer player : players) {
+            if (tier >= 1 && beacon.ticks % 60 == 0) {
+                MegaNodeEvents.awardMilestones(player, totalVis);
+            }
+
             // 1. Wirelessly recharge every wand/staff in the player's inventory
             for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
                 ItemStack stack = player.getInventory().getItem(i);
@@ -136,7 +181,39 @@ public class AuraBeaconBlockEntity extends TcBlockEntity {
                 }
             }
 
-            // 2. Apply base buffs every 3 seconds (for hybrid nodes: BOTH buffs!)
+            // 2. Mega-Node Tier base blessings (1k / 3k / 5k / 10k Vis)
+            if (tier >= 1 && beacon.ticks % 60 == 0) {
+                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 140, 1, true, false));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 140, 1, true, false));
+            }
+            if (tier >= 2) {
+                // Auto-repair worn armor and held tools/weapons
+                for (ItemStack armor : player.getArmorSlots()) {
+                    if (!armor.isEmpty() && armor.isDamaged()) {
+                        armor.setDamageValue(Math.max(0, armor.getDamageValue() - 1));
+                    }
+                }
+                for (ItemStack held : List.of(player.getMainHandItem(), player.getOffhandItem())) {
+                    if (!held.isEmpty() && held.isDamaged()) {
+                        held.setDamageValue(Math.max(0, held.getDamageValue() - 1));
+                    }
+                }
+                if (beacon.ticks % 60 == 0) {
+                    player.removeEffect(MobEffects.POISON);
+                    player.removeEffect(MobEffects.WITHER);
+                    player.removeEffect(MobEffects.HUNGER);
+                }
+            }
+            if (tier >= 4 && beacon.ticks % 40 == 0) {
+                if (player.getFoodData().needsFood()) {
+                    player.getFoodData().eat(2, 1.0F);
+                }
+                if (Warp.get(player, WarpType.TEMPORARY) > 0) {
+                    Warp.add(player, -1, WarpType.TEMPORARY);
+                }
+            }
+
+            // 3. Apply node-type buffs every 3 seconds (for hybrid nodes: BOTH buffs!)
             if (beacon.ticks % 60 == 0) {
                 applyTypeBuff(player, node.getNodeType(), beacon.ticks);
                 if (node.getSecondaryNodeType() != null) {

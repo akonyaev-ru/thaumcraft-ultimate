@@ -91,7 +91,9 @@ public class Tc6ArcaneBoreBlockEntity extends TcBlockEntity {
             return;
         }
         bore.ticks++;
-        if (bore.ticks % 12 != 0 || serverLevel.hasNeighborSignal(pos)) {
+        double beaconMult = AuraBeaconBlockEntity.getMachineSpeedMultiplier(serverLevel, pos);
+        int interval = Math.max(3, (int) Math.round(12.0 / beaconMult));
+        if (bore.ticks % interval != 0 || serverLevel.hasNeighborSignal(pos)) {
             return;
         }
 

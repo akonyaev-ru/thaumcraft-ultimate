@@ -112,7 +112,8 @@ public class FluxCondenserBlockEntity extends TcBlockEntity {
             }
         }
 
-        cond.progress += scrubbed ? 40 : 20;
+        double beaconMult = AuraBeaconBlockEntity.getMachineSpeedMultiplier(serverLevel, pos);
+        cond.progress += (int) Math.round((scrubbed ? 40.0 : 20.0) * beaconMult);
         if (cond.ticks % 40 == 0) {
             serverLevel.sendParticles(ParticleTypes.WITCH, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, scrubbed ? 6 : 2, 0.2, 0.2, 0.2, 0.02);
         }

@@ -416,11 +416,58 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
             change = handleAlchemicalNode(serverLevel, change);
             change = handleVerdantNode(serverLevel, change);
             change = handleResonantNode(serverLevel, change);
+            emitMegaNodeHalo(serverLevel);
             if (change) {
                 sync();
             }
         } else if (hasNodeType(NodeType.DARK) && count % 50 == 0) {
             Fx.get().sinisterNode(tickLevel, worldPosition);
+        }
+    }
+
+    private void emitMegaNodeHalo(ServerLevel serverLevel) {
+        if (count % 4 != 0) {
+            return;
+        }
+        int total = Math.max(aspectsBase.visSize(), aspects.visSize());
+        if (total < 1_000) {
+            return;
+        }
+        double cx = worldPosition.getX() + 0.5;
+        double cy = worldPosition.getY() + 0.5;
+        double cz = worldPosition.getZ() + 0.5;
+        double ang = (count * 0.14) % (Math.PI * 2.0);
+        // Tier 1+ (1,000+ Vis): golden equatorial orbital ring
+        double r1 = 1.25;
+        serverLevel.sendParticles(
+            net.minecraft.core.particles.ParticleTypes.END_ROD,
+            cx + Math.cos(ang) * r1, cy, cz + Math.sin(ang) * r1,
+            1, 0.0, 0.0, 0.0, 0.0
+        );
+        if (total >= 5_000) {
+            // Tier 3+ (5,000+ Vis): inclined arcane counter-orbit
+            double r2 = 1.55;
+            double ang2 = -ang * 1.3;
+            serverLevel.sendParticles(
+                net.minecraft.core.particles.ParticleTypes.ENCHANT,
+                cx + Math.cos(ang2) * r2, cy + Math.sin(ang2) * 0.9, cz + Math.sin(ang2) * r2,
+                2, 0.05, 0.05, 0.05, 0.01
+            );
+        }
+        if (total >= 10_000) {
+            // Tier 4 (10,000+ Vis): Supernova Archmage Crown (dual vertical star-rings)
+            double r3 = 1.85;
+            double ang3 = ang * 1.7 + Math.PI / 2.0;
+            serverLevel.sendParticles(
+                net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME,
+                cx + Math.cos(ang3) * r3, cy + Math.cos(ang3) * 0.9, cz + Math.sin(ang3) * r3,
+                1, 0.0, 0.0, 0.0, 0.0
+            );
+            serverLevel.sendParticles(
+                net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL,
+                cx - Math.cos(ang3) * r3, cy + Math.sin(ang3) * 0.9, cz - Math.sin(ang3) * r3,
+                1, 0.02, 0.02, 0.02, 0.01
+            );
         }
     }
 

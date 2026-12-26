@@ -921,5 +921,23 @@ public final class UltimateResearch {
             )
             .setParents("TC6_ESSENTIA_DEVICES")
             .registerResearchItem();
+
+        // === Mega-Node Apotheosis (v2.25.0) ===
+        new ResearchItem(
+            "MEGA_NODE_APOTHEOSIS",
+            CATEGORY,
+            new AspectList().add(Aspect.AURA, 24).add(Aspect.MAGIC, 24).add(Aspect.VOID, 20).add(Aspect.ORDER, 20),
+            16, -2, 3,
+            TcStack.of("thaumcraft:singularity_forge")
+        )
+            .setPages(
+                ResearchPage.text("tc.research_page.MEGA_NODE_APOTHEOSIS.1"),
+                ResearchPage.text("tc.research_page.MEGA_NODE_APOTHEOSIS.2"),
+                ResearchPage.infusion("MegaSingularityForge"),
+                ResearchPage.infusion("MegaAscensionResonator")
+            )
+            .setParents("TC6_AUGMENTATION", "KAMI_ICHOR")
+            .setSpecial()
+            .registerResearchItem();
     }
 }
