@@ -81,31 +81,12 @@ public class AuraBeaconBlock extends Block implements EntityBlock {
                 Component typeLabel = secondary != null
                     ? Component.translatable("nodetype." + primary.name() + ".name").append(" + ").append(Component.translatable("nodetype." + secondary.name() + ".name"))
                     : Component.translatable("nodetype." + primary.name() + ".name");
-                int totalVis = MegaNodeEvents.totalVis(node);
-                int tier = MegaNodeEvents.tierFor(totalVis);
-                if (player instanceof net.minecraft.server.level.ServerPlayer sp && tier >= 1) {
-                    MegaNodeEvents.awardMilestones(sp, totalVis);
-                }
+                String rate = secondary != null ? "2.5x" : "1.0x";
                 serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.5F, 1.35F);
-                if (tier >= 1) {
-                    player.displayClientMessage(
-                        Component.translatable(
-                            "tc.aura_beacon.status_mega",
-                            typeLabel,
-                            totalVis,
-                            tier,
-                            (int) MegaNodeEvents.radiusFor(tier),
-                            String.format(java.util.Locale.ROOT, "%.1fx", MegaNodeEvents.speedMultiplierFor(tier))
-                        ).withStyle(ChatFormatting.GOLD),
-                        true
-                    );
-                } else {
-                    String rate = secondary != null ? "2.5x" : "1.0x";
-                    player.displayClientMessage(
-                        Component.translatable("tc.aura_beacon.status", typeLabel, rate).withStyle(ChatFormatting.AQUA),
-                        true
-                    );
-                }
+                player.displayClientMessage(
+                    Component.translatable("tc.aura_beacon.status", typeLabel, rate).withStyle(ChatFormatting.AQUA),
+                    true
+                );
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());

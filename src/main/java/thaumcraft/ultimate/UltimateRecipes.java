@@ -2480,44 +2480,5 @@ public final class UltimateRecipes {
                 TcIngredient.item("minecraft:diamond")
             )
         ));
-
-        // === Mega-Node Apotheosis (v2.25.0) ===
-        TcRecipes.register(new InfusionRecipe(
-            "MegaSingularityForge",
-            "MEGA_NODE_APOTHEOSIS",
-            TcStack.of("thaumcraft:singularity_forge"),
-            8,
-            new AspectList().add(Aspect.AURA, 96).add(Aspect.EXCHANGE, 80).add(Aspect.VOID, 64).add(Aspect.MAGIC, 64),
-            TcIngredient.item("thaumcraft:aura_beacon"),
-            List.of(
-                TcIngredient.item("thaumcraft:ichor"),
-                TcIngredient.item("thaumcraft:void_metal_ingot"),
-                TcIngredient.item("minecraft:nether_star"),
-                TcIngredient.item("thaumcraft:primordial_pearl"),
-                TcIngredient.item("thaumcraft:ichor"),
-                TcIngredient.item("thaumcraft:void_metal_ingot"),
-                TcIngredient.item("thaumcraft:balanced_shard"),
-                TcIngredient.item("thaumcraft:essentia_crystallarium")
-            )
-        ));
-
-        TcRecipes.register(new InfusionRecipe(
-            "MegaAscensionResonator",
-            "MEGA_NODE_APOTHEOSIS",
-            TcStack.of("thaumcraft:ascension_resonator"),
-            9,
-            new AspectList().add(Aspect.AURA, 112).add(Aspect.MAGIC, 96).add(Aspect.ORDER, 80).add(Aspect.ELDRITCH, 64),
-            TcIngredient.item("thaumcraft:osmotic_enchanter"),
-            List.of(
-                TcIngredient.item("thaumcraft:ichor"),
-                TcIngredient.item("thaumcraft:primordial_pearl"),
-                TcIngredient.item("minecraft:nether_star"),
-                TcIngredient.item("thaumcraft:void_metal_ingot"),
-                TcIngredient.item("thaumcraft:ichor"),
-                TcIngredient.item("thaumcraft:balanced_shard"),
-                TcIngredient.item("minecraft:diamond_block"),
-                TcIngredient.item("thaumcraft:void_metal_ingot")
-            )
-        ));
     }
 }

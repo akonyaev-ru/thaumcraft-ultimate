@@ -41,16 +41,7 @@ public class NodeEssentiaCondenserBlockEntity extends TcBlockEntity {
             return;
         }
         boolean hybrid = node.getSecondaryNodeType() != null;
-        int totalVis = MegaNodeEvents.totalVis(node);
-        int megaTier = MegaNodeEvents.tierFor(totalVis);
         int interval = hybrid ? 50 : 100; // 2.5s for hybrid, 5s for normal
-        if (megaTier >= 4) {
-            interval = 20;
-        } else if (megaTier >= 3) {
-            interval = 30;
-        } else if (megaTier >= 2) {
-            interval = 40;
-        }
         if (condenser.ticks % interval != 0) {
             return;
         }
@@ -61,25 +52,8 @@ public class NodeEssentiaCondenserBlockEntity extends TcBlockEntity {
         if (aspects.isEmpty()) {
             return;
         }
-        // At Tier 2+ (>= 3,000 Vis), alternate node aspects with ANY compound aspect (Praecantatio, Auram, Alienis, etc.)!
-        Aspect chosen;
-        int idx = condenser.aspectIndex++;
-        if (megaTier >= 2 && (idx & 1) == 1) {
-            List<Aspect> compounds = Aspect.getCompoundAspects();
-            chosen = compounds.isEmpty()
-                ? aspects.get(Math.floorMod(idx, aspects.size()))
-                : compounds.get(Math.floorMod(idx / 2, compounds.size()));
-        } else {
-            chosen = aspects.get(Math.floorMod(idx, aspects.size()));
-        }
+        Aspect chosen = aspects.get(Math.floorMod(condenser.aspectIndex++, aspects.size()));
         int amount = hybrid ? 2 : 1;
-        if (megaTier >= 4) {
-            amount = Math.max(amount, 12);
-        } else if (megaTier >= 3) {
-            amount = Math.max(amount, 6);
-        } else if (megaTier >= 2) {
-            amount = Math.max(amount, 3);
-        }
 
         // Pass 0: Stream directly into any nearby Crystalline Essentia Vault (within 16 blocks)
         EssentiaCrystallariumBlockEntity vault = EssentiaCrystallariumBlockEntity.findNearestVault(

@@ -9,7 +9,7 @@ set -euo pipefail
 
 REPO="akonyaev-ru/thaumcraft-ultimate"
 RELEASE_TAG="1.21.1"
-MRPACK_NAME="ArcaneHorizons-2.27.0-1.21.1.mrpack"
+MRPACK_NAME="ArcaneHorizons-2.26.0-1.21.1.mrpack"
 MRPACK_URL="https://github.com/${REPO}/releases/download/${RELEASE_TAG}/${MRPACK_NAME}"
 NEOFORGE_VERSION="${NEOFORGE_VERSION:-21.1.256}"
 SERVER_DIR="${SERVER_DIR:-./arcane-horizons-server}"
@@ -59,7 +59,6 @@ import json
 import os
 import shutil
 import sys
-import time
 import urllib.request
 import zipfile
 
@@ -92,7 +91,7 @@ print(f"    Extracted {overrides_count} bundled server files (core mod, addons, 
 mods_dir = os.path.join(server_dir, "mods")
 if os.path.isdir(mods_dir):
     for fn in os.listdir(mods_dir):
-        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.25.0" not in fn:
+        if fn.startswith("thaumcraft-ultimate-") and fn.endswith(".jar") and "2.24.0" not in fn:
             os.remove(os.path.join(mods_dir, fn))
 
 files = [
@@ -112,19 +111,17 @@ def download_one(entry):
             return ("cached", rel)
     last_err = None
     for url in entry.get("downloads", []):
-        for attempt in range(3):
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "ArcaneHorizons-ServerInstaller/2.27.0"})
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    data = resp.read()
-                if expected_sha1 and hashlib.sha1(data).hexdigest().lower() != expected_sha1:
-                    raise ValueError(f"SHA-1 mismatch for {rel}")
-                with open(dst, "wb") as out:
-                    out.write(data)
-                return ("downloaded", rel)
-            except Exception as exc:
-                last_err = exc
-                time.sleep(1.0 * (attempt + 1))
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "ArcaneHorizons-ServerInstaller/2.26.0"})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                data = resp.read()
+            if expected_sha1 and hashlib.sha1(data).hexdigest().lower() != expected_sha1:
+                raise ValueError(f"SHA-1 mismatch for {rel}")
+            with open(dst, "wb") as out:
+                out.write(data)
+            return ("downloaded", rel)
+        except Exception as exc:
+            last_err = exc
     raise RuntimeError(f"Failed to download {rel}: {last_err}")
 
 downloaded = cached = 0

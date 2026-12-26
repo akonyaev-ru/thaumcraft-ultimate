@@ -208,9 +208,5 @@ public final class UltimateAspects extends AspectRegistrar {
         register("thaumcraft:impulse_cannon", tags().add(Aspect.WEAPON, 36).add(Aspect.ENERGY, 32).add(Aspect.AIR, 24).add(Aspect.MECHANISM, 24));
         register("thaumcraft:celestial_sextant", tags().add(Aspect.SENSES, 24).add(Aspect.LIGHT, 20).add(Aspect.ORDER, 20).add(Aspect.MIND, 16));
         register("thaumcraft:celestial_notes", tags().add(Aspect.MIND, 16).add(Aspect.LIGHT, 12).add(Aspect.AURA, 12));
-
-        // === Mega-Node Apotheosis (v2.25.0) ===
-        register("thaumcraft:singularity_forge", tags().add(Aspect.AURA, 48).add(Aspect.EXCHANGE, 40).add(Aspect.VOID, 36).add(Aspect.GREED, 32));
-        register("thaumcraft:ascension_resonator", tags().add(Aspect.AURA, 48).add(Aspect.MAGIC, 48).add(Aspect.ORDER, 36).add(Aspect.ELDRITCH, 32));
     }
 }

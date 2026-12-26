@@ -312,17 +312,6 @@ public final class ModBlocks {
         thaumcraft.ultimate.RiftStabilizerBlock::new,
         properties -> rock(properties, 5.0F, 28.0F).noOcclusion().lightLevel(state -> 11)
     ));
-    // === Mega-Node Apotheosis (v2.25.0) ===
-    public static final DeferredBlock<thaumcraft.ultimate.SingularityForgeBlock> SINGULARITY_FORGE = withItem(RegistryHelper.registerBlock(BLOCKS,
-        "singularity_forge",
-        thaumcraft.ultimate.SingularityForgeBlock::new,
-        properties -> rock(properties, 5.5F, 36.0F).noOcclusion().lightLevel(state -> 13)
-    ));
-    public static final DeferredBlock<thaumcraft.ultimate.AscensionResonatorBlock> ASCENSION_RESONATOR = withItem(RegistryHelper.registerBlock(BLOCKS,
-        "ascension_resonator",
-        thaumcraft.ultimate.AscensionResonatorBlock::new,
-        properties -> rock(properties, 5.5F, 36.0F).noOcclusion().lightLevel(state -> 14)
-    ));
     public static final DeferredBlock<thaumcraft.ultimate.CrossbowTurretBlock> ARCANE_CROSSBOW_TURRET = withItem(RegistryHelper.registerBlock(BLOCKS,
         "arcane_crossbow_turret",
         p -> new thaumcraft.ultimate.CrossbowTurretBlock(false, p),

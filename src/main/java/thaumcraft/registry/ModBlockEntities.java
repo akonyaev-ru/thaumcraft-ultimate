@@ -217,14 +217,6 @@ public final class ModBlockEntities {
         "rift_stabilizer",
         () -> BlockEntityType.Builder.of(thaumcraft.ultimate.RiftStabilizerBlockEntity::new, ModBlocks.RIFT_STABILIZER.get()).build(null)
     );
-    public static final Supplier<BlockEntityType<thaumcraft.ultimate.SingularityForgeBlockEntity>> SINGULARITY_FORGE = BLOCK_ENTITIES.register(
-        "singularity_forge",
-        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.SingularityForgeBlockEntity::new, ModBlocks.SINGULARITY_FORGE.get()).build(null)
-    );
-    public static final Supplier<BlockEntityType<thaumcraft.ultimate.AscensionResonatorBlockEntity>> ASCENSION_RESONATOR = BLOCK_ENTITIES.register(
-        "ascension_resonator",
-        () -> BlockEntityType.Builder.of(thaumcraft.ultimate.AscensionResonatorBlockEntity::new, ModBlocks.ASCENSION_RESONATOR.get()).build(null)
-    );
     public static final Supplier<BlockEntityType<thaumcraft.ultimate.CrossbowTurretBlockEntity>> CROSSBOW_TURRET = BLOCK_ENTITIES.register(
         "crossbow_turret",
         () -> BlockEntityType.Builder.of(
