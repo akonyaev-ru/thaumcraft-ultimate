@@ -95,7 +95,7 @@
 - **Кристаллический Резервуар и Трансфузеры Эссенции (TC6)** — Резервуар хранит до 4096 ед. каждого аспекта и беспроводно питает Матрицу и Тауматорий, а **Трансфузеры Опустошения и Наполнения** перебрасывают эссенцию светящимися шарами по воздуху до 16 блоков без труб.
 - **Ихоровый Мех Плавильни** — заменяет четыре обычных меха, вчетверо ускоряет плавку и полностью гасит выбросы Флюкса из соседнего Тигля.
 - **Конденсатор Флюкса, Портативный Магический Бур и Арканный Секстант (TC6):** **Конденсатор Флюкса** очищает округу и конденсирует Флюкс в Вис-кристаллы, **Портативный Магический Бур** автономно роет тоннели 3×3 / 5×5 до 32 блоков в сундук сзади, **Лампа Отпугивания** удерживает мобов и снаряды за 12 блоков от ворот, а **Арканный Секстант** записывает **Небесные Заметки** Солнца, Луны и Звёзд ради опыта и благословений.
-- **Книга Запасов Эссенции, Зарядник Верстака и Сборщик Шаблонов (TC6)** — Книга наполняет фиалы на расстоянии, **Зарядник Магического Верстака** тянет Вис прямо из узлов ауры (можно крафтить даже без жезла!), а **Сборщик Шаблонов** автоматически сжимает и разбирает ресурсы (3×3, 2×2, 1×1, 1×3).
+- **Книга Запасов Эссенции, Зарядник Верстака и Сборщик Шаблонов (TC6)** — Книга наполняет фиалы на расстоянии, **Зарядник Магического Верстака** тянет Вис прямо из узлов ауры с любой из 6 сторон (его можно спрятать даже за стеной!), а **Магический верстак, Стол расщепления, Сборщик шаблонов и ещё 9 станков** поддерживают 6-стороннюю установку — встраивайте их рабочей гранью прямо в стены и потолок (клик по стене или `Shift+ПКМ` лицом к игроку).
 
 ---
 
@@ -181,7 +181,7 @@
 
 Требуется **Minecraft 1.21.1** с **NeoForge 21.1.256+** (Java 21, рекомендуется 4–6 ГБ ОЗУ). Всю сборку из **100 модов + 2 шейдеров + русификатора + Clean Rain + бесконфликтных клавиш** можно поставить автоматически:
 
-- **Prism Launcher / Modrinth App / ATLauncher:** скачайте **`ArcaneHorizons-2.25.0-1.21.1.mrpack`** из раздела [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) и импортируйте файл в лаунчер — всё установится и настроится само.
+- **Prism Launcher / Modrinth App / ATLauncher:** скачайте **`ArcaneHorizons-2.26.0-1.21.1.mrpack`** из раздела [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) и импортируйте файл в лаунчер — всё установится и настроится само.
 - **Legacy Launcher (macOS / Linux) — 1 команда в Терминале:**
   ```bash
   curl -fsSL https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_modpack.sh | bash
@@ -195,12 +195,12 @@
   curl -fsSL https://raw.githubusercontent.com/akonyaev-ru/thaumcraft-ultimate/main/scripts/install_server.sh | bash
   ```
   Скрипт сам установит NeoForge 1.21.1, скачает только серверные моды и конфиги (автоматически пропустив шейдеры и клиентские моды вроде Sodium/Iris/AmbientSounds) и подготовит G1GC-аргументы JVM.
-- **Ручная установка (только ядро):** скачайте `thaumcraft-ultimate-2.23.0-ultimate-1.21.1.jar` и `ThaumcraftUltimate-RU-Pack.zip` из [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) (поднимите русификатор **выше `Mod Resources`** в *Настройки → Наборы ресурсов*; шейдеры включаются клавишей **`O`**).
+- **Ручная установка (только ядро):** скачайте `thaumcraft-ultimate-2.24.0-ultimate-1.21.1.jar` и `ThaumcraftUltimate-RU-Pack.zip` из [Releases](https://github.com/akonyaev-ru/thaumcraft-ultimate/releases/tag/1.21.1) (поднимите русификатор **выше `Mod Resources`** в *Настройки → Наборы ресурсов*; шейдеры включаются клавишей **`O`**).
 
 <details>
 <summary><b>Полный состав сборки (100 модов + 2 шейдера + русификатор и Clean Rain) и технические детали</b></summary>
 
-- **Магия, артефакты и измерения (19):** `Thaumcraft Ultimate v2.23.0-ultimate`, `The Twilight Forest 4.8.3345`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Waystones 21.1.48`, `Artifacts 13.2.5`, `XP Tome 2.4`, `Torchmaster 21.1.13`, `Easy Magic 21.1.4` (`Puzzles Lib 21.1.66`), `Charm of Undying 9.1.0`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
+- **Магия, артефакты и измерения (19):** `Thaumcraft Ultimate v2.24.0-ultimate`, `The Twilight Forest 4.8.3345`, `Forbidden Magic 2.0.3`, `Gadomancy 0.1.28`, `Thaumic Additions 0.2.0`, `Thaumic Bases 0.1.54`, `Thaumic Exploration 0.1.19`, `TC Inventory Scan 1.0.1`, `TC4 Reforged Tweaks 0.3.15`, `Waystones 21.1.48`, `Artifacts 13.2.5`, `XP Tome 2.4`, `Torchmaster 21.1.13`, `Easy Magic 21.1.4` (`Puzzles Lib 21.1.66`), `Charm of Undying 9.1.0`, `Curios 9.5.1`, `JEI 19.57.0.451`, `TerraBlender 4.1.0.8`.
 - **Генерация мира, подземелья и структуры YUNG's (11):** `Terralith 2.6.2`, `Tectonic 3.0.28`, `Lithostitched 1.8.1`, `YUNG's API 5.1.9`, `YUNG's Better Dungeons 5.1.4`, `YUNG's Better Strongholds 5.1.3`, `YUNG's Better Mineshafts 5.1.1`, `YUNG's Better Ocean Monuments 4.1.2`, `YUNG's Better Desert Temples 4.1.5`, `YUNG's Better Jungle Temples 3.1.2`, `YUNG's Better Nether Fortresses 3.1.5`.
 - **Строительство и декор (14):** `Thaumon 2.3.0`, `Chipped 4.0.2` (`Athena 4.0.6`, `Resourceful Lib 3.0.12`), `FramedBlocks 10.6.3`, `Architect's Palette 1.4.0`, `Macaw's Roofs 2.3.2`, `Macaw's Windows 2.4.2`, `Macaw's Doors 1.1.5`, `Macaw's Bridges 3.1.2`, `Handcrafted 4.0.3`, `Supplementaries 4.1.6` (`Moonlight Lib 3.9.4`), `Beautify 2.0.2`.
 - **Графика, свет, звук и атмосфера (14 + 2 шейдера):** `Sodium 0.8.13`, `Iris Shaders 1.8.14-beta.1`, `Euphoria Patches 1.11.7-r5.10.1`, `Sodium Dynamic Lights 2.0.0` (`Sodium Options API 2.0.0`, `TxniLib 2.0.0`), `Lithium 0.15.4`, `FerriteCore 7.0.3`, `AmbientSounds 6.3.12` (`CreativeCore 2.13.58`), `Sound Physics Remastered 1.5.5`, `Subtle Effects 1.15.3` (`Fzzy Config 0.7.7`, `Kotlin for Forge 5.13.0`) + шейдеры `Complementary Reimagined r5.10.1` и `MakeUp — Ultra Fast 9.6b`.
