@@ -19,6 +19,7 @@ import thaumcraft.network.NodeZapPayload;
 import thaumcraft.node.NodeBlockEntity;
 import thaumcraft.platform.ModNetwork;
 import thaumcraft.platform.Transfer;
+import thaumcraft.registry.EldritchContent;
 import thaumcraft.registry.ModBlockEntities;
 import thaumcraft.registry.ModItems;
 
@@ -124,7 +125,7 @@ public class SingularityForgeBlockEntity extends TcBlockEntity {
 
     private static ItemStack rollReward(ServerLevel level, int tier) {
         if (tier >= 3) {
-            return new ItemStack(ModItems.PRIMORDIAL_PEARL.get(), 1);
+            return new ItemStack(EldritchContent.PRIMORDIAL_PEARL.get(), 1);
         }
         if (tier == 2) {
             return switch (level.getRandom().nextInt(6)) {
